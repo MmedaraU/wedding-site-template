@@ -7,7 +7,7 @@ const EMAIL_CONFIG = {
   coral: '#E24E42',
   gold: '#B8935A',
   logoUrl: '', // Paste your hosted logo URL here
-  coupleEmail: 'mediumana@gmail.com, okparaemmanuel2017@gmail.com' // Both emails separated by comma
+  coupleEmail: 'mediumana@gmail.com, okparaemmanuel2017@gmail.com' 
 };
 
 // ============================================================
@@ -34,22 +34,45 @@ function doPost(e) {
     const doc = SpreadsheetApp.getActiveSpreadsheet();
     
     // ==========================================================
-    // 0. HANDLE PAYSTACK WEBHOOK (JSON payload)
+    // 0. HANDLE PAYSTACK WEBHOOK (With Secure Verification)
     // ==========================================================
     if ((e.parameter && e.parameter.type === 'webhook') || (e.postData && e.postData.type === 'application/json')) {
       try {
         const payload = JSON.parse(e.postData.contents);
         
-        // Only process successful charges
         if (payload.event !== 'charge.success') {
           return ContentService.createTextOutput('ignored');
         }
 
-        const ref    = payload.data.reference || '';
-        const amount = (payload.data.amount || 0) / 100; // Convert kobo to Naira
-        const name   = (payload.data.metadata && payload.data.metadata.name) || 'A guest';
-        const email  = payload.data.customer && payload.data.customer.email;
-        const itemId = (payload.data.metadata && payload.data.metadata.itemId) || 'CASH';
+        const ref = payload.data.reference;
+        const secretKey = PropertiesService.getScriptProperties().getProperty('PAYSTACK_SECRET_KEY');
+        
+        if (!secretKey) {
+          Logger.log('Error: PAYSTACK_SECRET_KEY missing in Script Properties.');
+          return ContentService.createTextOutput('error');
+        }
+
+        // --- VERIFY THE TRANSACTION WITH PAYSTACK ---
+        const verifyUrl = 'https://api.paystack.co/transaction/verify/' + ref;
+        const options = {
+          method: 'get',
+          headers: { Authorization: 'Bearer ' + secretKey },
+          muteHttpExceptions: true
+        };
+        
+        const response = UrlFetchApp.fetch(verifyUrl, options);
+        const json = JSON.parse(response.getContentText());
+        
+        if (!json.status || json.data.status !== 'success' || json.data.amount !== (payload.data.amount)) {
+          Logger.log('Webhook verification failed for ref: ' + ref);
+          return ContentService.createTextOutput('verification failed');
+        }
+
+        // --- If we get here, the payment is 100% verified by Paystack ---
+        const amount = json.data.amount / 100; 
+        const name = (json.data.metadata && json.data.metadata.name) || 'A guest';
+        const email = json.data.customer && json.data.customer.email;
+        const itemId = (json.data.metadata && json.data.metadata.itemId) || 'CASH';
 
         const paySheet = doc.getSheetByName('Payments');
         if (paySheet) {
@@ -88,13 +111,11 @@ function doPost(e) {
           }
         }
 
-        // Notify Couple
         sendAdminNotification(
           `Payment Confirmed: ${name} — ₦${amount}`,
           [`Name: ${name}`, `Email: ${email || 'N/A'}`, `Item: ${itemId}`, `Amount: ₦${amount}`, `Reference: ${ref}`, '', 'Status: SUCCESS — Sheet updated.']
         );
 
-        // Send Thank You to Guest
         if (email) {
           try {
             MailApp.sendEmail({
@@ -154,28 +175,19 @@ function doPost(e) {
       const attendingVal = (e.parameter.Attending || e.parameter.attending || '').toString().trim().toLowerCase();
       const emailVal = (e.parameter.Email || e.parameter.email || '').toString().trim();
 
-      // Admin Notification for RSVP
       if (formType === 'RSVP') {
         sendAdminNotification(
           `New RSVP: ${e.parameter.Name} (${attendingVal === 'yes' ? 'Attending' : 'Declined'})`,
-          [
-            `Name: ${e.parameter.Name}`,
-            `Attending: ${attendingVal === 'yes' ? 'Yes' : 'No'}`,
-            `Email: ${emailVal || 'N/A'}`,
-            `Guests: ${e.parameter.Guests || 'N/A'}`,
-            `Requests: ${e.parameter.Requests || 'N/A'}`
-          ]
+          [`Name: ${e.parameter.Name}`, `Attending: ${attendingVal === 'yes' ? 'Yes' : 'No'}`, `Email: ${emailVal || 'N/A'}`, `Guests: ${e.parameter.Guests || 'N/A'}`, `Requests: ${e.parameter.Requests || 'N/A'}`]
         );
       } 
       else if (formType === 'Letters') {
-        // Admin Notification for Letters
         sendAdminNotification(
           `New Letter from ${e.parameter.Name}`,
           [`From: ${e.parameter.Name}`, '', 'Message:', e.parameter.Message]
         );
       }
 
-      // --- GUEST EMAILS (RSVP Only) ---
       if (formType === 'RSVP' && attendingVal === 'yes' && emailVal) {
         try {
           const logoSection = EMAIL_CONFIG.logoUrl
@@ -207,14 +219,8 @@ function doPost(e) {
             </div>
           `;
 
-          MailApp.sendEmail({
-            to: emailVal,
-            subject: 'RSVP Confirmed — Mmedara & Ikedinachi',
-            htmlBody: emailHtml
-          });
-        } catch (mailErr) {
-          Logger.log('Guest email failed: ' + mailErr.toString());
-        }
+          MailApp.sendEmail({ to: emailVal, subject: 'RSVP Confirmed — Mmedara & Ikedinachi', htmlBody: emailHtml });
+        } catch (mailErr) { Logger.log('Guest email failed: ' + mailErr.toString()); }
       }
     }
 
@@ -350,7 +356,7 @@ function doGet(e) {
     const letters = data
       .filter(row => row[1] && row[2])
       .map(row => ({ name: row[1], message: row[2] }))
-      .reverse(); // Show newest first, no slice!
+      .reverse(); 
       
     return ContentService.createTextOutput(JSON.stringify(letters)).setMimeType(ContentService.MimeType.JSON);
   }

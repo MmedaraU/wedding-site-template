@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <base href="/">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found — Mmedara &amp; Ikedinachi</title>
@@ -13,212 +11,40 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="site.css">
 
   <style>
-    /* ============================================================
-       404-SPECIFIC STYLES
-       ============================================================ */
-    :root {
-      /* 404 reads best at a tighter measure */
-      --wrap: min(720px, 100% - 2 * clamp(24px, 6vw, 72px));
-    }
-
-    body {
-      min-height: 100dvh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      position: relative;
-    }
-
-    /* Soft warm lift at the top */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(58, 22, 32, .85) 0%, transparent 70%);
-    }
-
-    /* Fine grain */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 3;
-      opacity: .045;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .top, .bottom {
-      width: min(1200px, 100% - 2 * clamp(24px, 5vw, 72px));
-      margin-inline: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      position: relative;
-      z-index: 1;
-    }
-
+    :root { --wrap: min(720px, 100% - 2 * clamp(24px, 6vw, 72px)); }
+    body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; position: relative; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(58, 22, 32, .85) 0%, transparent 70%); }
+    body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: .045; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .top, .bottom { width: min(1200px, 100% - 2 * clamp(24px, 5vw, 72px)); margin-inline: auto; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--sans); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); position: relative; z-index: 1; }
     .top { padding-block: clamp(28px, 5vh, 56px) 0; opacity: .75; font-weight: 500; }
     .bottom { padding-block: 0 clamp(28px, 5vh, 56px); opacity: .55; }
-
-    .stage {
-      width: var(--wrap);
-      margin-inline: auto;
-      padding-block: clamp(48px, 10vh, 120px);
-      display: grid;
-      justify-items: center;
-      text-align: center;
-      gap: clamp(24px, 4vh, 40px);
-      position: relative;
-      z-index: 1;
-      align-content: center;
-    }
-
-    .headline {
-      font-family: var(--display);
-      font-style: italic;
-      font-weight: 400;
-      font-variation-settings: 'opsz' 144, 'SOFT' 60, 'WONK' 1;
-      font-size: clamp(48px, 9vw, 108px);
-      line-height: .92;
-      letter-spacing: -.03em;
-      color: var(--ivory);
-      margin: 0;
-      text-wrap: balance;
-      max-width: 14ch;
-    }
-
+    .stage { width: var(--wrap); margin-inline: auto; padding-block: clamp(48px, 10vh, 120px); display: grid; justify-items: center; text-align: center; gap: clamp(24px, 4vh, 40px); position: relative; z-index: 1; align-content: center; }
+    .headline { font-family: var(--display); font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 144, 'SOFT' 60, 'WONK' 1; font-size: clamp(48px, 9vw, 108px); line-height: .92; letter-spacing: -.03em; color: var(--ivory); margin: 0; text-wrap: balance; max-width: 14ch; }
     .headline .accent { color: var(--coral); }
-
-    .sub {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(18px, 1.8vw, 22px);
-      line-height: 1.55;
-      color: var(--ivory-soft);
-      margin: 0;
-      max-width: 34ch;
-      text-wrap: pretty;
-    }
-
-    .confluence {
-      width: min(100%, 420px);
-      height: clamp(28px, 4vw, 40px);
-      display: block;
-      overflow: visible;
-    }
-
-    .notice {
-      font-family: var(--text);
-      font-size: clamp(15px, .4vw + 14px, 17px);
-      line-height: 1.7;
-      color: var(--ivory-soft);
-      margin: 0;
-      max-width: 50ch;
-      text-wrap: pretty;
-      padding-block: clamp(20px, 3vw, 28px);
-      border-top: 1px solid var(--gold-faint);
-      border-bottom: 1px solid var(--gold-faint);
-    }
-
-    .notice b {
-      font-family: var(--sans);
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      font-size: 10px;
-      color: var(--gold);
-      margin-right: .6em;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: clamp(14px, 2.4vw, 24px);
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* Ghost button override for 404 specific behavior */
-    .btn--ghost {
-      background: transparent;
-      color: var(--gold);
-      border-color: var(--gold-soft);
-    }
-    .btn--ghost:hover {
-      background: transparent;
-      border-color: var(--coral);
-      color: var(--coral);
-    }
-
-    .bottom .greeting {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(15px, 1.4vw, 18px);
-      letter-spacing: .02em;
-      text-transform: none;
-      color: var(--ivory-soft);
-      opacity: 1;
-    }
-
-    .footer {
-      background: var(--wine-deep);
-      padding-block: clamp(40px, 6vw, 64px);
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer__monogram {
-      width: 56px; height: 56px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: grid; place-items: center;
-      margin: 0 auto clamp(20px, 3vw, 28px);
-      font-family: var(--display); font-style: italic;
-      font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1;
-      font-size: 22px; color: var(--coral); letter-spacing: -.02em;
-    }
-
-    .footer__colophon {
-      font-family: var(--sans); font-size: 10px;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--ivory-faint); margin: 0; opacity: .6;
-    }
-
-    @media (max-width:600px) {
-      .actions { flex-direction: column; width: 100%; }
-      .btn { width: 100%; }
-      .bottom { flex-direction: column; gap: .5em; align-items: center; text-align: center; }
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-      body::after, body::before { display: none; }
-    }
-
-    @media (prefers-contrast: more) {
-      body::after, body::before { display: none; }
-      .kicker, .top, .bottom, .footer__colophon { opacity: 1; color: var(--ivory); }
-      .sub, .notice { color: var(--ivory); }
-    }
+    .sub { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; color: var(--ivory-soft); margin: 0; max-width: 34ch; text-wrap: pretty; }
+    .confluence { width: min(100%, 420px); height: clamp(28px, 4vw, 40px); display: block; overflow: visible; }
+    .notice { font-family: var(--text); font-size: clamp(15px, .4vw + 14px, 17px); line-height: 1.7; color: var(--ivory-soft); margin: 0; max-width: 50ch; text-wrap: pretty; padding-block: clamp(20px, 3vw, 28px); border-top: 1px solid var(--gold-faint); border-bottom: 1px solid var(--gold-faint); }
+    .notice b { font-family: var(--sans); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; font-size: 10px; color: var(--gold); margin-right: .6em; }
+    .actions { display: flex; flex-wrap: wrap; gap: clamp(14px, 2.4vw, 24px); justify-content: center; align-items: center; }
+    .btn--ghost { background: transparent; color: var(--gold); border-color: var(--gold-soft); }
+    .btn--ghost:hover { background: transparent; border-color: var(--coral); color: var(--coral); }
+    .bottom .greeting { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(15px, 1.4vw, 18px); letter-spacing: .02em; text-transform: none; color: var(--ivory-soft); opacity: 1; }
+    .footer { background: var(--wine-deep); padding-block: clamp(40px, 6vw, 64px); text-align: center; position: relative; z-index: 1; }
+    .footer__monogram { width: 56px; height: 56px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; margin: 0 auto clamp(20px, 3vw, 28px); font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1; font-size: 22px; color: var(--coral); letter-spacing: -.02em; }
+    .footer__colophon { font-family: var(--sans); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory-faint); margin: 0; opacity: .6; }
+    @media (max-width:600px) { .actions { flex-direction: column; width: 100%; } .btn { width: 100%; } .bottom { flex-direction: column; gap: .5em; align-items: center; text-align: center; } }
+    @media (prefers-reduced-transparency: reduce) { body::after, body::before { display: none; } }
+    @media (prefers-contrast: more) { body::after, body::before { display: none; } .kicker, .top, .bottom, .footer__colophon { opacity: 1; color: var(--ivory); } .sub, .notice { color: var(--ivory); } }
   </style>
 </head>
 
 <body>
+  <noscript><div style="padding:24px;text-align:center;">Please enable JavaScript.</div></noscript>
 
   <div class="top">
     <span>Eket &middot; Akwa Ibom</span>
@@ -227,34 +53,20 @@
 
   <main class="stage">
     <p class="kicker">Notice</p>
-
     <h1 class="headline">This page has drifted <span class="accent">downstream.</span></h1>
-
-    <p class="sub">
-      The address you followed has gone with the tide.<br />
-      The couple are not available for comment.
-    </p>
+    <p class="sub">The address you followed has gone with the tide.<br />The couple are not available for comment.</p>
 
     <svg class="confluence" viewBox="0 0 400 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g fill="none" stroke="var(--coral)" stroke-width="1" opacity=".6">
-        <path d="M0 12 Q 16 6, 32 12 T 64 12 T 96 12 T 128 12 T 160 12 T 192 12" />
-        <path d="M0 20 Q 16 14, 32 20 T 64 20 T 96 20 T 128 20 T 160 20 T 192 20" />
-        <path d="M0 28 Q 16 22, 32 28 T 64 28 T 96 28 T 128 28 T 160 28 T 192 28" />
+        <path d="M0 12 Q 16 6, 32 12 T 64 12 T 96 12 T 128 12 T 160 12 T 192 12" /><path d="M0 20 Q 16 14, 32 20 T 64 20 T 96 20 T 128 20 T 160 20 T 192 20" /><path d="M0 28 Q 16 22, 32 28 T 64 28 T 96 28 T 128 28 T 160 28 T 192 28" />
       </g>
       <g fill="none" stroke="var(--gold)" stroke-width="1" opacity=".6">
-        <path d="M208 12 L 216 6 L 224 12 L 232 6 L 240 12 L 248 6 L 256 12 L 264 6 L 272 12 L 280 6 L 288 12 L 296 6 L 304 12 L 312 6 L 320 12 L 328 6 L 336 12 L 344 6 L 352 12 L 360 6 L 368 12 L 376 6 L 384 12 L 392 6 L 400 12" />
-        <path d="M208 20 L 216 14 L 224 20 L 232 14 L 240 20 L 248 14 L 256 20 L 264 14 L 272 20 L 280 14 L 288 20 L 296 14 L 304 20 L 312 14 L 320 20 L 328 14 L 336 20 L 344 14 L 352 20 L 360 14 L 368 20 L 376 14 L 384 20 L 392 14 L 400 20" />
-        <path d="M208 28 L 216 22 L 224 28 L 232 22 L 240 28 L 248 22 L 256 28 L 264 22 L 272 28 L 280 22 L 288 28 L 296 22 L 304 28 L 312 22 L 320 28 L 328 22 L 336 28 L 344 22 L 352 28 L 360 22 L 368 28 L 376 22 L 384 28 L 392 22 L 400 28" />
+        <path d="M208 12 L 216 6 L 224 12 L 232 6 L 240 12 L 248 6 L 256 12 L 264 6 L 272 12 L 280 6 L 288 12 L 296 6 L 304 12 L 312 6 L 320 12 L 328 6 L 336 12 L 344 6 L 352 12 L 360 6 L 368 12 L 376 6 L 384 12 L 392 6 L 400 12" /><path d="M208 20 L 216 14 L 224 20 L 232 14 L 240 20 L 248 14 L 256 20 L 264 14 L 272 20 L 280 14 L 288 20 L 296 14 L 304 20 L 312 14 L 320 20 L 328 14 L 336 20 L 344 14 L 352 20 L 360 14 L 368 20 L 376 14 L 384 20 L 392 14 L 400 20" /><path d="M208 28 L 216 22 L 224 28 L 232 22 L 240 28 L 248 22 L 256 28 L 264 22 L 272 28 L 280 22 L 288 28 L 296 22 L 304 28 L 312 22 L 320 28 L 328 22 L 336 28 L 344 22 L 352 28 L 360 22 L 368 28 L 376 22 L 384 28 L 392 22 L 400 28" />
       </g>
-      <circle cx="200" cy="20" r="4" fill="var(--coral)" />
-      <circle cx="200" cy="20" r="7" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".7" />
+      <circle cx="200" cy="20" r="4" fill="var(--coral)" /><circle cx="200" cy="20" r="7" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".7" />
     </svg>
 
-    <p class="notice">
-      <b>Notice.</b> Any person having knowledge of the whereabouts of this page is asked to communicate, in the first
-      instance, with the offices of the Umana and Okpara families &mdash; or to return to the wedding, which is still
-      very much in progress.
-    </p>
+    <p class="notice"><b>Notice.</b> Any person having knowledge of the whereabouts of this page is asked to communicate, in the first instance, with the offices of the Umana and Okpara families &mdash; or to return to the wedding, which is still very much in progress.</p>
 
     <div class="actions">
       <a class="btn" href="index.html">Return to the wedding</a>
@@ -272,6 +84,5 @@
     <div class="footer__monogram">M&amp;I</div>
     <p class="footer__colophon">Made in Akwa Ibom, with love</p>
   </footer>
-
 </body>
 </html>

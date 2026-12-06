@@ -11,119 +11,27 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="site.css">
 
   <style>
-    /* ============================================================
-       WISHES-SPECIFIC STYLES
-       ============================================================ */
-
-    /* --- PAGE LAYOUT --- */
-    .wishes-header {
-      padding-block: clamp(64px, 10vw, 120px) clamp(32px, 5vw, 48px);
-      text-align: center;
-      border-bottom: 1px solid rgba(42, 14, 20, 0.1);
-    }
-
-    .wishes-content {
-      padding-block: clamp(40px, 6vw, 64px);
-      max-width: 800px;
-      margin-inline: auto;
-    }
-
-    /* --- FORM OVERRIDES --- */
-    .letter-form {
-      background: rgba(42, 14, 20, 0.03);
-      padding: clamp(24px, 4vw, 40px);
-      border: 1px solid rgba(42, 14, 20, 0.1);
-      margin-bottom: clamp(48px, 6vw, 72px);
-    }
-    
-    .letter-form .field > span {
-      color: var(--wine);
-      opacity: 0.7;
-    }
-    
-    .letter-form .field input,
-    .letter-form .field textarea {
-      color: var(--wine);
-      border-bottom-color: rgba(42, 14, 20, 0.3);
-    }
-    
-    .letter-form .field input:focus,
-    .letter-form .field textarea:focus {
-      border-bottom-color: var(--coral);
-    }
-    
-    .letter-form .field input::placeholder,
-    .letter-form .field textarea::placeholder {
-      color: rgba(42, 14, 20, 0.35);
-    }
-
-    .letter-form .btn {
-      background: var(--wine);
-      border-color: var(--wine);
-      color: var(--ivory);
-    }
-    .letter-form .btn:hover {
-      background: var(--coral);
-      border-color: var(--coral);
-    }
-
-    /* --- LETTERS LIST --- */
-    .letters__list {
-      border-top: 1px solid rgba(42, 14, 20, 0.1);
-      grid-template-columns: 1fr; /* Force single column on this page */
-    }
-
-    .letter {
-      border-bottom: 1px solid rgba(42, 14, 20, 0.1);
-      padding: clamp(24px, 4vw, 40px) 0;
-    }
-
-    .letter p {
-      color: var(--wine);
-      font-size: clamp(18px, 1.8vw, 22px);
-      line-height: 1.6;
-      margin: 0 0 1em;
-    }
-
-    .letter cite {
-      color: var(--wine);
-      opacity: 0.6;
-      font-size: 11px;
-    }
-
-    /* --- BACK LINK --- */
-    .back-link {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 50;
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--wine);
-      text-decoration: none;
-      padding: .8em 1.2em;
-      background: rgba(42, 14, 20, 0.05);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(42, 14, 20, 0.2);
-      transition: color var(--dur), border-color var(--dur), background var(--dur);
-    }
-    .back-link:hover {
-      color: var(--ivory);
-      background: var(--wine);
-      border-color: var(--wine);
-    }
+    .wishes-header { padding-block: clamp(64px, 10vw, 120px) clamp(32px, 5vw, 48px); text-align: center; border-bottom: 1px solid rgba(42, 14, 20, 0.1); }
+    .wishes-content { padding-block: clamp(40px, 6vw, 64px); max-width: 800px; margin-inline: auto; }
+    .letter-form { background: rgba(42, 14, 20, 0.03); padding: clamp(24px, 4vw, 40px); border: 1px solid rgba(42, 14, 20, 0.1); margin-bottom: clamp(48px, 6vw, 72px); }
+    .letter-form .field > span { color: var(--wine); opacity: 0.7; }
+    .letter-form .field input, .letter-form .field textarea { color: var(--wine); border-bottom-color: rgba(42, 14, 20, 0.3); }
+    .letter-form .field input:focus, .letter-form .field textarea:focus { border-bottom-color: var(--coral); }
+    .letter-form .field input::placeholder, .letter-form .field textarea::placeholder { color: rgba(42, 14, 20, 0.35); }
+    .letter-form .btn { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+    .letter-form .btn:hover { background: var(--coral); border-color: var(--coral); }
+    .back-link { position: fixed; top: 20px; left: 20px; z-index: 50; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--wine); text-decoration: none; padding: .8em 1.2em; background: rgba(42, 14, 20, 0.05); backdrop-filter: blur(8px); border: 1px solid rgba(42, 14, 20, 0.2); transition: color var(--dur), border-color var(--dur), background var(--dur); }
+    .back-link:hover { color: var(--ivory); background: var(--wine); border-color: var(--wine); }
   </style>
 </head>
 
 <body class="page-light">
+  <noscript><div style="padding:24px;text-align:center;">Please enable JavaScript to view the wishes.</div></noscript>
   <script>document.documentElement.classList.add('js');</script>
 
   <a href="index.html#letters" class="back-link">&larr; Back</a>
@@ -131,166 +39,82 @@
   <header class="wishes-header wrap">
     <p class="kicker">The correspondence</p>
     <h1 class="h2">All Wishes</h1>
-    <p class="lede" style="max-width: 50ch; margin-inline: auto;">
-      Every message left by our guests. We will read these on our honeymoon.
-    </p>
+    <p class="lede" style="max-width: 50ch; margin-inline: auto;">Every message left by our guests. We will read these on our honeymoon.</p>
   </header>
 
   <main class="wishes-content wrap">
-    
-    <!-- FORM -->
     <form class="letter-form" id="letterForm" novalidate>
       <h2 class="h2" style="font-size: clamp(24px, 3vw, 32px); margin-bottom: 1em;">Leave a message</h2>
-      <label class="field">
-        <span>Your name</span>
-        <input type="text" name="name" autocomplete="name" placeholder="Who is writing?" />
-      </label>
-      <label class="field">
-        <span>Your word</span>
-        <textarea name="message" rows="3" maxlength="220" required
-          placeholder="Advice, a memory, a warning — 220 characters or fewer."></textarea>
-      </label>
+      <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Who is writing?" /></label>
+      <label class="field"><span>Your word</span><textarea name="message" rows="3" maxlength="220" required placeholder="Advice, a memory, a warning — 220 characters or fewer."></textarea></label>
       <button class="btn btn--wide" type="submit">Send to the couple</button>
     </form>
 
-    <!-- LIST -->
     <ul class="letters__list" id="letterList">
-      <!-- Injected by JS -->
-      <li class="letter" style="text-align: center; font-style: italic; opacity: 0.5; padding: 2em 0;">
-        Loading wishes...
-      </li>
+      <li class="letter" style="text-align: center; font-style: italic; opacity: 0.5; padding: 2em 0;">Loading wishes...</li>
     </ul>
-
   </main>
 
   <script>
     (() => {
       'use strict';
-
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxF99SNmYVjGpomFK_yHtG7hPM9CG0Vaw24K01wkf7YdyGdhhhHXOlCgWhlejSk6Sju/exec';
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ==========================================================
-         1. FETCH ALL LETTERS
-         Note: Your current doGet defaults to 6. We are relying on
-         the updated Code.gs to support ?type=AllLetters, OR we
-         simply fetch the latest and display them.
-         (If you haven't updated Code.gs, this will just show 6).
-         ========================================================== */
       async function fetchLetters() {
-        const list = document.getElementById('letterList');
-        if (!list) return;
-
+        const list = document.getElementById('letterList'); if (!list) return;
         try {
-          const response = await fetch(SCRIPT_URL + '?type=AllLetters'); // Assuming you update the backend
+          const response = await fetch(SCRIPT_URL + '?type=AllLetters');
           const letters = await response.json();
-
           list.innerHTML = '';
-
           if (!letters || letters.length === 0) {
             list.innerHTML = '<li class="letter" style="text-align: center; font-style: italic; opacity: 0.5; padding: 2em 0;">No wishes yet. Be the first to leave one.</li>';
             return;
           }
-
           letters.forEach(letter => {
-            const li = document.createElement('li');
-            li.className = 'letter';
-
-            const p = document.createElement('p');
-            p.textContent = letter.message;
-
-            const cite = document.createElement('cite');
-            cite.textContent = '\u2014 ' + letter.name;
-
-            li.append(p, cite);
-            list.appendChild(li);
+            const li = document.createElement('li'); li.className = 'letter';
+            const p = document.createElement('p'); p.textContent = letter.message;
+            const cite = document.createElement('cite'); cite.textContent = '\u2014 ' + letter.name;
+            li.append(p, cite); list.appendChild(li);
           });
-
         } catch (error) {
           console.log('Could not fetch letters:', error);
           list.innerHTML = '<li class="letter" style="text-align: center; font-style: italic; opacity: 0.5; padding: 2em 0;">Could not load wishes. Please try again later.</li>';
         }
       }
 
-      /* ==========================================================
-         2. SUBMIT A LETTER
-         ========================================================== */
       function initLetters() {
-        const form = document.getElementById('letterForm');
-        const list = document.getElementById('letterList');
+        const form = document.getElementById('letterForm'); const list = document.getElementById('letterList');
         if (!form || !list) return;
-
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const nameEl = form.elements.name;
-          const msgEl = form.elements.message;
-          const message = msgEl.value.trim();
-          const name = nameEl.value.trim();
-
+          const nameEl = form.elements.name; const msgEl = form.elements.message;
+          const message = msgEl.value.trim(); const name = nameEl.value.trim();
           if (!message) { msgEl.focus(); return; }
-
-          const btn = form.querySelector('button[type="submit"]');
-          const originalText = btn.textContent;
-          btn.textContent = 'Sending...';
-          btn.disabled = true;
-
+          const btn = form.querySelector('button[type="submit"]'); const originalText = btn.textContent;
+          btn.textContent = 'Sending...'; btn.disabled = true;
           const payload = new URLSearchParams();
-          payload.append('formType', 'Letters');
-          payload.append('Name', name || 'A guest');
-          payload.append('Message', message);
-
+          payload.append('formType', 'Letters'); payload.append('Name', name || 'A guest'); payload.append('Message', message);
           try {
-            await fetch(SCRIPT_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: payload
-            });
-
-            // Optimistic UI update
-            const li = document.createElement('li');
-            li.className = 'letter';
-            const p = document.createElement('p');
-            p.textContent = message;
-            const cite = document.createElement('cite');
-            cite.textContent = '\u2014 ' + (name || 'A guest');
+            await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: payload });
+            const li = document.createElement('li'); li.className = 'letter';
+            const p = document.createElement('p'); p.textContent = message;
+            const cite = document.createElement('cite'); cite.textContent = '\u2014 ' + (name || 'A guest');
             li.append(p, cite);
-
-            // Remove the "Loading" or "No wishes" placeholder if it exists
-            if (list.firstChild && list.firstChild.textContent.includes('wishes')) {
-              list.innerHTML = '';
-            }
-            
-            if (list.firstChild) list.insertBefore(li, list.firstChild);
-            else list.appendChild(li);
-
+            if (list.firstChild && list.firstChild.textContent.includes('wishes')) { list.innerHTML = ''; }
+            if (list.firstChild) list.insertBefore(li, list.firstChild); else list.appendChild(li);
             form.reset();
-
-            if (!reduceMotion && li.animate) {
-              li.animate(
-                [
-                  { opacity: 0, transform: 'translateY(14px)' },
-                  { opacity: 1, transform: 'translateY(0)' }
-                ],
-                { duration: 800, easing: 'cubic-bezier(.2,0,.1,1)' }
-              );
-            }
+            if (!reduceMotion && li.animate) { li.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 800, easing: 'cubic-bezier(.2,0,.1,1)' }); }
           } catch (error) {
             console.error('Letter submission failed:', error);
             alert('Could not send your letter. Please try again.');
           } finally {
-            btn.textContent = originalText;
-            btn.disabled = false;
+            btn.textContent = originalText; btn.disabled = false;
           }
         });
       }
 
-      /* ==========================================================
-         3. BOOT
-         ========================================================== */
-      fetchLetters();
-      initLetters();
-
+      fetchLetters(); initLetters();
     })();
   </script>
 </body>
