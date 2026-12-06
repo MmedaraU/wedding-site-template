@@ -1,8 +1,6 @@
 # Mmedara & Ikedinachi — Wedding Website
 
-A bespoke, static wedding website. No build step, no frameworks, no dependencies. Just HTML, CSS, and vanilla JavaScript.
-
-The site features a custom design system, a dynamic registry linked to Google Sheets, a travel guide, and a fully integrated RSVP system with Google Apps Script.
+A custom, static wedding website. No frameworks, no build step. Just HTML, CSS, and vanilla JavaScript linked to Google Apps Script.
 
 ---
 
@@ -10,140 +8,76 @@ The site features a custom design system, a dynamic registry linked to Google Sh
 
 Before sharing the link with guests, you must find and replace all the bracketed placeholders listed below.
 
-### 1. Website Content
-*   **Wishing Well / Bank Transfer:** In `index.html` and `registry.html`, replace `[YOUR BANK NAME]`, `[YOUR ACCOUNT NAME]`, `[YOUR ACCOUNT NUMBER]`.
-*   **Wedding Photos:** In `index.html`, replace `[YOUR_GOOGLE_PHOTOS_LINK_HERE]` (found in the Hero section, Programme section, and Gallery section).
-*   **Local Help (Programme Section):** In `index.html`, replace `[Coordinator Name 1]`, `[Phone Number 1]`, `[Coordinator Name 2]`, `[Phone Number 2]`.
+### 1. Website Content (`index.html`, `registry.html`, `travel.html`)
+*   **Bank Details:** In `index.html` and `registry.html`, replace `[YOUR BANK NAME]`, `[YOUR ACCOUNT NAME]`, and `[YOUR ACCOUNT NUMBER]`.
+*   **Wedding Photos:** In `index.html`, replace `[YOUR_GOOGLE_PHOTOS_LINK_HERE]`. This appears in the Hero section, the Programme section, and the Gallery section.
+*   **Coordinator Contacts:** In `index.html`, replace `[Coordinator Name 1]`, `[Phone Number 1]`, `[Coordinator Name 2]`, and `[Phone Number 2]`.
 *   **Travel Guide Contact:** In `travel.html`, replace `[Local Contact]` and the `tel:` link.
-*   **Paystack Links:** In `index.html` and `registry.html`, replace `WEDDING.cashPaylink` with your actual Paystack payment page URL. The individual item links are pulled from the Google Sheet.
+*   **Paystack Cash Fund:** In `index.html` and `registry.html`, replace `WEDDING.cashPaylink` with your Paystack Cash Fund page URL. (Individual item links are pulled from the Google Sheet).
+*   **Google Maps Links:** In the `index.html` Programme section, update the `<a href="...">` tags with the actual Google Maps links for the Family Compound, Church, and Reception Hall.
 
-### 2. Google Maps Links (`index.html`)
-In the **Programme** section, update the `<a href="...">` tags with the actual Google Maps links for your venues.
-
-### 3. The Google Apps Script
-Open your Apps Script editor and update the `EMAIL_CONFIG` at the very top:
-*   **`logoUrl`**: Host your logo on Sirv (or any public image host) and paste the URL here.
-*   **`coupleEmail`**: Enter both of your emails separated by a comma (e.g., `'a@gmail.com, b@gmail.com'`).
-
-### 4. The Password Gate (`index.html`)
-Find `const CORRECT_HASH = '...';` in the `<script>` block at the bottom. Replace the hash with your new SHA-256 hashed password.
+### 2. The Google Apps Script (`Wedding Site.gs`)
+*   **`EMAIL_CONFIG.coupleEmail`:** Update this to your actual email addresses (comma-separated).
+*   **`EMAIL_CONFIG.logoUrl`:** If you have a hosted logo, paste the direct URL here. If left blank, it falls back to the M&I monogram.
+*   **Password:** Find `const CORRECT_HASH = '...';` in the `<script>` block at the bottom of `index.html`. Replace the hash with your new SHA-256 hashed password.
 
 ---
 
-## 1. The Files
+## 1. Where Everything Lives
 
-The site is split into pages to keep the main ceremony page light and fast.
-
-*   `index.html` — The main, dark-themed ceremony page.
-*   `registry.html` — The full, light-themed gift registry with sorting.
-*   `travel.html` — A light-themed travel guide for Eket.
-*   `wishes.html` — A light-themed archive of all guest letters.
-*   `404.html` — The custom "page not found" page.
-*   `site.css` — The shared design system (colors, fonts, buttons, forms, cards).
-*   `README.md` — This file.
+*   **The Code:** Hosted on [Your Host].
+*   **The Backend:** Google Apps Script (`Wedding Site.gs`) attached to the [Site Google Sheet].
+*   **The Database:** The Site Google Sheet (Do not confuse this with the Wedding Planner sheet).
+*   **The Payments:** Paystack Dashboard.
 
 ---
 
-## 2. The Forms & Google Sheets
+## 2. How to Update Content
 
-### A. Google Sheet Setup
-The site reads and writes to a single Google Sheet. **Do not confuse this with the Wedding Planner Sheet.** The site only cares about these tabs:
+### Adding/Editing Registry Items
+1. Open the Site Google Sheet -> `Registry` tab.
+2. Add a new row. **Do not change the headers.**
+3. `ID`: Short slug (e.g., `sofa`).
+4. `Target`: Price (numbers only, e.g., `150000`).
+5. `Crowdfund`: Type `Yes` if multiple people can contribute. `No` if one person must buy it.
+6. `Image`: Paste a direct image URL (from Sirv or Imgur).
+7. `PayLink`: Paste the Paystack payment page URL for this item.
 
-**RSVP Tab** (Headers in Row 1):
-```text
-Timestamp	Name	Email	Attending	Guests	Requests	CheckedIn
-```
+### Adding Photos
+1. Open the `Photos` tab.
+2. Paste the direct image URL.
+3. Set the `Section` to exactly `hero`, `story`, or `gallery`.
+4. Use `Order` to control the sequence (1, 2, 3...).
+5. To hide a photo without deleting it, type `hide` in the `Status` column.
 
-Letters Tab (Headers in Row 1):
+### Updating Bank Details
+If you need to change the bank details in the Wishing Well:
+1. Open `index.html` and `registry.html`.
+2. Find the `<!-- CASH FUND / WISHING WELL -->` section.
+3. Update the text inside the `<div class="cash-fund__transfer-body">`.
 
-```text
-Timestamp	Name	Message
-```
-
-Registry Tab (Headers in Row 1):
-
-```text
-ID	Name	Target	Raised	Crowdfund	Status	PledgedBy	PaidBy	Image	Notes	PayLink
-```
-
-Photos Tab (Headers in Row 1):
-
-```text
-URL	Caption	Section	Order	Status
-```
-
-Payments Tab (Headers in Row 1):
-
-```text
-Timestamp	Reference	ItemID	Amount	Name	Status
-```
-
-B. The "New Version" Rule
-
-If you make any change to the Apps Script code (Wedding Site.gs), you must redeploy it as a New version (Deploy > Manage deployments > Edit > Version: New version > Deploy). If you don't, Google will keep running the old code.
-
-C. The Registry Engine
-
-The site dynamically fetches items from the Registry tab.
-
-· Target: The price (numbers only).
-· Crowdfund: Yes allows multiple contributions. No requires one person to fund the full amount.
-· Status: The site automatically updates this to Pledged or Paid.
-· PayLink: The Paystack payment page URL for that specific item.
-
-D. The Photos Engine
-
-The site dynamically populates the Hero, Story, and Gallery sections from the Photos tab.
-
-· Set Section to exactly hero, story, or gallery.
-· Use Order (1, 2, 3...) to control the sequence.
-· Type hide in the Status column to remove a photo without deleting the row.
-
-E. RSVP Notifications
-
-When a guest submits the RSVP form, the script:
-
-1. Writes to the RSVP tab.
-2. Emails the couple a notification.
-3. Emails the guest a confirmation (with an .ics calendar attachment).
-
-(Note: The RSVP → Guest List sync has been removed. The site is now completely independent of the Wedding Planner's Guest List).
+### The Password
+The site is locked by default. The password is checked via a SHA-256 hash in `index.html`.
+*   To change it: Generate a new hash, find `const CORRECT_HASH = '...';` in `index.html`, and replace it.
 
 ---
 
-3. Hiding Sections until a Specific Date
+## 3. Backend Rules & Limits
 
-You can hide any element until a specific date by adding data-reveal-date="YYYY-MM-DD" to its container.
+### The "New Version" Rule
+If you ever edit the Apps Script code (`Wedding Site.gs`), you **must** redeploy it as a New version. 
+*   Go to Deploy > Manage deployments > Edit > New version > Deploy. 
+*   If you don't do this, Google will keep running the old code.
 
-· The "View Programme" buttons are hidden until 2028-12-16.
-· The "Wedding Photos" buttons and the "Thank You" section are hidden until 2028-12-17.
+### Paystack Webhook
+If a payment is made but the Registry sheet doesn't update:
+1. Check the `Payments` tab to see if the webhook arrived.
+2. Check Paystack Dashboard -> Settings -> API Keys & Webhooks. Ensure the Webhook URL is exactly `[YOUR_SCRIPT_URL]?type=webhook`.
 
----
+### Email Limits
+Google limits free accounts to 100 emails/day. If you have a sudden surge of RSVPs or Letters, the admin notification emails might stop once you hit the limit. The data will still save to the sheet safely.
 
-4. Design System
-
-Colors
-
-· Background (Wine): #2A0E14
-· Text (Ivory): #F5EFE6
-· Accent 1 (Coral): #E24E42
-· Accent 2 (Gold): #B8935A
-
-Themes
-
-· Dark Theme: Applied to index.html and 404.html.
-· Light Theme: Applied to registry.html, travel.html, and wishes.html via the body.page-light class.
-
-Fonts (Google Fonts)
-
-· Display: Fraunces
-· Body: Newsreader
-· Sans/UI: Inter
-
----
-
-5. Deploying the Site
-
-Because this is pure static HTML/CSS/JS, you can host it anywhere for free (Netlify, Vercel, GitHub Pages).
-
-Ensure index.html and 404.html are at the root of your deployment folder.
+### What to do Post-Wedding (December 17, 2028)
+The site is designed to automatically hide the Programme, Dress Code, and RSVP sections on December 17, 2028. It will also reveal a "Thank You" message. You don't need to do anything, but you may want to:
+1. Change the hero photo (via the `Photos` sheet) to a photo from the wedding day.
+2. Turn off the password gate so guests can return to look at the site freely.
