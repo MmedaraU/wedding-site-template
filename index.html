@@ -9,135 +9,21 @@
     content="Two rivers, one sea. The marriage of Mmedara Umana (Onna) and Ikedinachi Okpara (Amasiri). Ibibio traditional at the family compound, Onna; Ìgbá Nkwụ and white wedding at The Palm Court, Eket, Akwa Ibom." />
   <meta name="theme-color" content="#2A0E14" />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A0E14'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23B8935A' stroke-width='3'/%3E%3Ctext x='50' y='58' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23E24E42' text-anchor='middle'%3EM%26I%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A0E14'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23B8935A' stroke-width='3'/%3E%3Ctext x='50' y='58' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23E24E42' text-anchor='middle'%3EM%26I%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+
+  <!-- Link to shared CSS -->
+  <link rel="stylesheet" href="site.css">
 
   <style>
     /* ============================================================
-   1. TOKENS
-   ============================================================ */
-    :root {
-      --wine: #2A0E14;
-      --wine-deep: #1A1210;
-      --wine-soft: #3A1620;
-      --ivory: #F5EFE6;
-      --ivory-soft: rgba(245, 239, 230, .72);
-      --ivory-faint: rgba(245, 239, 230, .5);
-      --coral: #E24E42;
-      --coral-soft: rgba(226, 78, 66, .5);
-      --gold: #B8935A;
-      --gold-soft: rgba(184, 147, 90, .3);
-      --gold-faint: rgba(184, 147, 90, .18);
+       INDEX-SPECIFIC STYLES
+       ============================================================ */
 
-      --display: 'Fraunces', 'Bodoni Moda', Georgia, serif;
-      --text: 'Newsreader', Georgia, serif;
-      --sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-      --ease: cubic-bezier(.2, 0, .1, 1);
-      --ease-out: cubic-bezier(.16, 1, .3, 1);
-      --slow: 900ms;
-      --dur: 220ms;
-
-      --wrap: min(1200px, 100% - 2 * clamp(24px, 5vw, 72px));
-      --gap: clamp(20px, 3vw, 40px);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      scroll-behavior: smooth
-    }
-
-    body {
-      margin: 0;
-      background: var(--wine);
-      color: var(--ivory);
-      font-family: var(--text);
-      font-size: clamp(16px, .35vw + 15px, 19px);
-      line-height: 1.65;
-      font-optical-sizing: auto;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    img {
-      display: block;
-      max-width: 100%
-    }
-
-    a {
-      color: inherit
-    }
-
-    button {
-      font: inherit
-    }
-
-    .wrap {
-      width: var(--wrap);
-      margin-inline: auto
-    }
-
-    ::selection {
-      background: var(--coral);
-      color: var(--ivory)
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--coral);
-      outline-offset: 4px
-    }
-
-    /* ============================================================
-   2. TYPE
-   ============================================================ */
-    .kicker {
-      font-family: var(--sans);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 0 0 clamp(14px, 2vw, 20px);
-    }
-
-    .h2 {
-      font-family: var(--display);
-      font-weight: 400;
-      font-variation-settings: 'opsz' 144, 'SOFT' 40, 'WONK' 1;
-      font-style: italic;
-      font-size: clamp(36px, 5.4vw, 72px);
-      line-height: 1;
-      letter-spacing: -.02em;
-      margin: 0 0 clamp(28px, 4vw, 48px);
-      text-wrap: balance;
-      color: var(--ivory);
-    }
-
-    .lede {
-      font-family: var(--display);
-      font-size: clamp(18px, 1.6vw, 22px);
-      line-height: 1.5;
-      margin: 0 0 1.4em;
-      color: var(--ivory-soft);
-      text-wrap: pretty;
-    }
-
-    /* ============================================================
-   3. BEAD RAIL
-   ============================================================ */
+    /* --- BEAD RAIL --- */
     .bead-rail {
       position: fixed;
       left: clamp(16px, 2.4vw, 32px);
@@ -149,7 +35,6 @@
       gap: 26px;
       align-items: center;
     }
-
     .bead-rail::before {
       content: '';
       position: absolute;
@@ -161,7 +46,6 @@
       transform: translateX(-.5px);
       z-index: -1;
     }
-
     .bead {
       display: block;
       width: 10px;
@@ -169,27 +53,12 @@
       border-radius: 50%;
       background: rgba(226, 78, 66, .35);
       border: 1px solid transparent;
-      transition:
-        background var(--dur) var(--ease),
-        box-shadow var(--dur) var(--ease),
-        transform var(--dur) var(--ease);
+      transition: background var(--dur), box-shadow var(--dur), transform var(--dur);
       position: relative;
       text-decoration: none;
     }
-
-    .bead:hover {
-      background: var(--coral);
-      transform: scale(1.3);
-    }
-
-    .bead.is-active {
-      background: var(--coral);
-      box-shadow:
-        0 0 0 3px var(--wine),
-        0 0 0 4px var(--gold);
-      transform: scale(1.15);
-    }
-
+    .bead:hover { background: var(--coral); transform: scale(1.3); }
+    .bead.is-active { background: var(--coral); box-shadow: 0 0 0 3px var(--wine), 0 0 0 4px var(--gold); transform: scale(1.15); }
     .bead::after {
       content: attr(data-label);
       position: absolute;
@@ -207,106 +76,52 @@
       pointer-events: none;
       transition: opacity 200ms var(--ease);
     }
+    .bead:hover::after, .bead:focus-visible::after { opacity: .85; }
+    @media (max-width: 1024px) { .bead-rail { display: none; } }
 
-    .bead:hover::after,
-    .bead:focus-visible::after {
-      opacity: .85
-    }
-
-    @media (max-width:1024px) {
-      .bead-rail {
-        display: none
-      }
-    }
-
-    /* ============================================================
-   MOBILE MENU
-   ============================================================ */
+    /* --- MOBILE MENU --- */
     .menu-toggle {
       display: none;
       position: fixed;
-      top: 20px;
-      right: 20px;
+      top: 20px; right: 20px;
       z-index: 1000;
       background: transparent;
       border: none;
-      width: 44px;
-      height: 44px;
+      width: 44px; height: 44px;
       cursor: pointer;
       padding: 10px;
       flex-direction: column;
       justify-content: space-between;
     }
-
     .menu-toggle span {
       display: block;
-      width: 100%;
-      height: 1px;
+      width: 100%; height: 1px;
       background: var(--ivory);
       transition: transform 300ms var(--ease), opacity 300ms var(--ease);
     }
-
-    /* X animation when open */
-    .menu-toggle.is-open span:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
-    }
-
-    .menu-toggle.is-open span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle.is-open span:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
-    }
-
+    .menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     .mobile-menu {
-      position: fixed;
-      inset: 0;
-      background: var(--wine);
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 24px;
-      opacity: 0;
-      pointer-events: none;
+      position: fixed; inset: 0;
+      background: var(--wine); z-index: 999;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 24px;
+      opacity: 0; pointer-events: none;
       transition: opacity 300ms var(--ease);
     }
-
-    .mobile-menu.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .mobile-menu.is-open { opacity: 1; pointer-events: auto; }
     .mobile-menu a {
-      font-family: var(--display);
-      font-style: italic;
+      font-family: var(--display); font-style: italic;
       font-size: clamp(24px, 5vw, 32px);
-      color: var(--ivory);
-      text-decoration: none;
+      color: var(--ivory); text-decoration: none;
       transition: color 200ms var(--ease);
     }
+    .mobile-menu a:hover { color: var(--coral); }
+    body.menu-open { overflow: hidden; }
+    @media (max-width: 1024px) { .menu-toggle { display: flex; } }
 
-    .mobile-menu a:hover {
-      color: var(--coral);
-    }
-
-    /* Prevent scrolling when menu is open */
-    body.menu-open {
-      overflow: hidden;
-    }
-
-    /* Show toggle and menu only on mobile/tablet */
-    @media (max-width: 1024px) {
-      .menu-toggle {
-        display: flex;
-      }
-    }
-
-    /* ============================================================
-   4. HERO
-   ============================================================ */
+    /* --- HERO --- */
     .hero {
       min-height: 100dvh;
       display: grid;
@@ -315,1486 +130,294 @@
       text-align: center;
       position: relative;
     }
-
     .hero__top {
-      width: var(--wrap);
-      margin-inline: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      opacity: .75;
+      width: var(--wrap); margin-inline: auto;
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-family: var(--sans); font-size: 10px; font-weight: 500;
+      letter-spacing: .24em; text-transform: uppercase;
+      color: var(--gold); opacity: .75;
     }
-
     .hero__center {
-      display: grid;
-      align-content: center;
-      gap: clamp(20px, 3.4vh, 40px);
+      display: grid; align-content: center; gap: clamp(20px, 3.4vh, 40px);
       padding-block: clamp(28px, 6vh, 72px);
-      width: var(--wrap);
-      margin-inline: auto;
+      width: var(--wrap); margin-inline: auto;
     }
-
     .hero__kicker {
-      font-family: var(--sans);
-      font-size: clamp(10px, 1vw, 12px);
-      font-weight: 600;
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      color: var(--ivory-soft);
-      margin: 0;
+      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px);
+      font-weight: 600; letter-spacing: .32em; text-transform: uppercase;
+      color: var(--ivory-soft); margin: 0;
     }
-
     .names {
-      font-family: var(--display);
-      font-weight: 300;
+      font-family: var(--display); font-weight: 300;
       font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 0;
-      font-size: clamp(64px, 16vw, 220px);
-      line-height: .82;
-      letter-spacing: -.045em;
-      margin: 0;
-      color: var(--ivory);
-      text-wrap: balance;
-      overflow-wrap: break-word;
+      font-size: clamp(64px, 16vw, 220px); line-height: .82;
+      letter-spacing: -.045em; margin: 0; color: var(--ivory);
+      text-wrap: balance; overflow-wrap: break-word;
     }
-
     .names .amp {
-      display: inline-block;
-      font-style: italic;
+      display: inline-block; font-style: italic;
       font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
-      font-weight: 400;
-      font-size: .62em;
-      color: var(--coral);
-      letter-spacing: 0;
-      transform: rotate(-8deg) translateY(.04em);
-      padding-inline: .05em;
+      font-weight: 400; font-size: .62em; color: var(--coral);
+      letter-spacing: 0; transform: rotate(-8deg) translateY(.04em); padding-inline: .05em;
     }
-
     .hero__venue {
-      font-family: var(--sans);
-      font-size: clamp(11px, 1.1vw, 13px);
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--ivory-soft);
-      margin: 0;
-      font-variant-caps: all-small-caps;
+      font-family: var(--sans); font-size: clamp(11px, 1.1vw, 13px);
+      letter-spacing: .24em; text-transform: uppercase;
+      color: var(--ivory-soft); margin: 0; font-variant-caps: all-small-caps;
     }
-
     .hero__date {
-      font-family: var(--display);
-      font-style: italic;
+      font-family: var(--display); font-style: italic;
       font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(22px, 2.6vw, 32px);
-      color: var(--gold);
-      margin: 0;
-      letter-spacing: .04em;
-      font-variant-numeric: oldstyle-nums;
+      font-size: clamp(22px, 2.6vw, 32px); color: var(--gold);
+      margin: 0; letter-spacing: .04em; font-variant-numeric: oldstyle-nums;
     }
-
     .hero__countdown {
       margin-top: clamp(12px, 2vh, 20px);
-      font-family: var(--sans);
-      font-size: clamp(10px, 1vw, 12px);
-      letter-spacing: .26em;
-      text-transform: uppercase;
-      color: var(--ivory-faint);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: baseline;
-      gap: .8em;
+      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px);
+      letter-spacing: .26em; text-transform: uppercase;
+      color: var(--ivory-faint); display: flex; flex-wrap: wrap;
+      justify-content: center; align-items: baseline; gap: .8em;
     }
-
     .hero__countdown .num {
-      font-family: var(--display);
-      font-style: italic;
+      font-family: var(--display); font-style: italic;
       font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: 1.7em;
-      letter-spacing: -.02em;
-      text-transform: none;
-      color: var(--ivory);
-      padding-inline: .05em;
+      font-size: 1.7em; letter-spacing: -.02em; text-transform: none;
+      color: var(--ivory); padding-inline: .05em;
     }
-
-    .hero__countdown .unit {
-      font-size: .9em;
-      opacity: .75;
-    }
-
+    .hero__countdown .unit { font-size: .9em; opacity: .75; }
     .hero__bottom {
-      width: var(--wrap);
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      width: var(--wrap); margin-inline: auto;
+      display: flex; flex-direction: column; align-items: center;
     }
-
     .hero__bottom-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      width: 100%;
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      opacity: .55;
+      display: flex; justify-content: space-between; align-items: baseline;
+      width: 100%; font-family: var(--sans); font-size: 10px;
+      letter-spacing: .24em; text-transform: uppercase;
+      color: var(--gold); opacity: .55;
     }
+    .hero__scroll { color: inherit; text-decoration: none; transition: opacity var(--dur); }
+    .hero__scroll:hover { opacity: 1; }
 
-    .hero__scroll {
-      color: inherit;
-      text-decoration: none;
-      transition: opacity var(--dur) var(--ease);
-    }
-
-    .hero__scroll:hover {
-      opacity: 1
-    }
-
-    .hero__scroll {
-      color: inherit;
-      text-decoration: none;
-      transition: opacity var(--dur) var(--ease);
-    }
-
-    .hero__scroll:hover {
-      opacity: 1
-    }
-
-    /* ============================================================
-   5. HERO PHOTO
-   ============================================================ */
+    /* --- HERO PHOTO (Animation Frame) --- */
     .hero-photo {
-      width: var(--wrap);
-      max-width: 1080px;
-      margin: clamp(48px, 8vw, 120px) auto 0;
-      padding: 0;
+      width: var(--wrap); max-width: 1200px;
+      margin: clamp(48px, 8vw, 120px) auto 0; padding: 0;
     }
-
-    .hero-photo__img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(1.06) contrast(1.02);
-    }
-
-    @media (min-width: 720px) {
-      .hero-photo__img {
-        aspect-ratio: 3 / 2;
-        object-position: center 30%;
-      }
-    }
-
-    .hero-photo__caption {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(15px, 1.4vw, 18px);
-      line-height: 1.5;
-      color: var(--ivory-soft);
-      text-align: center;
-      margin: clamp(20px, 2.6vw, 28px) auto 0;
-      max-width: 40ch;
-      opacity: .8;
-    }
-
-    /* ============================================================
-   6. TWO RIVERS
-   ============================================================ */
-    .rivers {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      min-height: clamp(480px, 68vh, 680px);
-      margin-block: clamp(48px, 8vw, 120px);
+    .hero-photo__frame {
       position: relative;
-    }
-
-    .river {
-      position: relative;
-      padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
       overflow: hidden;
+      aspect-ratio: 4 / 5;
       background: var(--wine-soft);
     }
-
-    .river--hers {
-      text-align: right
-    }
-
-    .river--his {
-      text-align: left
-    }
-
-    .river__pattern {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: .35;
-    }
-
-    .river--hers .river__pattern {
-      color: var(--coral)
-    }
-
-    .river--his .river__pattern {
-      color: var(--gold)
-    }
-
-    .river__text {
-      position: relative;
-      z-index: 1;
-      max-width: 360px;
-    }
-
-    .river--hers .river__text {
-      margin-left: auto
-    }
-
-    .river__kicker {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 0 0 clamp(14px, 2vw, 22px);
-    }
-
-    .river__place {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'SOFT' 60, 'WONK' 1;
-      font-size: clamp(48px, 6.5vw, 100px);
-      line-height: .9;
-      letter-spacing: -.03em;
-      color: var(--ivory);
-      margin: 0 0 clamp(16px, 2.4vw, 26px);
-    }
-
-    .river__voice {
-      font-family: var(--display);
-      font-size: clamp(15px, 1.4vw, 19px);
-      line-height: 1.55;
-      color: var(--ivory-soft);
-      margin: 0;
-      font-style: italic;
-    }
-
-    .seam {
-      width: 3px;
-      background: repeating-linear-gradient(180deg,
-          var(--coral) 0 8px,
-          var(--gold) 8px 16px);
-      box-shadow: 0 0 28px rgba(226, 78, 66, .45);
-      position: relative;
-    }
-
-    .rivers__coda {
-      grid-column: 1 / -1;
-      text-align: center;
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(20px, 2.4vw, 30px);
-      color: var(--gold);
-      margin: clamp(28px, 4vw, 44px) 0 0;
-    }
-
-    @media (max-width:860px) {
-      .rivers {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr auto 1fr;
-        min-height: 0;
-      }
-
-      .seam {
-        width: 100%;
-        height: 3px;
-        background: repeating-linear-gradient(90deg,
-            var(--coral) 0 8px,
-            var(--gold) 8px 16px);
-      }
-
-      .river--hers,
-      .river--his {
-        text-align: center
-      }
-
-      .river--hers .river__text,
-      .river--his .river__text {
-        margin: 0 auto
-      }
-    }
-
-    /* ============================================================
-   7. STORY (FIXED)
-   ============================================================ */
-    .story {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .story__layout {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: clamp(32px, 5vw, 80px);
-      align-items: start;
-    }
-
-    .story__text {
-      color: var(--ivory-soft);
-      font-family: var(--text);
-      /* Newsreader */
-      font-size: clamp(16px, .4vw + 15px, 19px);
-      line-height: 1.65;
-      font-style: normal;
-      /* Ensures upright text */
-      min-width: 0;
-    }
-
-    .story__text p {
-      margin: 0 0 1.2em;
-    }
-
-    .story__text>p:first-of-type::first-letter {
-      initial-letter: 3;
-      -webkit-initial-letter: 3;
-      margin-right: .12em;
-      color: var(--coral);
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1;
-    }
-
-    .story__figure {
-      margin: 0;
-      min-width: 0;
-      /* Fixes overlap */
-    }
-
-    .story__figure img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      filter: saturate(1.06) contrast(1.02);
-    }
-
-    .story__figure figcaption {
-      font-family: var(--sans);
-      font-size: 9.5px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 14px;
-      opacity: .75;
-    }
-
-    @media (max-width:860px) {
-      .story__layout {
-        grid-template-columns: 1fr
-      }
-    }
-
-    /* ============================================================
-   8. PROGRAMME
-   ============================================================ */
-    .programme-section {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .programme {
-      list-style: none;
-      margin: 0;
-      /* Added right padding to balance the layout */
-      padding: 0 clamp(16px, 3.4vw, 44px) 0 clamp(28px, 3.4vw, 44px);
-      position: relative;
-    }
-
-    .programme::before {
-      content: '';
-      position: absolute;
-      left: 6px;
-      top: 20px;
-      bottom: 20px;
-      width: 1px;
-      background: linear-gradient(180deg,
-          transparent,
-          var(--gold) 15%,
-          var(--gold) 85%,
-          transparent);
-    }
-
-    .programme__item {
-      position: relative;
-      padding: clamp(20px, 2.6vw, 32px) 0;
-      border-bottom: 1px solid rgba(184, 147, 90, .18);
-      display: grid;
-      grid-template-columns: minmax(140px, auto) 1fr auto;
-      gap: clamp(14px, 2.4vw, 40px);
-      align-items: baseline;
-    }
-
-    .programme__item:last-child {
-      border-bottom: 0
-    }
-
-    .programme__item::before {
-      content: '';
-      position: absolute;
-      left: calc(-1 * clamp(28px, 3.4vw, 44px) + .5px);
-      top: calc(clamp(20px, 2.6vw, 32px) + .65em);
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--coral);
-      box-shadow:
-        0 0 0 3px var(--wine),
-        0 0 0 4px var(--gold);
-    }
-
-    .programme__day {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .programme__title {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(22px, 2.4vw, 32px);
-      line-height: 1.1;
-      color: var(--ivory);
-    }
-
-    .programme__place {
-      font-family: var(--display);
-      font-size: clamp(15px, 1.4vw, 18px);
-      color: var(--ivory-soft);
-      text-align: right;
-    }
-
-    @media (max-width:720px) {
-      .programme__item {
-        grid-template-columns: 1fr;
-        gap: .4em;
-      }
-
-      .programme__place {
-        text-align: left
-      }
-    }
-
-    /* ============================================================
-   9. ASO EBI
-   ============================================================ */
-    .aso-section {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .aso-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(20px, 3.4vw, 48px);
-    }
-
-    .aso {
-      display: grid;
-      gap: clamp(16px, 2vw, 22px)
-    }
-
-    .aso__swatch {
-      aspect-ratio: 1;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--gold-soft);
-    }
-
-    .aso__swatch::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        repeating-linear-gradient(45deg,
-          rgba(255, 255, 255, .03) 0 2px,
-          transparent 2px 4px),
-        repeating-linear-gradient(-45deg,
-          rgba(0, 0, 0, .06) 0 2px,
-          transparent 2px 4px);
-    }
-
-    .aso__swatch--green {
-      background: linear-gradient(135deg, #1E3A2F 0%, #0F241D 100%);
-    }
-
-    .aso__swatch--brown {
-      background: linear-gradient(135deg, #3A2318 0%, #1E110B 100%);
-    }
-
-    .aso__swatch--tuscan {
-      background: linear-gradient(135deg, #E8D5B5 0%, #C9A46B 100%);
-    }
-
-    .aso__day {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 1;
-      font-family: var(--sans);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: .26em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      background: rgba(26, 18, 16, .72);
-      padding: 5px 9px;
-      backdrop-filter: blur(6px);
-    }
-
-    .aso__name {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(22px, 2vw, 28px);
-      line-height: 1;
-      margin: 0 0 .4em;
-      color: var(--ivory);
-    }
-
-    .aso__desc {
-      font-family: var(--text);
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--ivory-soft);
-      margin: 0;
-    }
-
-    .aso__note {
-      font-family: var(--sans);
-      font-size: 10.5px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      opacity: .7;
-      margin: clamp(28px, 4vw, 48px) 0 0;
-    }
-
-    @media (max-width:860px) {
-      .aso-grid {
-        grid-template-columns: 1fr;
-        gap: clamp(32px, 6vw, 48px)
-      }
-
-      .aso {
-        grid-template-columns: 1fr 1.2fr;
-        align-items: center;
-        gap: 20px
-      }
-
-      .aso__swatch {
-        aspect-ratio: 1;
-        max-width: 160px
-      }
-    }
-
-    @media (max-width:540px) {
-      .aso {
-        grid-template-columns: 1fr
-      }
-
-      .aso__swatch {
-        aspect-ratio: 2/1;
-        max-width: none
-      }
-    }
-
-    /* ============================================================
-   9.5. THE FEAST (MENU)
-   ============================================================ */
-    .menu-section {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(32px, 5vw, 64px);
-    }
-
-    /* 4 columns on desktop */
-    @media (min-width: 860px) {
-      .menu-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .menu-category__title {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border-bottom: 1px solid var(--gold-faint);
-      padding-bottom: 16px;
-      margin: 0 0 24px;
-    }
-
-    .menu-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .menu-list li {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(18px, 1.6vw, 22px);
-      line-height: 1.4;
-      color: var(--ivory);
-      margin-bottom: 14px;
-    }
-
-    .menu-list__divider {
-      margin-top: 24px;
-      padding-top: 24px;
-      border-top: 1px dashed rgba(184, 147, 90, 0.3);
-    }
-
-    /* ============================================================
-   11. TRAVEL (FIXED)
-   ============================================================ */
-    .travel-section {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .travel {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 72px);
-    }
-
-    .travel__item {
-      padding-top: clamp(18px, 2.4vw, 24px);
-      border-top: 1px solid var(--gold-faint);
-      min-width: 0;
-      /* Fixes clipped text */
-    }
-
-    /* ADD THIS */
-    .travel__item--full {
-      grid-column: 1 / -1;
-    }
-
-    .travel__label {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 0 0 .8em;
-    }
-
-    .travel__body {
-      font-family: var(--display);
-      font-size: clamp(15px, 1.4vw, 18px);
-      line-height: 1.55;
-      color: var(--ivory-soft);
-      margin: 0;
-    }
-
-    @media (max-width:720px) {
-      .travel {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .map-link {
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid var(--gold-soft);
-      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-      display: inline-block;
-    }
-
-    .map-link:hover {
-      color: var(--coral);
-      border-bottom-color: var(--coral);
-    }
-
-    .map-link::after {
-      content: ' ↗';
-      font-size: 0.8em;
-      vertical-align: super;
-      opacity: 0.7;
-    }
-
-    /* ============================================================
-   12. GALLERY (SIDE-BY-SIDE & MOBILE SWIPE)
-   ============================================================ */
-    .gallery-section {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .gallery-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    /* Desktop: Beautiful Grid */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: clamp(20px, 3vw, 32px);
-      align-items: start;
-    }
-
-    .gallery__item {
-      margin: 0;
-      position: relative;
-    }
-
-    .gallery__item img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      filter: saturate(1.06) contrast(1.02);
-      display: block;
-    }
-
-    .gallery__caption {
-      position: absolute;
-      left: clamp(16px, 2vw, 24px);
-      bottom: clamp(16px, 2vw, 24px);
-      font-family: var(--sans);
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      background: rgba(26, 18, 16, .78);
-      padding: 7px 12px;
-      backdrop-filter: blur(8px);
-    }
-
-    /* The Arrow Buttons (Hidden on Desktop) */
-    .gallery-next,
-    .gallery-prev {
-      display: none;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--wine);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .gallery-next {
-      right: 8px;
-    }
-
-    .gallery-prev {
-      left: 8px;
-    }
-
-    .gallery-next:hover,
-    .gallery-prev:hover {
-      color: var(--ivory);
-      border-color: var(--ivory);
-    }
-
-    /* Mobile: Swipeable Carousel */
+    @media (min-width: 720px) { .hero-photo__frame { aspect-ratio: 3 / 2; } }
+    
+    .hero-photo__overlay {
+      position: absolute; inset: auto 0 0 0;
+      padding: clamp(24px, 5vw, 64px);
+      text-align: center; color: var(--ivory);
+      background: linear-gradient(to top, rgba(26, 18, 16, .85) 0%, rgba(26, 18, 16, .45) 45%, transparent 100%);
+    }
+    .hero-photo__eyebrow {
+      font-family: var(--sans); font-size: 10px; font-weight: 600;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin: 0 0 clamp(10px, 1.4vw, 16px);
+    }
+    .hero-photo__date {
+      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px);
+      letter-spacing: .28em; text-transform: uppercase;
+      color: var(--ivory-soft); margin: 0;
+    }
+
+    /* Reveal States */
+    .js .hero-photo__frame { clip-path: inset(0 0 0 0); }
+    .js .hero-photo__overlay > * { opacity: 0; transform: translateY(14px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+    .js .hero-photo.is-in .hero-photo__overlay > * { opacity: 1; transform: none; }
+    .js .hero-photo.is-in .hero-photo__eyebrow { transition-delay: 150ms; }
+    .js .hero-photo.is-in .hero-photo__date { transition-delay: 350ms; }
+
+    /* --- TWO RIVERS --- */
+    .rivers {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      min-height: clamp(480px, 68vh, 680px);
+      margin-block: clamp(48px, 8vw, 120px); position: relative;
+    }
+    .river {
+      position: relative; padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow: hidden; background: var(--wine-soft);
+    }
+    .river--hers { text-align: right; }
+    .river--his { text-align: left; }
+    .river__pattern { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .35; }
+    .river--hers .river__pattern { color: var(--coral); }
+    .river--his .river__pattern { color: var(--gold); }
+    .river__text { position: relative; z-index: 1; max-width: 360px; }
+    .river--hers .river__text { margin-left: auto; }
+    .river__kicker { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 clamp(14px, 2vw, 22px); }
+    .river__place { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'SOFT' 60, 'WONK' 1; font-size: clamp(48px, 6.5vw, 100px); line-height: .9; letter-spacing: -.03em; color: var(--ivory); margin: 0 0 clamp(16px, 2.4vw, 26px); }
+    .river__voice { font-family: var(--display); font-size: clamp(15px, 1.4vw, 19px); line-height: 1.55; color: var(--ivory-soft); margin: 0; font-style: italic; }
+    .seam { width: 3px; background: repeating-linear-gradient(180deg, var(--coral) 0 8px, var(--gold) 8px 16px); box-shadow: 0 0 28px rgba(226, 78, 66, .45); position: relative; }
+    .rivers__coda { grid-column: 1 / -1; text-align: center; font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(20px, 2.4vw, 30px); color: var(--gold); margin: clamp(28px, 4vw, 44px) 0 0; }
     @media (max-width: 860px) {
-      .gallery {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 16px;
-        padding-bottom: 24px;
-        -webkit-overflow-scrolling: touch;
-        max-width: 100%;
+      .rivers { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; min-height: 0; }
+      .seam { width: 100%; height: 3px; background: repeating-linear-gradient(90deg, var(--coral) 0 8px, var(--gold) 8px 16px); }
+      .river--hers, .river--his { text-align: center; }
+      .river--hers .river__text, .river--his .river__text { margin: 0 auto; }
+    }
+
+    /* --- STORY --- */
+    .story { padding-block: clamp(64px, 10vw, 140px); }
+    .story__layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .story__text { color: var(--ivory-soft); font-family: var(--text); font-size: clamp(16px, .4vw + 15px, 19px); line-height: 1.65; font-style: normal; min-width: 0; }
+    .story__text p { margin: 0 0 1.2em; }
+    .story__text > p:first-of-type::first-letter { initial-letter: 3; -webkit-initial-letter: 3; margin-right: .12em; color: var(--coral); font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1; }
+    .story__figure { margin: 0; min-width: 0; }
+    .story__figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: saturate(1.06) contrast(1.02); }
+    .story__figure figcaption { font-family: var(--sans); font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-top: 14px; opacity: .75; }
+    @media (max-width: 860px) { .story__layout { grid-template-columns: 1fr; } }
+
+    /* --- PROGRAMME --- */
+    .programme-section { padding-block: clamp(64px, 10vw, 140px); }
+    .programme { list-style: none; margin: 0; padding: 0 clamp(16px, 3.4vw, 44px) 0 clamp(28px, 3.4vw, 44px); position: relative; }
+    .programme::before { content: ''; position: absolute; left: 6px; top: 20px; bottom: 20px; width: 1px; background: linear-gradient(180deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent); }
+    .programme__item { position: relative; padding: clamp(20px, 2.6vw, 32px) 0; border-bottom: 1px solid rgba(184, 147, 90, .18); display: grid; grid-template-columns: minmax(140px, auto) 1fr auto; gap: clamp(14px, 2.4vw, 40px); align-items: baseline; }
+    .programme__item:last-child { border-bottom: 0; }
+    .programme__item::before { content: ''; position: absolute; left: calc(-1 * clamp(28px, 3.4vw, 44px) + .5px); top: calc(clamp(20px, 2.6vw, 32px) + .65em); width: 11px; height: 11px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 3px var(--wine), 0 0 0 4px var(--gold); }
+    .programme__day { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+    .programme__title { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; color: var(--ivory); }
+    .programme__place { font-family: var(--display); font-size: clamp(15px, 1.4vw, 18px); color: var(--ivory-soft); text-align: right; }
+    @media (max-width: 720px) { .programme__item { grid-template-columns: 1fr; gap: .4em; } .programme__place { text-align: left; } }
+    
+    /* --- LOCAL HELP --- */
+    .local-help { margin-top: clamp(32px, 5vw, 56px); padding-top: clamp(20px, 3vw, 28px); border-top: 1px solid var(--gold-faint); }
+    .local-help p { font-family: var(--display); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; color: var(--ivory-soft); margin: 0; }
+    .local-help strong { font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+
+    /* --- COLOURS --- */
+    .aso-section { padding-block: clamp(64px, 10vw, 140px); }
+    .aso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 48px); }
+    .aso { display: grid; gap: clamp(16px, 2vw, 22px); }
+    .aso__swatch { aspect-ratio: 1; position: relative; overflow: hidden; border: 1px solid var(--gold-soft); }
+    .aso__swatch::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, .06) 0 2px, transparent 2px 4px); }
+    .aso__swatch--green { background: linear-gradient(135deg, #1E3A2F 0%, #0F241D 100%); }
+    .aso__swatch--brown { background: linear-gradient(135deg, #3A2318 0%, #1E110B 100%); }
+    .aso__swatch--tuscan { background: linear-gradient(135deg, #E8D5B5 0%, #C9A46B 100%); }
+    .aso__name { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(22px, 2vw, 28px); line-height: 1; margin: 0 0 .4em; color: var(--ivory); }
+    .aso__desc { font-family: var(--text); font-size: 14px; line-height: 1.55; color: var(--ivory-soft); margin: 0; }
+    .aso__note { font-family: var(--sans); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); opacity: .7; margin: clamp(28px, 4vw, 48px) 0 0; }
+    @media (max-width: 860px) { .aso-grid { grid-template-columns: 1fr; gap: clamp(32px, 6vw, 48px); } .aso { grid-template-columns: 1fr 1.2fr; align-items: center; gap: 20px; } .aso__swatch { aspect-ratio: 1; max-width: 160px; } }
+    @media (max-width: 540px) { .aso { grid-template-columns: 1fr; } .aso__swatch { aspect-ratio: 2/1; max-width: none; } }
+
+    /* --- GALLERY --- */
+    .gallery-section { padding-block: clamp(64px, 10vw, 140px); }
+    .gallery-wrapper { position: relative; width: 100%; }
+    .gallery { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: clamp(16px, 2vw, 24px); padding-bottom: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery__item { flex: 0 0 85%; scroll-snap-align: center; margin: 0; position: relative; }
+    @media (min-width: 720px) { .gallery__item { flex-basis: 60%; } }
+    @media (min-width: 1100px) { .gallery__item { flex-basis: 45%; } }
+    .gallery__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(1.06) contrast(1.02); display: block; cursor: zoom-in; }
+    .gallery__caption { position: absolute; left: clamp(16px, 2vw, 24px); bottom: clamp(16px, 2vw, 24px); font-family: var(--sans); font-size: 9.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); background: rgba(26, 18, 16, .78); padding: 7px 12px; backdrop-filter: blur(8px); }
+    .gallery-next, .gallery-prev { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--wine); border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .gallery-next { right: 8px; }
+    .gallery-prev { left: 8px; }
+    .gallery-next:hover, .gallery-prev:hover { color: var(--ivory); border-color: var(--ivory); }
+
+    /* --- LETTERS --- */
+    .letters-section { padding-block: clamp(64px, 10vw, 140px); }
+    .letters__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--gold-faint); }
+    @media (min-width: 860px) { .letters__list { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); } }
+    .letter { padding: clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--gold-faint); }
+    .letter p { font-family: var(--text); font-style: normal; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--ivory); margin: 0 0 .7em; text-wrap: pretty; }
+    .letter cite { font-family: var(--sans); font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); opacity: .85; }
+    .letter-form { max-width: 70ch; margin-top: clamp(32px, 5vw, 56px); }
+
+    /* --- RSVP --- */
+    .rsvp-section { padding-block: clamp(72px, 12vw, 160px); }
+    .rsvp-card { background: var(--ivory); color: var(--wine); padding: clamp(36px, 6vw, 72px); max-width: 640px; margin-inline: auto; position: relative; }
+    .rsvp-card::before { content: ''; position: absolute; inset: -12px; border: 1px solid var(--gold-soft); pointer-events: none; }
+    .rsvp-card .kicker { color: var(--wine); opacity: .6; }
+    .rsvp-card .h2 { color: var(--wine); margin-bottom: clamp(24px, 3.4vw, 36px); }
+    .rsvp-card .field > span { color: rgba(42, 14, 20, .7); }
+    .rsvp-card .field input, .rsvp-card .field textarea { color: var(--wine); border-bottom-color: rgba(42, 14, 20, .3); }
+    .rsvp-card .field input:focus, .rsvp-card .field textarea:focus { border-bottom-color: var(--coral); }
+    .rsvp-card input[type="email"]:invalid:not(:placeholder-shown) { border-bottom-color: var(--coral); color: var(--coral); }
+    .rsvp-card .field input::placeholder, .rsvp-card .field textarea::placeholder { color: rgba(42, 14, 20, .35); }
+    .rsvp-card .btn { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+    .rsvp-card .btn:hover { background: var(--coral); border-color: var(--coral); }
+    .radio-group { display: flex; flex-direction: column; gap: 1em; margin-bottom: clamp(18px, 2.4vw, 26px); }
+    @media (min-width: 480px) { .radio-group { flex-direction: row; gap: 2em; } }
+    .radio-label { display: flex; align-items: center; gap: 0.8em; cursor: pointer; font-family: var(--display); font-style: italic; font-size: clamp(16px, 1.4vw, 19px); color: var(--wine); }
+    .radio-label input[type="radio"] { appearance: none; width: 16px; height: 16px; border: 1px solid rgba(42, 14, 20, 0.4); border-radius: 50%; outline: none; transition: border-color var(--dur), border-width var(--dur); margin: 0; background: transparent; cursor: pointer; }
+    .radio-label input[type="radio"]:checked { border-color: var(--coral); border-width: 5px; }
+    .rsvp-done__title { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; margin: 0 0 .5em; }
+    .rsvp-done__text { margin: 0 0 clamp(22px, 3vw, 32px); color: rgba(42, 14, 20, .72); text-wrap: pretty; }
+    .rsvp-done__fallback { margin: clamp(20px, 3vw, 28px) 0 0; font-family: var(--sans); font-size: 11px; line-height: 1.7; letter-spacing: .05em; color: rgba(42, 14, 20, .65); }
+    .rsvp-done__fallback a { color: var(--coral); text-decoration: none; border-bottom: 1px solid var(--coral-soft); }
+
+    /* --- THANK YOU --- */
+    .thanks { padding-block: clamp(64px, 10vw, 140px); }
+    .thanks__inner { max-width: 720px; margin: 0 auto; text-align: center; }
+    .thanks__lede { font-family: var(--display); font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; color: var(--ivory-soft); margin: 0 0 clamp(40px, 6vw, 64px); text-wrap: pretty; }
+    .thanks__next { border-top: 1px solid var(--gold-faint); padding-top: clamp(32px, 4vw, 48px); text-align: left; }
+    .thanks__next-title { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin: 0 0 clamp(20px, 3vw, 28px); }
+    .thanks__next-list { list-style: none; margin: 0; padding: 0; }
+    .thanks__next-list li { font-family: var(--text); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; color: var(--ivory-soft); padding: clamp(14px, 2vw, 20px) 0; border-bottom: 1px solid var(--gold-faint); }
+    .thanks__next-list li:last-child { border-bottom: 0; }
+    .thanks__next-list span { display: inline-block; min-width: 8em; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory); margin-right: 1em; }
+
+    /* --- FOOTER --- */
+    .footer { background: var(--wine-deep); padding-block: clamp(64px, 10vw, 120px) clamp(40px, 6vw, 64px); text-align: center; }
+    .footer__monogram { width: 76px; height: 76px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; margin: 0 auto clamp(28px, 4vw, 44px); font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1; font-size: 26px; color: var(--coral); letter-spacing: -.02em; }
+    .footer__line { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(18px, 1.8vw, 22px); color: var(--ivory-soft); margin: 0 0 clamp(24px, 3vw, 32px); }
+    .footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em 1.6em; margin: 0 0 clamp(32px, 4vw, 48px); font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+    .footer__nav a { color: var(--gold); text-decoration: none; transition: color var(--dur); }
+    .footer__nav a:hover { color: var(--coral); }
+    .footer__colophon { font-family: var(--sans); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory-faint); margin: 0; opacity: .6; }
+    .footer__help { margin: 0 0 clamp(24px, 4vw, 40px); padding-top: clamp(24px, 4vw, 40px); border-top: 1px solid var(--gold-faint); font-family: var(--sans); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory-soft); }
+    .footer__help p { margin: 0 0 8px; }
+    .footer__help a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-soft); transition: color var(--dur), border-color var(--dur); }
+    .footer__help a:hover { color: var(--coral); border-bottom-color: var(--coral); }
+
+    /* --- PASSWORD GATE --- */
+    .password-gate { position: fixed; inset: 0; background: var(--wine); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.5s ease, visibility 0.5s ease; }
+    .password-gate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .password-gate__box { background: var(--ivory); color: var(--wine); padding: clamp(36px, 6vw, 72px); max-width: 440px; width: 100%; position: relative; border: 1px solid var(--gold-soft); text-align: center; }
+    .password-gate__box::before { content: ''; position: absolute; inset: -12px; border: 1px solid var(--gold-soft); pointer-events: none; }
+    .password-gate__box .kicker { color: var(--wine); opacity: 0.6; }
+    .password-gate__box .h2 { color: var(--wine); }
+    .password-gate__box .field input { color: var(--wine); border-bottom-color: rgba(42, 14, 20, 0.3); text-align: center; }
+    .password-gate__box .field input:focus { border-bottom-color: var(--coral); }
+    .password-gate__box .btn { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+    .password-gate__box .btn:hover { background: var(--coral); border-color: var(--coral); }
+    body.locked { overflow: hidden; }
+    body.locked > *:not(.password-gate):not(script):not(#page-loader) { display: none !important; }
+
+    /* --- LOADING SCREEN --- */
+    #page-loader { position: fixed; inset: 0; background: var(--wine); z-index: 10000; display: grid; place-items: center; transition: opacity 0.8s ease; }
 
-        /* Hide scrollbar for a clean look */
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-
-      .gallery::-webkit-scrollbar {
-        display: none;
-      }
-
-      .gallery__item {
-        /* Takes up 85% of the screen so the next image peeks in */
-        flex: 0 0 85%;
-        scroll-snap-align: center;
-      }
-
-      .gallery-next,
-      .gallery-prev {
-        display: flex;
-        /* Show arrows on mobile */
-      }
-    }
-
-    /* ============================================================
-   12. WISHING WELL (Gifts)
-   ============================================================ */
-    .wishing-well {
-      padding-block: clamp(64px, 10vw, 140px);
-    }
-
-    .wishing-well__card {
-      background: var(--ivory);
-      color: var(--wine);
-      padding: clamp(36px, 6vw, 72px);
-      max-width: 640px;
-      margin-inline: auto;
-      position: relative;
-      text-align: center;
-      border: 1px solid var(--gold-soft);
-    }
-
-    .wishing-well__card .kicker {
-      color: var(--wine);
-      opacity: .6;
-    }
-
-    .wishing-well__card .h2 {
-      color: var(--wine);
-      margin-bottom: 24px;
-    }
-
-    .wishing-well__text {
-      font-family: var(--display);
-      font-size: clamp(16px, 1.4vw, 19px);
-      line-height: 1.6;
-      margin-bottom: 32px;
-      color: rgba(42, 14, 20, 0.8);
-    }
-
-    .wishing-well__details {
-      font-family: var(--display);
-      font-size: clamp(16px, 1.4vw, 19px);
-      line-height: 1.8;
-      margin-bottom: 32px;
-      padding: 20px;
-      background: rgba(42, 14, 20, 0.04);
-      border-left: 3px solid var(--coral);
-      text-align: left;
-    }
-
-    .wishing-well__details p {
-      margin: 0;
-    }
-
-    .wishing-well__details strong {
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: inline-block;
-      width: 130px;
-    }
-
-    /* ============================================================
-   13. LETTERS
-   ============================================================ */
-    .letters-section {
-      padding-block: clamp(64px, 10vw, 140px)
-    }
-
-    .letters__list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      /* 1 column on mobile */
-      border-top: 1px solid var(--gold-faint);
-    }
-
-    @media (min-width: 860px) {
-      .letters__list {
-        grid-template-columns: 1fr 1fr;
-        /* 2 columns on desktop */
-        column-gap: clamp(32px, 5vw, 72px);
-      }
-    }
-
-    .letter {
-      padding: clamp(24px, 3vw, 36px) 0;
-      border-bottom: 1px solid var(--gold-faint);
-    }
-
-    .letter p {
-      font-family: var(--text);
-      /* Newsreader */
-      font-style: normal;
-      /* Removes the italics */
-      font-size: clamp(17px, 1.6vw, 20px);
-      line-height: 1.6;
-      color: var(--ivory);
-      margin: 0 0 .7em;
-      text-wrap: pretty;
-    }
-
-    .letter cite {
-      font-family: var(--sans);
-      font-style: normal;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      opacity: .85;
-    }
-
-    /* ============================================================
-   14. FORMS
-   ============================================================ */
-    .field {
-      display: block;
-      margin-bottom: clamp(18px, 2.4vw, 26px)
-    }
-
-    .field>span {
-      display: block;
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: .65em;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      font: inherit;
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(17px, 1.5vw, 21px);
-      line-height: 1.5;
-      color: var(--ivory);
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid rgba(184, 147, 90, .4);
-      border-radius: 0;
-      padding: .5em 0;
-      appearance: none;
-      transition: border-color var(--dur) var(--ease);
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-bottom-color: var(--coral);
-    }
-
-    .field textarea {
-      resize: vertical;
-      min-height: 2.6em
-    }
-
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: rgba(245, 239, 230, .35)
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--wine);
-      background: var(--gold);
-      border: 1px solid var(--gold);
-      border-radius: 0;
-      padding: 1.1em 2em;
-      transition:
-        background var(--dur) var(--ease),
-        color var(--dur) var(--ease),
-        transform var(--dur) var(--ease);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn:hover {
-      background: var(--coral);
-      border-color: var(--coral);
-      color: var(--ivory)
-    }
-
-    .btn:active {
-      transform: scale(.97)
-    }
-
-    .btn--wide {
-      width: 100%
-    }
-
-    .letter-form {
-      max-width: 70ch;
-      margin-top: clamp(32px, 5vw, 56px)
-    }
-
-    /* ============================================================
-   RSVP CUSTOM FIELDS
-   ============================================================ */
-    .radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 1em;
-      margin-bottom: clamp(18px, 2.4vw, 26px);
-    }
-
-    @media (min-width: 480px) {
-      .radio-group {
-        flex-direction: row;
-        gap: 2em;
-      }
-    }
-
-    .radio-label {
-      display: flex;
-      align-items: center;
-      gap: 0.8em;
-      cursor: pointer;
-      font-family: var(--display);
-      font-style: italic;
-      font-size: clamp(16px, 1.4vw, 19px);
-      color: var(--wine);
-    }
-
-    .radio-label input[type="radio"] {
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border: 1px solid rgba(42, 14, 20, 0.4);
-      border-radius: 50%;
-      outline: none;
-      transition: border-color var(--dur) var(--ease), border-width var(--dur) var(--ease);
-      margin: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .radio-label input[type="radio"]:checked {
-      border-color: var(--coral);
-      border-width: 5px;
-    }
-
-    /* Dropdown Styling */
-    .field select {
-      width: 100%;
-      font: inherit;
-      font-family: var(--display);
-      font-style: italic;
-      font-size: clamp(17px, 1.5vw, 21px);
-      line-height: 1.5;
-      color: inherit;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid rgba(184, 147, 90, .4);
-      border-radius: 0;
-      padding: .5em 0;
-      padding-right: 1.5em;
-      /* <-- ADD THIS (Makes room for the arrow) */
-      appearance: none;
-      outline: none;
-      cursor: pointer;
-      text-overflow: ellipsis;
-      /* <-- ADD THIS (Adds ... if text is somehow still too long) */
-      white-space: nowrap;
-      /* <-- ADD THIS */
-      overflow: hidden;
-      /* <-- ADD THIS */
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23888888%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat;
-      background-position: right .5em top 50%;
-      background-size: .65em auto;
-    }
-
-    /* Dropdown specific fix inside the ivory RSVP card */
-    .rsvp-card .field select {
-      color: var(--wine);
-      border-bottom-color: rgba(42, 14, 20, 0.3);
-      background-color: rgba(42, 14, 20, 0.03);
-      /* Subtle tint so it looks clickable */
-      padding-left: 0.5em;
-    }
-
-    /* Force the dropdown menu options to be legible */
-    .rsvp-card .field select option {
-      color: var(--wine);
-      background-color: var(--ivory);
-    }
-
-    .field select:focus {
-      border-bottom-color: var(--coral);
-    }
-
-    .field-select-group {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0 clamp(16px, 3vw, 24px);
-    }
-
-    /* Switch to a perfect 2x2 grid on larger screens */
-    @media (min-width: 480px) {
-      .field-select-group {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    /* Ensure long labels don't break the boxes */
-    .field-select-group .field {
-      min-width: 0;
-    }
-
-    /* ----------------- */
-
-    @media (min-width: 600px) {
-      .field-select-group {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    /* ============================================================
-   15. RSVP
-   ============================================================ */
-    .rsvp-section {
-      padding-block: clamp(72px, 12vw, 160px)
-    }
-
-    .rsvp-card {
-      background: var(--ivory);
-      color: var(--wine);
-      padding: clamp(36px, 6vw, 72px);
-      max-width: 640px;
-      margin-inline: auto;
-      position: relative;
-    }
-
-    .rsvp-card::before {
-      content: '';
-      position: absolute;
-      inset: -12px;
-      border: 1px solid var(--gold-soft);
-      pointer-events: none;
-    }
-
-    .rsvp-card .kicker {
-      color: var(--wine);
-      opacity: .6
-    }
-
-    .rsvp-card .h2 {
-      color: var(--wine);
-      margin-bottom: clamp(24px, 3.4vw, 36px)
-    }
-
-    .rsvp-card .field>span {
-      color: rgba(42, 14, 20, .7)
-    }
-
-    .rsvp-card .field input,
-    .rsvp-card .field textarea {
-      color: var(--wine);
-      border-bottom-color: rgba(42, 14, 20, .3);
-    }
-
-    .rsvp-card .field input:focus,
-    .rsvp-card .field textarea:focus {
-      border-bottom-color: var(--coral)
-    }
-
-    /* ADD THIS NEW RULE HERE */
-    .rsvp-card input[type="email"]:invalid:not(:placeholder-shown) {
-      border-bottom-color: var(--coral);
-      color: var(--coral);
-    }
-
-    .rsvp-card .field input::placeholder,
-    .rsvp-card .field textarea::placeholder {
-      color: rgba(42, 14, 20, .35)
-    }
-
-    .rsvp-card .btn {
-      background: var(--wine);
-      border-color: var(--wine);
-      color: var(--ivory);
-    }
-
-    .rsvp-card .btn:hover {
-      background: var(--coral);
-      border-color: var(--coral)
-    }
-
-    .rsvp-done__title {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(28px, 3.6vw, 44px);
-      line-height: 1.05;
-      margin: 0 0 .5em;
-    }
-
-    .rsvp-done__text {
-      margin: 0 0 clamp(22px, 3vw, 32px);
-      color: rgba(42, 14, 20, .72);
-      text-wrap: pretty;
-    }
-
-    /* ============================================================
-   16. FOOTER
-   ============================================================ */
-    .footer {
-      background: var(--wine-deep);
-      padding-block: clamp(64px, 10vw, 120px) clamp(40px, 6vw, 64px);
-      text-align: center;
-    }
-
-    .footer__monogram {
-      width: 76px;
-      height: 76px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin: 0 auto clamp(28px, 4vw, 44px);
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1;
-      font-size: 26px;
-      color: var(--coral);
-      letter-spacing: -.02em;
-    }
-
-    .footer__line {
-      font-family: var(--display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: clamp(18px, 1.8vw, 22px);
-      color: var(--ivory-soft);
-      margin: 0 0 clamp(24px, 3vw, 32px);
-    }
-
-    .footer__nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: .4em 1.6em;
-      margin: 0 0 clamp(32px, 4vw, 48px);
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-
-    .footer__nav a {
-      color: var(--gold);
-      text-decoration: none;
-      transition: color var(--dur) var(--ease);
-    }
-
-    .footer__nav a:hover {
-      color: var(--coral)
-    }
-
-    .footer__colophon {
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--ivory-faint);
-      margin: 0;
-      opacity: .6;
-    }
-
-    .footer__help {
-      margin: 0 0 clamp(24px, 4vw, 40px);
-      padding-top: clamp(24px, 4vw, 40px);
-      border-top: 1px solid var(--gold-faint);
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--ivory-soft);
-    }
-
-    .footer__help p {
-      margin: 0 0 8px;
-    }
-
-    .footer__help a {
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid var(--gold-soft);
-      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-    }
-
-    .footer__help a:hover {
-      color: var(--coral);
-      border-bottom-color: var(--coral);
-    }
-
-    /* ============================================================
-   17. REVEALS
-   ============================================================ */
-    .js [data-reveal] {
-      opacity: 0;
-      transform: scale(1.04) translateY(12px);
-      transition:
-        opacity var(--slow) var(--ease),
-        transform var(--slow) var(--ease);
-      transition-delay: var(--d, 0ms);
-    }
-
-    .js [data-reveal].in {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-
-    /* ============================================================
-   PASSWORD GATE
-   ============================================================ */
-    .password-gate {
-      position: fixed;
-      inset: 0;
-      background: var(--wine);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .password-gate.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .password-gate__box {
-      background: var(--ivory);
-      color: var(--wine);
-      padding: clamp(36px, 6vw, 72px);
-      max-width: 440px;
-      width: 100%;
-      position: relative;
-      border: 1px solid var(--gold-soft);
-      text-align: center;
-    }
-
-    .password-gate__box::before {
-      content: '';
-      position: absolute;
-      inset: -12px;
-      border: 1px solid var(--gold-soft);
-      pointer-events: none;
-    }
-
-    .password-gate__box .kicker {
-      color: var(--wine);
-      opacity: 0.6;
-    }
-
-    .password-gate__box .h2 {
-      color: var(--wine);
-    }
-
-    .password-gate__box .field input {
-      color: var(--wine);
-      border-bottom-color: rgba(42, 14, 20, 0.3);
-      text-align: center;
-    }
-
-    .password-gate__box .field input:focus {
-      border-bottom-color: var(--coral);
-    }
-
-    .password-gate__box .btn {
-      background: var(--wine);
-      border-color: var(--wine);
-      color: var(--ivory);
-    }
-
-    .password-gate__box .btn:hover {
-      background: var(--coral);
-      border-color: var(--coral);
-    }
-
-    /* Hide the body until the password is entered */
-    body.locked {
-      overflow: hidden;
-    }
-
-    body.locked>*:not(.password-gate):not(script) {
-      display: none !important;
-    }
-
-    /* ============================================================
-   18. PREFERENCES
-   ============================================================ */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: .001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .001ms !important;
-      }
-
-      .js [data-reveal] {
-        opacity: 1;
-        transform: none;
-      }
-    }
   </style>
 </head>
 
 <body class="locked">
 
   <script>document.documentElement.classList.add('js');</script>
+
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div id="page-loader">
+    <div style="text-align: center;">
+      <svg width="80" height="80" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="289" stroke-dashoffset="289">
+          <animate attributeName="stroke-dashoffset" from="289" to="0" dur="1.5s" fill="freeze" />
+        </circle>
+        <text x="50" y="60" font-family="'Fraunces', serif" font-style="italic" font-size="28" fill="var(--coral)" text-anchor="middle" opacity="0">
+          M&amp;I
+          <animate attributeName="opacity" from="0" to="1" dur="1s" begin="1s" fill="freeze" />
+        </text>
+      </svg>
+    </div>
+  </div>
+
   <!-- ==================== PASSWORD GATE ==================== -->
   <div id="password-gate" class="password-gate">
     <div class="password-gate__box">
@@ -1805,8 +428,7 @@
           <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password" required />
         </label>
         <button class="btn btn--wide" type="submit">Enter</button>
-        <p id="passwordError" style="color: var(--coral); font-size: 14px; margin-top: 16px; display: none;">Incorrect
-          password.</p>
+        <p id="passwordError" style="color: var(--coral); font-size: 14px; margin-top: 16px; display: none;">Incorrect password.</p>
       </form>
     </div>
   </div>
@@ -1824,10 +446,10 @@
     <a href="#story">Our Story</a>
     <a href="#programme">Programme</a>
     <a href="#aso">Colours</a>
-    <a href="#menu">The Feast</a>
     <a href="#gallery">Photographs</a>
     <a href="#letters">Letters</a>
     <a href="#rsvp">RSVP</a>
+    <a href="#registry">Gifts</a>
   </nav>
 
   <!-- ==================== BEAD RAIL ==================== -->
@@ -1837,11 +459,10 @@
     <a href="#story" class="bead" data-bead="story" data-label="Our story" aria-label="Our story"></a>
     <a href="#programme" class="bead" data-bead="programme" data-label="Programme" aria-label="Programme"></a>
     <a href="#aso" class="bead" data-bead="aso" data-label="Colours" aria-label="Colours"></a>
-    <a href="#menu" class="bead" data-bead="menu" data-label="The Feast" aria-label="The Feast"></a>
     <a href="#gallery" class="bead" data-bead="gallery" data-label="Photographs" aria-label="Photographs"></a>
     <a href="#letters" class="bead" data-bead="letters" data-label="Letters" aria-label="Letters"></a>
     <a href="#rsvp" class="bead" data-bead="rsvp" data-label="RSVP" aria-label="RSVP"></a>
-    <a href="#gifts" class="bead" data-bead="gifts" data-label="Wishing Well" aria-label="Wishing Well"></a>
+    <a href="#registry" class="bead" data-bead="registry" data-label="Gifts" aria-label="Gifts"></a>
   </nav>
 
   <!-- ==================== HERO ==================== -->
@@ -1866,18 +487,17 @@
         <span><span class="num" data-countdown="hours">&mdash;</span> <span class="unit">hours</span></span>
         <span aria-hidden="true">&middot;</span>
         <span><span class="num" data-countdown="minutes">&mdash;</span> <span class="unit">minutes</span></span>
+        <span aria-hidden="true">&middot;</span>
+        <span><span class="num" data-countdown="seconds">&mdash;</span> <span class="unit">seconds</span></span>
       </div>
     </div>
-
-
 
     <div class="hero__bottom">
       <!-- Button Row -->
       <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
 
         <!-- 1. Add to Calendar -->
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mmedara+%26+Ikedinachi%27s+Wedding&dates=20281216T070000Z/20281216T130000Z&details=Join+us+for+the+white+wedding+and+reception+in+Eket!&location=The+Palm+Court,+Eket"
-          target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 10px; padding: 0.8em 1.6em;">
+        <a data-calendar href="#" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 10px; padding: 0.8em 1.6em;">
           Add to Calendar
         </a>
 
@@ -1891,12 +511,10 @@
 
         <!-- 3. Wedding Photos (Hidden until Dec 17, 2028) -->
         <div data-reveal-date="2028-12-17" style="display: flex;">
-          <a href="[YOUR_GOOGLE_PHOTOS_LINK_HERE]" target="_blank" rel="noopener" class="btn btn--ghost"
-            style="font-size: 10px; padding: 0.8em 1.6em;">
+          <a href="[YOUR_GOOGLE_PHOTOS_LINK_HERE]" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 10px; padding: 0.8em 1.6em;">
             Wedding Photos
           </a>
         </div>
-
       </div>
 
       <div class="hero__bottom-row">
@@ -1907,12 +525,40 @@
     </div>
   </header>
 
-  <!-- ==================== HERO PHOTO ==================== -->
-  <figure class="hero-photo" data-reveal>
-    <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-hero/1600/1067"
-      alt="Mmedara and Ikedinachi, photographed at golden hour." width="1600" height="1067" class="hero-photo__img"
-      fetchpriority="high" />
-    <figcaption class="hero-photo__caption">The two of them, unhurried.</figcaption>
+  <!-- ==================== HERO PHOTO (Animation) ==================== -->
+  <figure class="hero-photo" id="heroPhoto">
+    <div class="hero-photo__frame" style="display: grid; place-items: center;">
+      <svg viewBox="0 0 200 200" width="100%" height="100%" style="max-width: 400px; opacity: 0.9;">
+        <defs>
+          <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--gold)" />
+            <stop offset="100%" stop-color="#E8D5B5" />
+          </linearGradient>
+        </defs>
+        
+        <!-- Left Ring -->
+        <circle cx="80" cy="100" r="40" fill="none" stroke="url(#gold-grad)" stroke-width="2">
+          <animateTransform attributeName="transform" type="rotate" from="0 80 100" to="360 80 100" dur="20s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Right Ring -->
+        <circle cx="120" cy="100" r="40" fill="none" stroke="url(#gold-grad)" stroke-width="2">
+          <animateTransform attributeName="transform" type="rotate" from="360 120 100" to="0 120 100" dur="20s" repeatCount="indefinite" />
+        </circle>
+        
+        <!-- Center Sparkle -->
+        <circle cx="100" cy="100" r="3" fill="var(--coral)">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+      <figcaption class="hero-photo__overlay">
+        <p class="hero-photo__eyebrow">Two rivers, one sea</p>
+        <p class="hero-photo__date">
+          <span data-hide-date="2028-12-17">16 &middot; XII &middot; 2028</span>
+          <span data-reveal-date="2028-12-17">Just married</span>
+        </p>
+      </figcaption>
+    </div>
   </figure>
 
   <!-- ==================== TWO RIVERS ==================== -->
@@ -2000,9 +646,8 @@
       </div>
 
       <figure class="story__figure" data-reveal style="--d:120ms">
-        <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-story/900/1200"
-          alt="A candid photograph from the archive — the flat in Lekki." width="900" height="1200" loading="lazy" />
-        <figcaption>University days, 2020</figcaption>
+        <img id="storyPhotoImg" src="" alt="Mmedara and Ikedinachi" width="900" height="1200" loading="lazy" />
+        <figcaption id="storyPhotoCaption"></figcaption>
       </figure>
     </div>
   </section>
@@ -2042,6 +687,19 @@
         </span>
       </li>
     </ol>
+
+    <!-- Local Help (Moved from Travel) -->
+    <div class="local-help">
+      <p class="kicker">Local help</p>
+      <p>
+        If you are lost or delayed, please do not call the bride or groom. Reach out to our
+        coordinators instead:<br><br>
+        <strong>[Coordinator Name 1]:</strong>
+        <a href="tel:[Phone Number 1]" class="map-link">[Phone Number 1]</a><br>
+        <strong>[Coordinator Name 2]:</strong>
+        <a href="tel:[Phone Number 2]" class="map-link">[Phone Number 2]</a>
+      </p>
+    </div>
 
     <!-- Buttons Row (Inside Programme Section) -->
     <div style="margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
@@ -2096,70 +754,6 @@
     </div>
 
     <p class="aso__note">We kindly ask our guests to dress in these colours for the celebration.</p>
-
-    <!-- Local Help (Moved from Travel) -->
-    <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--gold-faint);">
-      <p class="kicker">Local Help</p>
-      <p
-        style="font-family: var(--display); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; color: var(--ivory-soft); margin: 0;">
-        If you are lost or delayed, please do not call the bride or groom. Reach out to our coordinators
-        instead:<br><br>
-        <strong>[Coordinator Name 1]:</strong> <a href="tel:[Phone Number 1]" class="map-link">[Phone Number 1]</a><br>
-        <strong>[Coordinator Name 2]:</strong> <a href="tel:[Phone Number 2]" class="map-link">[Phone Number 2]</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ==================== THE FEAST (MENU) ==================== -->
-  <section class="menu-section wrap" id="menu" aria-labelledby="menu-title">
-    <p class="kicker">The provisions</p>
-    <h2 class="h2" id="menu-title">What we&rsquo;ll eat</h2>
-
-    <div class="menu-grid">
-
-      <!-- Rice Dishes -->
-      <div class="menu-category" data-reveal>
-        <h3 class="menu-category__title">Rice Dishes</h3>
-        <ul class="menu-list">
-          <li>Jollof Rice</li>
-          <li>Fried Rice</li>
-          <li>White Rice with Shredded Beef Sauce</li>
-        </ul>
-      </div>
-
-      <!-- Soups -->
-      <div class="menu-category" data-reveal style="--d:100ms">
-        <h3 class="menu-category__title">Soups</h3>
-        <ul class="menu-list">
-          <li>Fisherman Soup</li>
-          <li>Afang Soup</li>
-          <li>White Soup</li>
-          <li>Egusi Soup</li>
-        </ul>
-      </div>
-
-      <!-- Sides & Swallow -->
-      <div class="menu-category" data-reveal style="--d:200ms">
-        <h3 class="menu-category__title">Sides & Swallow</h3>
-        <ul class="menu-list">
-          <li>Salad</li>
-          <li>Moi-moi</li>
-          <li class="menu-list__divider">Eba &middot; Fufu &middot; Semo</li>
-          <li>Pounded Yam &middot; Wheat</li>
-        </ul>
-      </div>
-
-      <!-- Proteins -->
-      <div class="menu-category" data-reveal style="--d:300ms">
-        <h3 class="menu-category__title">Proteins</h3>
-        <ul class="menu-list">
-          <li>Fish</li>
-          <li>Beef</li>
-          <li>Chicken</li>
-        </ul>
-      </div>
-
-    </div>
   </section>
 
   <!-- ==================== GALLERY ==================== -->
@@ -2185,45 +779,23 @@
         </svg>
       </button>
 
-      <div class="gallery">
-        <figure class="gallery__item" data-reveal>
-          <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-g1/900/1125"
-            alt="An early photograph together, Lekki, 2017." width="900" height="1125" loading="lazy" />
-          <figcaption class="gallery__caption">Lekki &middot; 2017</figcaption>
-        </figure>
-
-        <figure class="gallery__item" data-reveal style="--d:100ms">
-          <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-g2/900/1125"
-            alt="Her grandmother's compound in Onna, late afternoon." width="900" height="1125" loading="lazy" />
-          <figcaption class="gallery__caption">Onna &middot; late afternoon</figcaption>
-        </figure>
-
-        <figure class="gallery__item" data-reveal style="--d:200ms">
-          <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-g3/900/1125"
-            alt="A portrait at the Yaba bus stop, where it began." width="900" height="1125" loading="lazy" />
-          <figcaption class="gallery__caption">Yaba &middot; where it began</figcaption>
-        </figure>
-
-        <figure class="gallery__item" data-reveal style="--d:300ms">
-          <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-g4/900/1125" alt="A candid moment from the archive."
-            width="900" height="1125" loading="lazy" />
-          <figcaption class="gallery__caption">The journey &middot; ongoing</figcaption>
-        </figure>
-
-        <figure class="gallery__item" data-reveal style="--d:400ms">
-          <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-g5/900/1125" alt="Another photograph together."
-            width="900" height="1125" loading="lazy" />
-          <figcaption class="gallery__caption">Us &middot; always</figcaption>
-        </figure>
-
-        <figure class="gallery__item" data-reveal style="--d:500ms">
-          <img src="https://picsum.photos/seed/Mmedara-Ikedinachi-g6/900/1125" alt="A final portrait." width="900"
-            height="1125" loading="lazy" />
-          <figcaption class="gallery__caption">Looking forward</figcaption>
-        </figure>
+      <div class="gallery" id="galleryContainer">
+        <!-- Items injected by JS -->
       </div>
 
     </div>
+
+    <p style="text-align: center; margin: clamp(28px, 4vw, 44px) 0 0;">
+      <a href="[YOUR_GOOGLE_PHOTOS_LINK_HERE]" target="_blank" rel="noopener"
+        class="btn btn--ghost" style="font-size: 10px; padding: .9em 1.8em;">
+        View the full album
+      </a>
+    </p>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photograph viewer">
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+      <img class="lightbox__img" id="lightboxImg" alt="" />
+    </dialog>
   </section>
 
   <!-- ==================== LETTERS ==================== -->
@@ -2272,6 +844,12 @@
         <cite>&mdash; The Okonkwos</cite>
       </li>
     </ul>
+    
+    <div style="text-align: center; margin-top: 2em;">
+      <a href="wishes.html" class="btn btn--ghost" style="font-size: 10px; padding: 0.9em 1.8em;">
+        Read all wishes &nbsp;&rarr;
+      </a>
+    </div>
   </section>
 
   <!-- ==================== RSVP ==================== -->
@@ -2322,30 +900,94 @@
         <p class="rsvp-done__title">Received.</p>
         <p class="rsvp-done__text">We&rsquo;ve received your reply. We will be in touch soon with your specific event
           invitation and further details.</p>
+
+        <a data-calendar href="#" target="_blank" rel="noopener" class="btn btn--wide" id="rsvpCalendar" style="margin-bottom: 14px;">
+          Add to Calendar
+        </a>
+
         <button class="btn btn--wide" type="button" id="rsvpAgain">Send another reply</button>
+
+        <p class="rsvp-done__fallback">
+          If you don&rsquo;t receive a confirmation email within 48&nbsp;hours, please write to
+          <a href="mailto:mediumana@gmail.com">mediumana@gmail.com</a> so we can confirm your reply.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== WISHING WELL ==================== -->
-  <section class="wishing-well wrap" id="gifts" aria-labelledby="gifts-title">
-    <div class="wishing-well__card">
-      <p class="kicker">Wishing Well</p>
-      <h2 class="h2" id="gifts-title">Gifts of Love</h2>
+  <!-- ==================== REGISTRY SNEAK PEEK ==================== -->
+  <section class="registry-section wrap" id="registry" aria-labelledby="registry-title">
+    <p class="kicker">The registry</p>
+    <h2 class="h2" id="registry-title">Gifts for our home</h2>
 
-      <p class="wishing-well__text">
-        Your presence at our wedding is the greatest gift we could ask for. However, if you would like to bless us with
-        a
-        cash gift as we begin our life together, we have set up a wishing well.
-      </p>
+    <p class="lede" style="max-width: 62ch; margin-bottom: clamp(28px, 4vw, 44px);">
+      Your presence is the gift we treasure most. But if you would like to bless us with
+      something for our home, choose an item below or add to our cash fund. Every gift is
+      logged with gratitude.
+    </p>
 
-      <div class="wishing-well__details">
-        <p><strong>Bank:</strong> [YOUR BANK NAME]</p>
-        <p><strong>Account Name:</strong> [YOUR ACCOUNT NAME]</p>
-        <p><strong>Account Number:</strong> <span id="account-number">[YOUR ACCOUNT NUMBER]</span></p>
+    <div class="registry-grid" id="registryGrid" aria-live="polite">
+      <!-- cards injected from JS (limited to 3) -->
+    </div>
+
+    <p class="registry__more" data-reveal>
+      <a href="registry.html" class="btn btn--ghost" style="font-size: 10px; padding: .9em 1.8em;">
+        See all gifts &nbsp;&rarr;
+      </a>
+    </p>
+
+    <!-- Cash fund + bank transfer fallback -->
+    <div class="cash-fund" data-reveal>
+      <div class="cash-fund__inner">
+        <p class="kicker">Or simply give</p>
+        <h3 class="cash-fund__title">Any amount, any reason</h3>
+        <p class="cash-fund__text">
+          Not drawn to a specific item? A gift toward our life together is just as
+          treasured. There is no minimum and no expectation.
+        </p>
+        <button class="btn cash-fund__btn" type="button" id="cashFundBtn">
+          Give to the cash fund
+        </button>
+
+        <details class="cash-fund__transfer">
+          <summary>Prefer a direct bank transfer?</summary>
+          <div class="cash-fund__transfer-body">
+            <p><strong>Bank:</strong> [YOUR BANK NAME]</p>
+            <p><strong>Account Name:</strong> [YOUR ACCOUNT NAME]</p>
+            <p><strong>Account Number:</strong> <span id="account-number">[YOUR ACCOUNT NUMBER]</span></p>
+            <button class="btn cash-fund__copy" type="button" id="copyBtn">Copy account number</button>
+          </div>
+        </details>
       </div>
+    </div>
+  </section>
 
-      <button class="btn" type="button" id="copyBtn">Copy Account Number</button>
+  <!-- ==================== PAYMENT / PLEDGE MODAL ==================== -->
+  <dialog class="pay-modal" id="payModal" aria-labelledby="payModalTitle">
+    <button class="pay-modal__close" type="button" id="payModalClose" aria-label="Close">&times;</button>
+    <div class="pay-modal__body" id="payModalBody">
+      <!-- populated by JS -->
+    </div>
+  </dialog>
+
+  <!-- ==================== THANK YOU (post-wedding) ==================== -->
+  <section class="thanks wrap" id="thanks" data-reveal-date="2028-12-17" aria-labelledby="thanks-title">
+    <div class="thanks__inner">
+      <p class="kicker">With deep gratitude</p>
+      <h2 class="h2" id="thanks-title">Thank you for coming</h2>
+      <p class="thanks__lede">
+        Yesterday, two rivers met the sea. Thank you for being part of it — for the laughter,
+        the prayers, and every mile you travelled to stand with us.
+      </p>
+      <div class="thanks__next">
+        <p class="thanks__next-title">What to expect in the coming days</p>
+        <ul class="thanks__next-list">
+          <li><span>Photographs</span> Official photos will be shared with you as soon as our photographer finishes the gallery — usually within two weeks.</li>
+          <li><span>Video</span> A short film from the day will follow in the weeks after.</li>
+          <li><span>Letters</span> If you left us a message, it is safe with us. We will read them on our honeymoon.</li>
+          <li><span>Registry</span> The registry remains open for anyone who would still like to give — but there is no rush and no pressure.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -2353,14 +995,20 @@
   <footer class="footer">
     <div class="footer__monogram">M&amp;I</div>
     <p class="footer__line">Mmedara &amp; Ikedinachi &middot; 16 &middot; DEC &middot; 28 &middot; Eket</p>
+    
+    <div style="margin: 0 0 clamp(32px, 4vw, 48px);">
+      <a data-calendar href="#" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 10px; padding: .9em 1.8em;">
+        Add to Calendar
+      </a>
+    </div>
+
     <nav class="footer__nav" aria-label="Footer">
       <a href="#story">Story</a>
       <a href="#programme">Programme</a>
       <a href="#aso">Colours</a>
-      <a href="#menu">The Feast</a>
       <a href="#letters">Letters</a>
       <a href="#rsvp">RSVP</a>
-      <a href="#gifts">Wishing Well</a>
+      <a href="#registry">Gifts</a>
     </nav>
     <div class="footer__help">
       <p>Lost or delayed on the wedding day? Call our coordinators:</p>
@@ -2379,32 +1027,63 @@
       'use strict';
 
       /* ==========================================================
-         1. GOOGLE SHEETS CONFIGURATION
-         Paste your deployed Google Apps Script Web App URL below.
-         (It should end in /exec)
+         0. WEDDING CONFIG & SETTINGS
          ========================================================== */
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxF99SNmYVjGpomFK_yHtG7hPM9CG0Vaw24K01wkf7YdyGdhhhHXOlCgWhlejSk6Sju/exec';
+
+      const WEDDING = {
+        year: 2028,
+        monthIndex: 11, // December
+        day: 16,
+        startHourUTC: 7, // 08:00 WAT
+        startMinuteUTC: 0,
+        endHourUTC: 17, // 18:00 WAT
+        endMinuteUTC: 0,
+        venue: '[Venue Name], Eket, Akwa Ibom',
+        title: 'Mmedara & Ikedinachi\u2019s Wedding',
+        details: 'White Wedding at 8:00 am \u00b7 Reception at 12:00 pm\n\nTwo rivers, one sea.',
+        cashPaylink: '[PAYSTACK_CASH_PAGE_URL]'
+      };
+
+      WEDDING.startUTC = Date.UTC(WEDDING.year, WEDDING.monthIndex, WEDDING.day, WEDDING.startHourUTC, WEDDING.startMinuteUTC, 0);
+      WEDDING.endUTC = Date.UTC(WEDDING.year, WEDDING.monthIndex, WEDDING.day, WEDDING.endHourUTC, WEDDING.endMinuteUTC, 0);
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* ==========================================================
+         1. UTILITIES & HELPERS
+         ========================================================== */
+      function gcalStamp(ms) {
+        const d = new Date(ms);
+        const p = (n) => String(n).padStart(2, '0');
+        return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + '00Z';
+      }
+
+      function initCalendarLinks() {
+        const url = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+          action: 'TEMPLATE', text: WEDDING.title,
+          dates: gcalStamp(WEDDING.startUTC) + '/' + gcalStamp(WEDDING.endUTC),
+          details: WEDDING.details, location: WEDDING.venue
+        }).toString();
+        document.querySelectorAll('[data-calendar]').forEach((a) => { a.href = url; });
+      }
+
+      /* ==========================================================
          2. COUNTDOWN
-         16 December 2028, 14:30 WAT (UTC+1, no DST) = 13:30 UTC
          ========================================================== */
       function initCountdown() {
         const root = document.getElementById('countdown');
         if (!root) return;
-
         const cells = {
           days: root.querySelector('[data-countdown="days"]'),
           hours: root.querySelector('[data-countdown="hours"]'),
-          minutes: root.querySelector('[data-countdown="minutes"]')
+          minutes: root.querySelector('[data-countdown="minutes"]'),
+          seconds: root.querySelector('[data-countdown="seconds"]')
         };
-
-        const TARGET = Date.UTC(2028, 11, 16, 13, 30, 0);
-        const STEP = reduceMotion ? 60000 : 30000;
+        const TARGET = WEDDING.startUTC;
+        const isWeekOut = () => (TARGET - Date.now()) < 7 * 24 * 60 * 60 * 1000;
+        const STEP = reduceMotion ? 60000 : () => isWeekOut() ? 1000 : 30000;
         const pad = (n) => (n < 10 ? '0' + n : String(n));
-
         let timeout = null;
         let onScreen = true;
 
@@ -2418,20 +1097,21 @@
           cells.days.textContent = pad(Math.floor(s / 86400));
           cells.hours.textContent = pad(Math.floor((s % 86400) / 3600));
           cells.minutes.textContent = pad(Math.floor((s % 3600) / 60));
+          if (cells.seconds) {
+            cells.seconds.textContent = pad(s % 60);
+            cells.seconds.parentElement.style.display = isWeekOut() ? 'inline-block' : 'none';
+          }
           return true;
         }
-
         function schedule() {
           if (timeout) clearTimeout(timeout);
           if (!onScreen) return;
-          timeout = setTimeout(tick, STEP - (Date.now() % STEP) + 10);
+          const step = typeof STEP === 'function' ? STEP() : STEP;
+          timeout = setTimeout(tick, step - (Date.now() % step) + 10);
         }
-
         function tick() { if (render()) schedule(); }
 
-        render();
-        schedule();
-
+        render(); schedule();
         if ('IntersectionObserver' in window) {
           new IntersectionObserver(([entry]) => {
             onScreen = entry.isIntersecting;
@@ -2439,375 +1119,145 @@
             else if (timeout) { clearTimeout(timeout); timeout = null; }
           }).observe(root);
         }
-
         document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            if (timeout) { clearTimeout(timeout); timeout = null; }
-          } else if (onScreen) {
-            tick();
-          }
+          if (document.hidden) { if (timeout) { clearTimeout(timeout); timeout = null; } }
+          else if (onScreen) tick();
         });
       }
 
       /* ==========================================================
-         3. BEAD RAIL
-         Active state follows the section in view.
+         3. BEAD RAIL & MOBILE MENU
          ========================================================== */
       function initBeadRail() {
         const beads = Array.from(document.querySelectorAll('.bead'));
         if (!beads.length) return;
-
-        const sections = beads
-          .map(b => document.getElementById(b.dataset.bead))
-          .filter(Boolean);
-
+        const sections = beads.map(b => document.getElementById(b.dataset.bead)).filter(Boolean);
         if (!('IntersectionObserver' in window) || !sections.length) return;
-
         const io = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             const id = entry.target.id;
-            beads.forEach((b) => {
-              b.classList.toggle('is-active', b.dataset.bead === id);
-            });
+            beads.forEach((b) => b.classList.toggle('is-active', b.dataset.bead === id));
           });
-        }, {
-          rootMargin: '-45% 0px -45% 0px',
-          threshold: 0
-        });
-
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
         sections.forEach((s) => io.observe(s));
       }
 
-      /* ==========================================================
-         4. REVEALS
-         Slow, warm fade + scale on scroll.
-         ========================================================== */
-      function initReveals() {
-        const targets = document.querySelectorAll('[data-reveal]');
-        if (!targets.length) return;
-
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-          targets.forEach((el) => el.classList.add('in'));
-          return;
-        }
-
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-
-        targets.forEach((el) => io.observe(el));
-      }
-
-      /* ==========================================================
-         WISHING WELL - COPY BUTTON
-         ========================================================== */
-      function initCopyButton() {
-        const copyBtn = document.getElementById('copyBtn');
-        const accountNum = document.getElementById('account-number');
-        if (!copyBtn || !accountNum) return;
-
-        copyBtn.addEventListener('click', () => {
-          const textToCopy = accountNum.textContent.trim();
-
-          navigator.clipboard.writeText(textToCopy).then(() => {
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = 'Copied!';
-            copyBtn.style.background = 'var(--coral)';
-            copyBtn.style.borderColor = 'var(--coral)';
-            copyBtn.style.color = 'var(--ivory)';
-
-            setTimeout(() => {
-              copyBtn.textContent = originalText;
-              copyBtn.style.background = 'var(--wine)';
-              copyBtn.style.borderColor = 'var(--wine)';
-              copyBtn.style.color = 'var(--ivory)';
-            }, 2000);
-          }).catch(err => {
-            console.error('Failed to copy: ', err);
-            alert('Please highlight and copy the account number manually.');
-          });
-        });
-      }
-
-      /* ==========================================================
-         TIMED REVEALS (Hide elements until a specific date)
-         ========================================================== */
-      function initTimedReveals() {
-        const timeGatedElements = document.querySelectorAll('[data-reveal-date]');
-        if (!timeGatedElements.length) return;
-
-        // Get current time in milliseconds
-        const now = new Date().getTime();
-
-        timeGatedElements.forEach(el => {
-          const revealDateStr = el.getAttribute('data-reveal-date');
-
-          // Set the reveal time to midnight (00:00) on the specified date
-          const revealDate = new Date(revealDateStr + 'T00:00:00').getTime();
-
-          if (now < revealDate) {
-            // It's too early: hide the element
-            el.style.display = 'none';
-          } else {
-            // It's time: show the element (or let CSS handle it)
-            el.style.display = '';
-          }
-        });
-      }
-
-
-      /* ==========================================================
-         FETCH LETTERS FROM GOOGLE SHEET (Last 6)
-         ========================================================== */
-      async function fetchLetters() {
-        const list = document.getElementById('letterList');
-        if (!list) return;
-
-        try {
-          const response = await fetch(SCRIPT_URL);
-          const letters = await response.json();
-
-          // If there are letters in the sheet, replace the hardcoded samples
-          if (letters.length > 0) {
-            list.innerHTML = ''; // Clear the hardcoded HTML samples
-
-            letters.forEach(letter => {
-              const li = document.createElement('li');
-              li.className = 'letter';
-
-              const p = document.createElement('p');
-              p.textContent = letter.message;
-
-              const cite = document.createElement('cite');
-              cite.textContent = '\u2014 ' + letter.name;
-
-              li.append(p, cite);
-              list.appendChild(li);
-            });
-          }
-        } catch (error) {
-          console.log('Could not fetch letters:', error);
-          // If the fetch fails, the hardcoded HTML samples remain visible as a fallback.
-        }
-      }
-
-      /* ==========================================================
-         5. RSVP FORM (Google Sheets)
-         ========================================================== */
-      function initRsvp() {
-        const form = document.getElementById('rsvpForm');
-        const done = document.getElementById('rsvpDone');
-        const again = document.getElementById('rsvpAgain');
-        if (!form || !done) return;
-
-        const attendingRadios = form.querySelectorAll('input[name="attending"]');
-        const rsvpDetails = document.getElementById('rsvpDetails');
-        const emailInput = form.querySelector('input[name="email"]');
-
-        // 1. Handle UI Toggles
-        function toggleRsvpDetails() {
-          const isAttending = form.querySelector('input[name="attending"]:checked').value === 'Yes';
-          rsvpDetails.style.display = isAttending ? 'block' : 'none';
-          if (isAttending) {
-            emailInput.setAttribute('required', 'required');
-          } else {
-            emailInput.removeAttribute('required');
-          }
-        }
-
-        attendingRadios.forEach(r => r.addEventListener('change', toggleRsvpDetails));
-        toggleRsvpDetails(); // Run on page load
-
-        // 2. Handle Form Submission
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-
-          const nameInput = form.elements.name;
-          if (!nameInput.value.trim()) {
-            nameInput.focus();
-            return;
-          }
-
-          const isAttending = form.querySelector('input[name="attending"]:checked').value === 'Yes';
-
-          // 3. Validation Logic
-          if (isAttending) {
-            if (!emailInput.value.trim()) {
-              emailInput.focus();
-              alert('Please provide an email address so we can send your confirmation.');
-              return;
-            }
-            if (!emailInput.checkValidity()) {
-              emailInput.focus();
-              alert('Please enter a valid email address (e.g., name@example.com).');
-              return;
-            }
-          }
-
-          const btn = form.querySelector('button[type="submit"]');
-          const originalText = btn.textContent;
-          btn.textContent = 'Sending...';
-          btn.disabled = true;
-
-          // 4. Build Payload (Accommodation line deleted)
-          const payload = new URLSearchParams();
-          payload.append('formType', 'RSVP');
-          payload.append('Name', nameInput.value.trim());
-          payload.append('Attending', isAttending ? 'Yes' : 'No');
-
-          if (isAttending) {
-            payload.append('Email', form.elements.email.value.trim());
-            payload.append('Guests', form.elements.guests.value);
-            payload.append('Requests', form.elements.requests.value.trim());
-          }
-
-          // 5. Send to Google Sheets (Added timeout so it never gets stuck)
-          try {
-            const timeout = new Promise((_, reject) =>
-              setTimeout(() => reject(new Error('Request timed out')), 15000)
-            );
-
-            await Promise.race([
-              fetch(SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: payload
-              }),
-              timeout
-            ]);
-
-            form.hidden = true;
-            done.hidden = false;
-            done.focus();
-          } catch (error) {
-            console.error('RSVP submission failed:', error);
-            // Force success screen so they aren't stuck
-            form.hidden = true;
-            done.hidden = false;
-            done.focus();
-          } finally {
-            btn.textContent = originalText;
-            btn.disabled = false;
-          }
-        });
-
-        // 6. Reset Form
-        if (again) {
-          again.addEventListener('click', () => {
-            done.hidden = true;
-            form.hidden = false;
-            form.reset();
-            toggleRsvpDetails();
-            form.elements.name.focus();
-          });
-        }
-      }
-
-      /* ==========================================================
-         6. LETTERS FORM (Google Sheets)
-         ========================================================== */
-      function initLetters() {
-        const form = document.getElementById('letterForm');
-        const list = document.getElementById('letterList');
-        if (!form || !list) return;
-
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const nameEl = form.elements.name;
-          const msgEl = form.elements.message;
-          const message = msgEl.value.trim();
-          const name = nameEl.value.trim();
-
-          if (!message) { msgEl.focus(); return; }
-
-          const btn = form.querySelector('button[type="submit"]');
-          const originalText = btn.textContent;
-          btn.textContent = 'Sending...';
-          btn.disabled = true;
-
-          const payload = new URLSearchParams();
-          payload.append('formType', 'Letters');
-          payload.append('Name', name || 'A guest');
-          payload.append('Message', message);
-
-          try {
-            await fetch(SCRIPT_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: payload
-            });
-
-            const li = document.createElement('li');
-            li.className = 'letter';
-            const p = document.createElement('p');
-            p.textContent = message;
-            const cite = document.createElement('cite');
-            cite.textContent = '\u2014 ' + (name || 'A guest') + ', Eket';
-            li.append(p, cite);
-
-            if (list.firstChild) list.insertBefore(li, list.firstChild);
-            else list.appendChild(li);
-
-            form.reset();
-
-            if (!reduceMotion && li.animate) {
-              li.animate(
-                [
-                  { opacity: 0, transform: 'translateY(14px)' },
-                  { opacity: 1, transform: 'translateY(0)' }
-                ],
-                { duration: 800, easing: 'cubic-bezier(.2,0,.1,1)' }
-              );
-            }
-          } catch (error) {
-            console.error('Letter submission failed:', error);
-            alert('Could not send your letter. Please try again.');
-          } finally {
-            btn.textContent = originalText;
-            btn.disabled = false;
-          }
-        });
-      }
-
-      /* ==========================================================
-         MOBILE MENU
-         ========================================================== */
       function initMobileMenu() {
         const toggle = document.getElementById('menuToggle');
         const menu = document.getElementById('mobileMenu');
-        const links = menu.querySelectorAll('a');
         if (!toggle || !menu) return;
+        const links = Array.from(menu.querySelectorAll('a'));
+        let lastFocused = null;
+        const isOpen = () => menu.classList.contains('is-open');
 
-        function toggleMenu() {
-          const isOpen = menu.classList.contains('is-open');
-          toggle.classList.toggle('is-open');
-          menu.classList.toggle('is-open');
-          document.body.classList.toggle('menu-open');
-          toggle.setAttribute('aria-expanded', !isOpen);
+        function open() {
+          lastFocused = document.activeElement;
+          toggle.classList.add('is-open'); menu.classList.add('is-open');
+          document.body.classList.add('menu-open');
+          toggle.setAttribute('aria-expanded', 'true');
+          if (links[0]) links[0].focus();
+        }
+        function close(returnFocus = true) {
+          toggle.classList.remove('is-open'); menu.classList.remove('is-open');
+          document.body.classList.remove('menu-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          if (returnFocus) (lastFocused || toggle).focus();
         }
 
-        toggle.addEventListener('click', toggleMenu);
-
-        // Close menu when a link is clicked
-        links.forEach(link => {
-          link.addEventListener('click', () => {
-            toggle.classList.remove('is-open');
-            menu.classList.remove('is-open');
-            document.body.classList.remove('menu-open');
-            toggle.setAttribute('aria-expanded', 'false');
-          });
+        toggle.addEventListener('click', () => (isOpen() ? close() : open()));
+        links.forEach((a) => a.addEventListener('click', () => close(false)));
+        document.addEventListener('keydown', (e) => {
+          if (!isOpen()) return;
+          if (e.key === 'Escape') { close(); return; }
+          if (e.key !== 'Tab') return;
+          const focusables = [toggle, ...links];
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         });
       }
 
       /* ==========================================================
-         GALLERY ARROW SCROLL
+         4. HERO PHOTO
+         ========================================================== */
+      function initHeroPhoto() {
+        const fig = document.getElementById('heroPhoto');
+        if (!fig) return;
+        if ('IntersectionObserver' in window && !reduceMotion) {
+          const io = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            fig.classList.add('is-in');
+            io.disconnect();
+          }, { threshold: 0.15 });
+          io.observe(fig);
+        } else { fig.classList.add('is-in'); }
+      }
+
+      /* ==========================================================
+         5. DYNAMIC PHOTOS
+         ========================================================== */
+      async function initPhotos() {
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const safeUrl = (u) => /^https?:\/\//i.test(u) ? u : '';
+        let data = { hero: [], story: [], gallery: [] };
+
+        try {
+          const res = await fetch(SCRIPT_URL + '?type=Photos');
+          const json = await res.json();
+          if (json && Array.isArray(json.gallery)) data = json;
+        } catch (err) { console.log('Photos fetch failed:', err); }
+
+        // Story
+        const storyImg = document.getElementById('storyPhotoImg');
+        const storyCap = document.getElementById('storyPhotoCaption');
+        if (storyImg) {
+          const s = data.story[0];
+          if (s && safeUrl(s.url)) {
+            storyImg.src = s.url; storyImg.alt = s.caption || 'Mmedara and Ikedinachi';
+            if (storyCap) storyCap.textContent = s.caption || '';
+          } else {
+            const fig = storyImg.closest('.story__figure'); if (fig) fig.style.display = 'none';
+          }
+        }
+
+        // Gallery
+        const gallery = document.getElementById('galleryContainer');
+        if (gallery) {
+          gallery.innerHTML = '';
+          if (!data.gallery.length) {
+            const section = document.getElementById('gallery'); if (section) section.style.display = 'none';
+            return;
+          }
+          data.gallery.forEach((p, i) => {
+            if (!safeUrl(p.url)) return;
+            const fig = document.createElement('figure');
+            fig.className = 'gallery__item'; fig.setAttribute('data-reveal', '');
+            fig.style.setProperty('--d', (i * 100) + 'ms');
+            fig.innerHTML = `
+              <img src="${esc(p.url)}" alt="${esc(p.caption || '')}" width="900" height="1125" loading="lazy" />
+              ${p.caption ? `<figcaption class="gallery__caption">${esc(p.caption)}</figcaption>` : ''}
+            `;
+            gallery.appendChild(fig);
+          });
+
+          if ('IntersectionObserver' in window && !reduceMotion) {
+            const io = new IntersectionObserver((entries) => {
+              entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+            gallery.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+          } else {
+            gallery.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in'));
+          }
+
+          if (typeof initLightbox === 'function') initLightbox();
+          if (typeof initGalleryScroll === 'function') initGalleryScroll();
+        }
+      }
+
+      /* ==========================================================
+         6. GALLERY & LIGHTBOX
          ========================================================== */
       function initGalleryScroll() {
         const gallery = document.querySelector('.gallery');
@@ -2815,114 +1265,417 @@
         const prevBtn = document.getElementById('galleryPrev');
         if (!gallery || !nextBtn || !prevBtn) return;
 
-        // Function to show/hide arrows based on scroll position
-        function updateButtonVisibility() {
-          // Hide left arrow if we are at the very start
-          if (gallery.scrollLeft <= 5) {
-            prevBtn.style.opacity = '0';
-            prevBtn.style.pointerEvents = 'none';
-          } else {
-            prevBtn.style.opacity = '1';
-            prevBtn.style.pointerEvents = 'auto';
-          }
+        const INTERVAL = 4500;
+        const RESUME_DELAY = 8000;
+        let autoTimer = null;
+        let resumeTimer = null;
+        let paused = false;
 
-          // Hide right arrow if we are at the very end (with a 10px buffer)
-          if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10) {
-            nextBtn.style.opacity = '0';
-            nextBtn.style.pointerEvents = 'none';
-          } else {
-            nextBtn.style.opacity = '1';
-            nextBtn.style.pointerEvents = 'auto';
-          }
+        function slideWidth() {
+          const first = gallery.querySelector('.gallery__item');
+          if (!first) return 0;
+          const style = window.getComputedStyle(gallery);
+          const gap = parseFloat(style.columnGap || style.gap || 16) || 16;
+          return first.offsetWidth + gap;
+        }
+        function atEnd() { return gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10; }
+        function atStart() { return gallery.scrollLeft <= 5; }
+
+        function advance() { if (paused) return; if (atEnd()) gallery.scrollTo({ left: 0, behavior: 'smooth' }); else gallery.scrollBy({ left: slideWidth(), behavior: 'smooth' }); }
+        function retreat() { if (atStart()) gallery.scrollTo({ left: gallery.scrollWidth, behavior: 'smooth' }); else gallery.scrollBy({ left: -slideWidth(), behavior: 'smooth' }); }
+
+        function startAuto() { if (reduceMotion) return; stopAuto(); autoTimer = setInterval(advance, INTERVAL); }
+        function stopAuto() { if (autoTimer) clearInterval(autoTimer); autoTimer = null; if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = null; }
+        
+        function userInteracted() {
+          paused = true; stopAuto();
+          if (resumeTimer) clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(() => { paused = false; startAuto(); }, RESUME_DELAY);
         }
 
-        // Scroll to the next image
-        nextBtn.addEventListener('click', () => {
-          const firstItem = gallery.querySelector('.gallery__item');
-          if (firstItem) {
-            const scrollAmount = firstItem.offsetWidth + 16; // width + gap
-            gallery.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-          }
+        nextBtn.addEventListener('click', () => { userInteracted(); advance(); });
+        prevBtn.addEventListener('click', () => { userInteracted(); retreat(); });
+        gallery.addEventListener('touchstart', userInteracted, { passive: true });
+        gallery.addEventListener('pointerdown', userInteracted, { passive: true });
+        gallery.addEventListener('wheel', userInteracted, { passive: true });
+
+        function updateArrows() {
+          prevBtn.style.opacity = atStart() ? '0' : '1';
+          prevBtn.style.pointerEvents = atStart() ? 'none' : 'auto';
+          nextBtn.style.opacity = atEnd() ? '0' : '1';
+          nextBtn.style.pointerEvents = atEnd() ? 'none' : 'auto';
+        }
+        gallery.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+
+        document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); else if (!paused) startAuto(); });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => { if (entry.isIntersecting && !paused) startAuto(); else stopAuto(); }, { threshold: 0.2 }).observe(gallery);
+        } else { startAuto(); }
+        updateArrows();
+      }
+
+      function initLightbox() {
+        const dialog = document.getElementById('lightbox');
+        const img = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+        if (!dialog || !img || !closeBtn || typeof dialog.showModal !== 'function') return;
+
+        document.querySelectorAll('.gallery__item img').forEach((thumb) => {
+          thumb.addEventListener('click', () => {
+            img.src = thumb.currentSrc || thumb.src; img.alt = thumb.alt || '';
+            dialog.showModal();
+          });
         });
-
-        // Scroll to the previous image
-        prevBtn.addEventListener('click', () => {
-          const firstItem = gallery.querySelector('.gallery__item');
-          if (firstItem) {
-            const scrollAmount = firstItem.offsetWidth + 16;
-            gallery.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-          }
-        });
-
-        // Update arrow visibility as the user swipes manually
-        gallery.addEventListener('scroll', updateButtonVisibility);
-
-        // Update on window resize (e.g., rotating phone)
-        window.addEventListener('resize', updateButtonVisibility);
-
-        // Run once on load
-        updateButtonVisibility();
-
+        closeBtn.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
       }
 
       /* ==========================================================
-         PASSWORD GATE
+         7. TIMED VISIBILITY
+         ========================================================== */
+      function initTimedReveals() {
+        const now = Date.now();
+        document.querySelectorAll('[data-reveal-date]').forEach((el) => {
+          const revealAt = new Date(el.getAttribute('data-reveal-date') + 'T00:00:00').getTime();
+          el.style.display = now < revealAt ? 'none' : '';
+        });
+        document.querySelectorAll('[data-hide-date]').forEach((el) => {
+          const hideAt = new Date(el.getAttribute('data-hide-date') + 'T00:00:00').getTime();
+          el.style.display = now >= hideAt ? 'none' : '';
+        });
+      }
+
+      /* ==========================================================
+         8. REGISTRY (Sneak Peek)
+         ========================================================== */
+      async function initRegistry() {
+        const grid = document.getElementById('registryGrid');
+        const modal = document.getElementById('payModal');
+        const modalBody = document.getElementById('payModalBody');
+        const modalClose = document.getElementById('payModalClose');
+        const cashBtn = document.getElementById('cashFundBtn');
+        if (!grid) return;
+
+        const SNEAK_PEEK = 3;
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const fmt = (n) => Number(n || 0).toLocaleString('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 });
+        let items = [];
+
+        function statusOf(item) { if (item.status === 'Paid') return 'paid'; if (item.status === 'Pledged') return 'pledged'; return 'open'; }
+        function remaining(item) { return Math.max(0, Number(item.target || 0) - Number(item.raised || 0)); }
+
+        function card(item, i) {
+          const status = statusOf(item);
+          const el = document.createElement('article');
+          el.className = 'registry__card registry__card--' + status;
+          el.style.setProperty('--d', (i * 80) + 'ms');
+          el.setAttribute('data-reveal', '');
+
+          const hasImage = item.image && item.image.trim();
+          const pct = item.target > 0 ? Math.min(100, Math.round((item.raised / item.target) * 100)) : 0;
+
+          let overlay = '';
+          if (status === 'paid') overlay = `<div class="registry__overlay"><span>Gifted with love</span></div>`;
+          else if (status === 'pledged') overlay = `<div class="registry__overlay registry__overlay--pledged"><span>Pledged</span></div>`;
+
+          let progress = '';
+          if (item.target > 0 && status !== 'paid' && item.raised > 0) {
+            progress = `<div class="registry__progress"><span style="width:${pct}%"></span></div><p class="registry__meta">${fmt(item.raised)} of ${fmt(item.target)}</p>`;
+          }
+
+          let priceTag = '';
+          if (item.target > 0 && status !== 'paid') { priceTag = `<p class="registry__price">${fmt(item.target)}</p>`; }
+
+          let cta = '';
+          if (status === 'open') {
+            cta = item.crowdfund ? `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}">Contribute</button>` : `<button class="registry__cta" data-action="fund" data-id="${esc(item.id)}">Fund this gift</button>`;
+            cta += ` <button class="registry__cta" data-action="pledge" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral); margin-left: 6px;">I&rsquo;ll get this</button>`;
+          } else if (status === 'pledged') {
+            cta = `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral);">Contribute anyway</button>`;
+          }
+
+          el.innerHTML = `
+            <div class="registry__image">
+              ${hasImage ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" width="600" height="450" loading="lazy" />` : ''}
+              ${overlay}
+            </div>
+            <div class="registry__body">
+              <h3 class="registry__name">${esc(item.name)}</h3>
+              ${priceTag}
+              ${item.notes ? `<p class="registry__store">${esc(item.notes)}</p>` : ''}
+              ${progress}
+              <div style="margin-top:1em;">${cta}</div>
+            </div>
+          `;
+          if (!hasImage) el.querySelector('.registry__image').style.display = 'none';
+          return el;
+        }
+
+        function render() {
+          grid.innerHTML = '';
+          if (!items.length) { grid.innerHTML = '<p style="color:var(--ivory-faint);font-style:italic;grid-column:1/-1;text-align:center;">The registry is being prepared. Please check back soon.</p>'; return; }
+          const visible = items.slice(0, SNEAK_PEEK);
+          visible.forEach((item, i) => grid.appendChild(card(item, i)));
+          
+          const moreLink = document.querySelector('.registry__more');
+          if (moreLink) moreLink.style.display = (items.length <= SNEAK_PEEK) ? 'none' : '';
+
+          if (!reduceMotion && 'IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+              entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+            grid.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+          } else { grid.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in')); }
+        }
+
+        // Modal logic (abbreviated for index, full logic is on registry.html)
+        function openModal(html) { if (!modal || !modalBody) return; modalBody.innerHTML = html; if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', ''); }
+        function closeModal() { if (!modal) return; if (typeof modal.close === 'function') modal.close(); else modal.removeAttribute('open'); }
+        function buildPayForm(item, mode) {
+          const isCash = mode === 'cash'; const isPledge = mode === 'pledge'; const showAmount = !isCash && item && item.crowdfund; const amountValue = !showAmount && item ? remaining(item) : '';
+          const titleMap = { contribute: 'Contribute to this gift', fund: 'Fund this gift', pledge: 'I\u2019ll get this', cash: 'Give to the cash fund' };
+          const textMap = { contribute: `Add any amount toward <strong>${esc(item.name)}</strong>.`, fund: `You will be taken to a secure payment page for <strong>${esc(item.name)}</strong>.`, pledge: `Reserve <strong>${esc(item.name)}</strong>. We won\u2019t charge you now.`, cash: 'Any amount, for anything.' };
+          return `<h3 class="pay-modal__title" id="payModalTitle">${titleMap[mode]}</h3><p class="pay-modal__text">${textMap[mode]}</p>
+            <form id="payForm" novalidate>
+              <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required placeholder="So we know who to thank" /></label>
+              <label class="field"><span>Email (for receipt)</span><input type="email" name="email" autocomplete="email" required /></label>
+              ${showAmount || isCash ? `<label class="field"><span>Amount (NGN)</span><input type="number" name="amount" inputmode="numeric" min="100" step="100" value="${isCash ? '' : amountValue}" required placeholder="${isCash ? 'Any amount' : ''}" /></label>` : `<input type="hidden" name="amount" value="${amountValue}" />`}
+              ${isPledge ? `<label class="field"><span>Note (optional)</span><textarea name="note" rows="2" maxlength="140" placeholder="e.g. sending by Friday"></textarea></label>` : ''}
+              <button class="btn" type="submit">${isPledge ? 'Reserve this gift' : 'Continue to payment'}</button>
+            </form>
+            <p class="pay-modal__alt">Prefer a bank transfer? <button type="button" data-mode="manual">Enter a transfer reference</button></p>`;
+        }
+        function buildManualForm(item, mode) {
+          return `<h3 class="pay-modal__title" id="payModalTitle">Log a transfer</h3><p class="pay-modal__text">Transfer to the account below, then enter the reference and your name so we can match it.</p>
+            <div style="text-align:left;background:rgba(42,14,20,.05);padding:16px;border-left:3px solid var(--coral);margin-bottom:1.2em;font-family:var(--display);font-size:15px;line-height:1.7;">
+              <p style="margin:0;"><strong style="font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);">Bank:</strong> [YOUR BANK NAME]</p>
+              <p style="margin:0;"><strong style="font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);">Account Name:</strong> [YOUR ACCOUNT NAME]</p>
+              <p style="margin:0;"><strong style="font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);">Account Number:</strong> [YOUR ACCOUNT NUMBER]</p>
+            </div>
+            <form id="manualForm" novalidate>
+              <label class="field"><span>Your name</span><input type="text" name="name" required /></label>
+              <label class="field"><span>Transfer reference</span><input type="text" name="reference" required placeholder="The narration / reference you used" /></label>
+              <label class="field"><span>Amount (NGN)</span><input type="number" name="amount" inputmode="numeric" min="100" step="100" required /></label>
+              <button class="btn" type="submit">Log this transfer</button>
+            </form>`;
+        }
+        function wireModal(item, mode, isManual) {
+          const form = modalBody.querySelector('form'); if (!form) return;
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const name = (fd.get('name') || '').toString().trim();
+            const email = (fd.get('email') || '').toString().trim();
+            const amount = Number(fd.get('amount') || 0);
+            const reference = (fd.get('reference') || '').toString().trim();
+            const note = (fd.get('note') || '').toString().trim();
+            if (!name) { form.elements.name.focus(); return; }
+            const btn = form.querySelector('button[type="submit"]'); const orig = btn.textContent;
+            btn.disabled = true; btn.textContent = 'Sending\u2026';
+
+            try {
+              if (mode === 'pledge' && item) {
+                await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formType: 'Pledge', ItemID: item.id, Name: name, Email: email, Amount: amount, Note: note }) });
+                closeModal(); item.status = 'Pledged'; item.pledgedBy = name; render(); return;
+              }
+              if (isManual) {
+                await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formType: 'ManualTransfer', ItemID: item ? item.id : 'CASH', Name: name, Email: email, Amount: String(amount), Reference: reference }) });
+                closeModal(); openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">We&rsquo;ve logged your transfer as <em>pending</em>. It will appear as confirmed once we match it to the bank alert.</p>`); return;
+              }
+              if (item && item.paylink) {
+                const u = new URL(item.paylink);
+                u.searchParams.set('metadata[name]', name); if (email) u.searchParams.set('metadata[email]', email);
+                if (amount && item.crowdfund) u.searchParams.set('amount', String(amount * 100));
+                u.searchParams.set('reference', `${item.id}-${Date.now()}`);
+                window.location.href = u.toString(); return;
+              }
+              if (mode === 'cash' && WEDDING.cashPaylink) {
+                const u = new URL(WEDDING.cashPaylink);
+                u.searchParams.set('metadata[name]', name); if (email) u.searchParams.set('metadata[email]', email);
+                if (amount) u.searchParams.set('amount', String(amount * 100));
+                u.searchParams.set('reference', `CASH-${Date.now()}`);
+                window.location.href = u.toString(); return;
+              }
+              closeModal(); openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">Payment links are being set up. Please contact us directly.</p>`);
+            } catch (err) { console.error(err); alert('Something went wrong. Please try again.'); }
+            finally { btn.disabled = false; btn.textContent = orig; }
+          });
+        }
+        function openFor(item, mode) {
+          const isManual = mode === 'manual';
+          openModal(isManual ? buildManualForm(item, mode) : buildPayForm(item, mode));
+          wireModal(item, mode, isManual);
+          if (!isManual) { const altBtn = modalBody.querySelector('[data-mode="manual"]'); if (altBtn) altBtn.addEventListener('click', () => openFor(item, 'manual')); }
+        }
+
+        grid.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]'); if (!btn) return;
+          const item = items.find(it => it.id === btn.dataset.id); if (!item) return;
+          openFor(item, btn.dataset.action);
+        });
+        if (cashBtn) cashBtn.addEventListener('click', () => { openFor({ id: 'CASH', name: 'Cash fund', crowdfund: true, target: 0, raised: 0 }, 'cash'); });
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        try { const res = await fetch(SCRIPT_URL + '?type=Registry'); const data = await res.json(); if (Array.isArray(data)) items = data; } catch (err) { console.log('Registry fetch failed:', err); }
+        render();
+      }
+
+      /* ==========================================================
+         9. FORMS (RSVP & Letters)
+         ========================================================== */
+      async function fetchLetters() {
+        const list = document.getElementById('letterList'); if (!list) return;
+        try {
+          const response = await fetch(SCRIPT_URL);
+          const letters = await response.json();
+          if (letters.length > 0) {
+            list.innerHTML = '';
+            letters.forEach(letter => {
+              const li = document.createElement('li'); li.className = 'letter';
+              const p = document.createElement('p'); p.textContent = letter.message;
+              const cite = document.createElement('cite'); cite.textContent = '\u2014 ' + letter.name;
+              li.append(p, cite); list.appendChild(li);
+            });
+          }
+        } catch (error) { console.log('Could not fetch letters:', error); }
+      }
+
+      function initRsvp() {
+        const form = document.getElementById('rsvpForm'); const done = document.getElementById('rsvpDone'); const again = document.getElementById('rsvpAgain');
+        if (!form || !done) return;
+        const attendingRadios = form.querySelectorAll('input[name="attending"]'); const rsvpDetails = document.getElementById('rsvpDetails'); const emailInput = form.querySelector('input[name="email"]');
+
+        function toggleRsvpDetails() {
+          const isAttending = form.querySelector('input[name="attending"]:checked').value === 'Yes';
+          rsvpDetails.style.display = isAttending ? 'block' : 'none';
+          if (isAttending) emailInput.setAttribute('required', 'required'); else emailInput.removeAttribute('required');
+        }
+        attendingRadios.forEach(r => r.addEventListener('change', toggleRsvpDetails)); toggleRsvpDetails();
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameInput = form.elements.name;
+          if (!nameInput.value.trim()) { nameInput.focus(); return; }
+          const isAttending = form.querySelector('input[name="attending"]:checked').value === 'Yes';
+
+          if (isAttending) {
+            if (!emailInput.value.trim()) { emailInput.focus(); alert('Please provide an email address.'); return; }
+            if (!emailInput.checkValidity()) { emailInput.focus(); alert('Please enter a valid email address.'); return; }
+          }
+
+          const btn = form.querySelector('button[type="submit"]'); const originalText = btn.textContent;
+          btn.textContent = 'Sending...'; btn.disabled = true;
+
+          const payload = new URLSearchParams();
+          payload.append('formType', 'RSVP'); payload.append('Name', nameInput.value.trim()); payload.append('Attending', isAttending ? 'Yes' : 'No');
+          if (isAttending) { payload.append('Email', form.elements.email.value.trim()); payload.append('Guests', form.elements.guests.value); payload.append('Requests', form.elements.requests.value.trim()); }
+
+          try {
+            const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Request timed out')), 15000));
+            await Promise.race([fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: payload }), timeout]);
+            form.hidden = true; done.hidden = false; done.focus();
+            const cal = document.getElementById('rsvpCalendar'); if (cal) cal.hidden = !isAttending;
+          } catch (error) {
+            console.error('RSVP submission failed:', error);
+            form.hidden = true; done.hidden = false; done.focus();
+            const cal = document.getElementById('rsvpCalendar'); if (cal) cal.hidden = !isAttending;
+          } finally { btn.textContent = originalText; btn.disabled = false; }
+        });
+
+        if (again) { again.addEventListener('click', () => { done.hidden = true; form.hidden = false; form.reset(); toggleRsvpDetails(); form.elements.name.focus(); }); }
+      }
+
+      function initLetters() {
+        const form = document.getElementById('letterForm'); const list = document.getElementById('letterList');
+        if (!form || !list) return;
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameEl = form.elements.name; const msgEl = form.elements.message;
+          const message = msgEl.value.trim(); const name = nameEl.value.trim();
+          if (!message) { msgEl.focus(); return; }
+
+          const btn = form.querySelector('button[type="submit"]'); const originalText = btn.textContent;
+          btn.textContent = 'Sending...'; btn.disabled = true;
+
+          const payload = new URLSearchParams();
+          payload.append('formType', 'Letters'); payload.append('Name', name || 'A guest'); payload.append('Message', message);
+
+          try {
+            await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: payload });
+            const li = document.createElement('li'); li.className = 'letter';
+            const p = document.createElement('p'); p.textContent = message;
+            const cite = document.createElement('cite'); cite.textContent = '\u2014 ' + (name || 'A guest') + ', Eket';
+            li.append(p, cite);
+            if (list.firstChild) list.insertBefore(li, list.firstChild); else list.appendChild(li);
+            form.reset();
+            if (!reduceMotion && li.animate) { li.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 800, easing: 'cubic-bezier(.2,0,.1,1)' }); }
+          } catch (error) { console.error('Letter submission failed:', error); alert('Could not send your letter. Please try again.'); }
+          finally { btn.textContent = originalText; btn.disabled = false; }
+        });
+      }
+
+      function initCopyButton() {
+        const copyBtn = document.getElementById('copyBtn'); const accountNum = document.getElementById('account-number');
+        if (!copyBtn || !accountNum) return;
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(accountNum.textContent.trim()).then(() => {
+            const orig = copyBtn.textContent; copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+          }).catch(() => alert('Please highlight and copy the account number manually.'));
+        });
+      }
+
+      /* ==========================================================
+         10. PASSWORD GATE & LOADER
          ========================================================== */
       async function initPasswordGate() {
-        const gate = document.getElementById('password-gate');
-        const form = document.getElementById('passwordForm');
-        const input = document.getElementById('passwordInput');
-        const error = document.getElementById('passwordError');
-
-        // 🚨 PASTE YOUR 64-CHARACTER SHA-256 HASH HERE
+        const gate = document.getElementById('password-gate'); const form = document.getElementById('passwordForm');
+        const input = document.getElementById('passwordInput'); const error = document.getElementById('passwordError');
         const CORRECT_HASH = 'ea93db20351c5d43536e4a149518faa205fde92cefd62005a4524aaf64b3bdda';
 
-        // If already unlocked in this session, hide the gate and reveal the body
         if (sessionStorage.getItem('unlocked') === 'true') {
-          gate.classList.add('is-hidden');
-          document.body.classList.remove('locked');
+          gate.classList.add('is-hidden'); document.body.classList.remove('locked');
+          requestAnimationFrame(() => { document.querySelectorAll('[data-reveal]:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in'); }); });
           return;
         }
 
-        // The hashing function
         async function sha256(message) {
-          const msgBuffer = new TextEncoder().encode(message);
-          const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-          const hashArray = Array.from(new Uint8Array(hashBuffer));
-          const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-          return hashHex;
+          const msgBuffer = new TextEncoder().encode(message); const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer)); return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
-
           const hashedInput = await sha256(input.value);
-
           if (hashedInput === CORRECT_HASH) {
-            sessionStorage.setItem('unlocked', 'true');
-            gate.classList.add('is-hidden');
-            document.body.classList.remove('locked'); // Reveals the site
-          } else {
-            error.style.display = 'block';
-            input.value = '';
-            input.focus();
-          }
+            sessionStorage.setItem('unlocked', 'true'); gate.classList.add('is-hidden'); document.body.classList.remove('locked');
+            requestAnimationFrame(() => { document.querySelectorAll('[data-reveal]:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in'); }); });
+          } else { error.style.display = 'block'; input.value = ''; input.focus(); }
         });
       }
 
+      window.addEventListener('load', () => {
+        const loader = document.getElementById('page-loader');
+        if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.remove(), 800); }
+      });
+
       /* ==========================================================
-         7. BOOT
+         11. BOOT
          ========================================================== */
+      initCalendarLinks();
       initCountdown();
       initBeadRail();
-      initReveals();
+      initMobileMenu();
+      initHeroPhoto();
+      initPhotos(); // Also boots gallery & lightbox
+      initTimedReveals();
+      initRegistry();
+      fetchLetters();
       initRsvp();
       initLetters();
-      fetchLetters(); // <-- This makes it happen
       initCopyButton();
-      initMobileMenu();
-      initTimedReveals();
-      initGalleryScroll();
       initPasswordGate();
     })();
   </script>
