@@ -15,7 +15,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
 
-  <!-- Link to shared CSS -->
   <link rel="stylesheet" href="site.css">
 
   <style>
@@ -25,97 +24,50 @@
 
     /* --- BEAD RAIL --- */
     .bead-rail {
-      position: fixed;
-      left: clamp(16px, 2.4vw, 32px);
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-      align-items: center;
+      position: fixed; left: clamp(16px, 2.4vw, 32px); top: 50%;
+      transform: translateY(-50%); z-index: 100;
+      display: flex; flex-direction: column; gap: 26px; align-items: center;
     }
     .bead-rail::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: -14px;
-      bottom: -14px;
-      width: 1px;
-      background: var(--gold-faint);
-      transform: translateX(-.5px);
-      z-index: -1;
+      content: ''; position: absolute; left: 50%; top: -14px; bottom: -14px;
+      width: 1px; background: var(--gold-faint); transform: translateX(-.5px); z-index: -1;
     }
     .bead {
-      display: block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(226, 78, 66, .35);
-      border: 1px solid transparent;
+      display: block; width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(226, 78, 66, .35); border: 1px solid transparent;
       transition: background var(--dur), box-shadow var(--dur), transform var(--dur);
-      position: relative;
-      text-decoration: none;
+      position: relative; text-decoration: none;
     }
     .bead:hover { background: var(--coral); transform: scale(1.3); }
     .bead.is-active { background: var(--coral); box-shadow: 0 0 0 3px var(--wine), 0 0 0 4px var(--gold); transform: scale(1.15); }
     .bead::after {
-      content: attr(data-label);
-      position: absolute;
-      left: calc(100% + 18px);
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: var(--sans);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      opacity: 0;
-      white-space: nowrap;
-      pointer-events: none;
-      transition: opacity 200ms var(--ease);
+      content: attr(data-label); position: absolute; left: calc(100% + 18px); top: 50%;
+      transform: translateY(-50%); font-family: var(--sans); font-size: 9px; font-weight: 600;
+      letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); opacity: 0;
+      white-space: nowrap; pointer-events: none; transition: opacity 200ms var(--ease);
     }
     .bead:hover::after, .bead:focus-visible::after { opacity: .85; }
     @media (max-width: 1024px) { .bead-rail { display: none; } }
 
     /* --- MOBILE MENU --- */
     .menu-toggle {
-      display: none;
-      position: fixed;
-      top: 20px; right: 20px;
-      z-index: 1000;
-      background: transparent;
-      border: none;
-      width: 44px; height: 44px;
-      cursor: pointer;
-      padding: 10px;
-      flex-direction: column;
-      justify-content: space-between;
+      display: none; position: fixed; top: 20px; right: 20px; z-index: 1000;
+      background: transparent; border: none; width: 44px; height: 44px;
+      cursor: pointer; padding: 10px; flex-direction: column; justify-content: space-between;
     }
-    .menu-toggle span {
-      display: block;
-      width: 100%; height: 1px;
-      background: var(--ivory);
-      transition: transform 300ms var(--ease), opacity 300ms var(--ease);
-    }
+    .menu-toggle span { display: block; width: 100%; height: 1px; background: var(--ivory); transition: transform 300ms var(--ease), opacity 300ms var(--ease); }
     .menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
     .menu-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     .mobile-menu {
-      position: fixed; inset: 0;
-      background: var(--wine); z-index: 999;
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: center; gap: 24px;
-      opacity: 0; pointer-events: none;
-      transition: opacity 300ms var(--ease);
+      position: fixed; inset: 0; background: var(--wine); z-index: 999;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px;
+      opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease);
     }
     .mobile-menu.is-open { opacity: 1; pointer-events: auto; }
     .mobile-menu a {
-      font-family: var(--display); font-style: italic;
-      font-size: clamp(24px, 5vw, 32px);
-      color: var(--ivory); text-decoration: none;
-      transition: color 200ms var(--ease);
+      font-family: var(--display); font-style: italic; font-size: clamp(24px, 5vw, 32px);
+      color: var(--ivory); text-decoration: none; transition: color 200ms var(--ease);
     }
     .mobile-menu a:hover { color: var(--coral); }
     body.menu-open { overflow: hidden; }
@@ -123,111 +75,90 @@
 
     /* --- HERO --- */
     .hero {
-      min-height: 100dvh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding-block: clamp(28px, 5vh, 56px);
-      text-align: center;
-      position: relative;
+      min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+      padding-block: clamp(28px, 5vh, 56px); text-align: center; position: relative;
     }
     .hero__top {
-      width: var(--wrap); margin-inline: auto;
-      display: flex; justify-content: space-between; align-items: baseline;
-      font-family: var(--sans); font-size: 10px; font-weight: 500;
-      letter-spacing: .24em; text-transform: uppercase;
-      color: var(--gold); opacity: .75;
+      width: var(--wrap); margin-inline: auto; display: flex; justify-content: space-between; align-items: baseline;
+      font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .24em;
+      text-transform: uppercase; color: var(--gold); opacity: .75;
     }
     .hero__center {
       display: grid; align-content: center; gap: clamp(20px, 3.4vh, 40px);
-      padding-block: clamp(28px, 6vh, 72px);
-      width: var(--wrap); margin-inline: auto;
+      padding-block: clamp(28px, 6vh, 72px); width: var(--wrap); margin-inline: auto;
     }
     .hero__kicker {
-      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px);
-      font-weight: 600; letter-spacing: .32em; text-transform: uppercase;
-      color: var(--ivory-soft); margin: 0;
+      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px); font-weight: 600;
+      letter-spacing: .32em; text-transform: uppercase; color: var(--ivory-soft); margin: 0;
     }
     .names {
-      font-family: var(--display); font-weight: 300;
-      font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 0;
-      font-size: clamp(64px, 16vw, 220px); line-height: .82;
-      letter-spacing: -.045em; margin: 0; color: var(--ivory);
-      text-wrap: balance; overflow-wrap: break-word;
+      font-family: var(--display); font-weight: 300; font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 0;
+      font-size: clamp(64px, 16vw, 220px); line-height: .82; letter-spacing: -.045em;
+      margin: 0; color: var(--ivory); text-wrap: balance; overflow-wrap: break-word;
     }
     .names .amp {
-      display: inline-block; font-style: italic;
-      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+      display: inline-block; font-style: italic; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
       font-weight: 400; font-size: .62em; color: var(--coral);
       letter-spacing: 0; transform: rotate(-8deg) translateY(.04em); padding-inline: .05em;
     }
     .hero__venue {
-      font-family: var(--sans); font-size: clamp(11px, 1.1vw, 13px);
-      letter-spacing: .24em; text-transform: uppercase;
-      color: var(--ivory-soft); margin: 0; font-variant-caps: all-small-caps;
+      font-family: var(--sans); font-size: clamp(11px, 1.1vw, 13px); letter-spacing: .24em;
+      text-transform: uppercase; color: var(--ivory-soft); margin: 0; font-variant-caps: all-small-caps;
     }
     .hero__date {
-      font-family: var(--display); font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
+      font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1;
       font-size: clamp(22px, 2.6vw, 32px); color: var(--gold);
       margin: 0; letter-spacing: .04em; font-variant-numeric: oldstyle-nums;
     }
     .hero__countdown {
-      margin-top: clamp(12px, 2vh, 20px);
-      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px);
-      letter-spacing: .26em; text-transform: uppercase;
+      margin-top: clamp(12px, 2vh, 20px); font-family: var(--sans);
+      font-size: clamp(10px, 1vw, 12px); letter-spacing: .26em; text-transform: uppercase;
       color: var(--ivory-faint); display: flex; flex-wrap: wrap;
       justify-content: center; align-items: baseline; gap: .8em;
     }
     .hero__countdown .num {
-      font-family: var(--display); font-style: italic;
-      font-variation-settings: 'opsz' 144, 'WONK' 1;
-      font-size: 1.7em; letter-spacing: -.02em; text-transform: none;
-      color: var(--ivory); padding-inline: .05em;
+      font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1;
+      font-size: 1.7em; letter-spacing: -.02em; text-transform: none; color: var(--ivory); padding-inline: .05em;
     }
     .hero__countdown .unit { font-size: .9em; opacity: .75; }
     .hero__bottom {
-      width: var(--wrap); margin-inline: auto;
-      display: flex; flex-direction: column; align-items: center;
+      width: var(--wrap); margin-inline: auto; display: flex; flex-direction: column; align-items: center;
     }
     .hero__bottom-row {
-      display: flex; justify-content: space-between; align-items: baseline;
-      width: 100%; font-family: var(--sans); font-size: 10px;
-      letter-spacing: .24em; text-transform: uppercase;
+      display: flex; justify-content: space-between; align-items: baseline; width: 100%;
+      font-family: var(--sans); font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
       color: var(--gold); opacity: .55;
     }
     .hero__scroll { color: inherit; text-decoration: none; transition: opacity var(--dur); }
     .hero__scroll:hover { opacity: 1; }
 
-    /* --- HERO PHOTO (Animation Frame) --- */
+    /* --- HERO PHOTO / BANNER --- */
     .hero-photo {
       width: var(--wrap); max-width: 1200px;
       margin: clamp(48px, 8vw, 120px) auto 0; padding: 0;
     }
     .hero-photo__frame {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: var(--wine-soft);
+      position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--wine-soft);
     }
     @media (min-width: 720px) { .hero-photo__frame { aspect-ratio: 3 / 2; } }
-    
     .hero-photo__overlay {
-      position: absolute; inset: auto 0 0 0;
-      padding: clamp(24px, 5vw, 64px);
+      position: absolute; inset: auto 0 0 0; padding: clamp(24px, 5vw, 64px);
       text-align: center; color: var(--ivory);
       background: linear-gradient(to top, rgba(26, 18, 16, .85) 0%, rgba(26, 18, 16, .45) 45%, transparent 100%);
     }
     .hero-photo__eyebrow {
-      font-family: var(--sans); font-size: 10px; font-weight: 600;
-      letter-spacing: .3em; text-transform: uppercase;
-      color: var(--gold); margin: 0 0 clamp(10px, 1.4vw, 16px);
+      font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold); margin: 0 0 clamp(10px, 1.4vw, 16px);
     }
     .hero-photo__date {
-      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px);
-      letter-spacing: .28em; text-transform: uppercase;
-      color: var(--ivory-soft); margin: 0;
+      font-family: var(--sans); font-size: clamp(10px, 1vw, 12px); letter-spacing: .28em;
+      text-transform: uppercase; color: var(--ivory-soft); margin: 0;
     }
-
+    .hero-photo__img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(1.06) contrast(1.02);
+    }
+    
     /* Reveal States */
     .js .hero-photo__frame { clip-path: inset(0 0 0 0); }
     .js .hero-photo__overlay > * { opacity: 0; transform: translateY(14px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
@@ -237,14 +168,12 @@
 
     /* --- TWO RIVERS --- */
     .rivers {
-      display: grid; grid-template-columns: 1fr auto 1fr;
-      min-height: clamp(480px, 68vh, 680px);
+      display: grid; grid-template-columns: 1fr auto 1fr; min-height: clamp(480px, 68vh, 680px);
       margin-block: clamp(48px, 8vw, 120px); position: relative;
     }
     .river {
       position: relative; padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px);
-      display: flex; flex-direction: column; justify-content: center;
-      overflow: hidden; background: var(--wine-soft);
+      display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: var(--wine-soft);
     }
     .river--hers { text-align: right; }
     .river--his { text-align: left; }
@@ -293,7 +222,7 @@
     .local-help p { font-family: var(--display); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; color: var(--ivory-soft); margin: 0; }
     .local-help strong { font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 
-    /* --- COLOURS --- */
+    /* --- COLOURS (ASO EBI) --- */
     .aso-section { padding-block: clamp(64px, 10vw, 140px); }
     .aso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 48px); }
     .aso { display: grid; gap: clamp(16px, 2vw, 22px); }
@@ -322,6 +251,12 @@
     .gallery-next { right: 8px; }
     .gallery-prev { left: 8px; }
     .gallery-next:hover, .gallery-prev:hover { color: var(--ivory); border-color: var(--ivory); }
+
+    /* --- LIGHTBOX --- */
+    .lightbox { border: 0; padding: 0; background: transparent; max-width: min(94vw, 1100px); max-height: 92vh; }
+    .lightbox::backdrop { background: rgba(26, 18, 16, .94); backdrop-filter: blur(8px); }
+    .lightbox__img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 88vh; object-fit: contain; border: 1px solid var(--gold-soft); }
+    .lightbox__close { position: fixed; top: 20px; right: 20px; width: 38px; height: 38px; display: grid; place-items: center; background: transparent; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold); font-size: 20px; line-height: 1; cursor: pointer; }
 
     /* --- LETTERS --- */
     .letters-section { padding-block: clamp(64px, 10vw, 140px); }
@@ -441,10 +376,8 @@
   </button>
 
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
-    <a href="#hero">Announcement</a>
-    <a href="#rivers">Two Rivers</a>
     <a href="#story">Our Story</a>
-    <a href="#programme">Programme</a>
+    <a href="#rivers">Two Rivers</a>
     <a href="#aso">Colours</a>
     <a href="#gallery">Photographs</a>
     <a href="#letters">Letters</a>
@@ -454,10 +387,8 @@
 
   <!-- ==================== BEAD RAIL ==================== -->
   <nav class="bead-rail" aria-label="Sections">
-    <a href="#hero" class="bead is-active" data-bead="hero" data-label="Announcement" aria-label="Announcement"></a>
-    <a href="#rivers" class="bead" data-bead="rivers" data-label="Two rivers" aria-label="Two rivers"></a>
-    <a href="#story" class="bead" data-bead="story" data-label="Our story" aria-label="Our story"></a>
-    <a href="#programme" class="bead" data-bead="programme" data-label="Programme" aria-label="Programme"></a>
+    <a href="#story" class="bead is-active" data-bead="story" data-label="Our Story" aria-label="Our Story"></a>
+    <a href="#rivers" class="bead" data-bead="rivers" data-label="Two Rivers" aria-label="Two Rivers"></a>
     <a href="#aso" class="bead" data-bead="aso" data-label="Colours" aria-label="Colours"></a>
     <a href="#gallery" class="bead" data-bead="gallery" data-label="Photographs" aria-label="Photographs"></a>
     <a href="#letters" class="bead" data-bead="letters" data-label="Letters" aria-label="Letters"></a>
@@ -519,38 +450,16 @@
 
       <div class="hero__bottom-row">
         <span>Mesiere</span>
-        <a href="#rivers" class="hero__scroll">Scroll &darr;</a>
+        <a href="#story" class="hero__scroll">Scroll &darr;</a>
         <span>Nn&#7885;&#7885;</span>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO PHOTO (Animation) ==================== -->
+  <!-- ==================== HERO PHOTO / BANNER ==================== -->
   <figure class="hero-photo" id="heroPhoto">
-    <div class="hero-photo__frame" style="display: grid; place-items: center;">
-      <svg viewBox="0 0 200 200" width="100%" height="100%" style="max-width: 400px; opacity: 0.9;">
-        <defs>
-          <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="var(--gold)" />
-            <stop offset="100%" stop-color="#E8D5B5" />
-          </linearGradient>
-        </defs>
-        
-        <!-- Left Ring -->
-        <circle cx="80" cy="100" r="40" fill="none" stroke="url(#gold-grad)" stroke-width="2">
-          <animateTransform attributeName="transform" type="rotate" from="0 80 100" to="360 80 100" dur="20s" repeatCount="indefinite" />
-        </circle>
-        
-        <!-- Right Ring -->
-        <circle cx="120" cy="100" r="40" fill="none" stroke="url(#gold-grad)" stroke-width="2">
-          <animateTransform attributeName="transform" type="rotate" from="360 120 100" to="0 120 100" dur="20s" repeatCount="indefinite" />
-        </circle>
-        
-        <!-- Center Sparkle -->
-        <circle cx="100" cy="100" r="3" fill="var(--coral)">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" />
-        </circle>
-      </svg>
+    <div class="hero-photo__frame">
+      <img id="heroPhotoImg" src="https://picsum.photos/seed/Mmedara-Ikedinachi-hero/1600/1067" alt="Mmedara and Ikedinachi" width="1600" height="1067" class="hero-photo__img" fetchpriority="high" />
       <figcaption class="hero-photo__overlay">
         <p class="hero-photo__eyebrow">Two rivers, one sea</p>
         <p class="hero-photo__date">
@@ -560,6 +469,42 @@
       </figcaption>
     </div>
   </figure>
+
+  <!-- ==================== STORY ==================== -->
+  <section class="story wrap" id="story" aria-labelledby="story-title">
+    <p class="kicker">Our story</p>
+    <h2 class="h2" id="story-title">Under Mama Yene&rsquo;s umbrella</h2>
+
+    <div class="story__layout">
+      <div class="story__text" data-reveal>
+        <p>We met in our second year at university, under a friend&rsquo;s POS umbrella. Shout out to Mama Yene, who
+          owned the
+          umbrella and the POS. We weren&rsquo;t friends then&mdash;just two people sheltering from the same rain. Not
+          long
+          after, the friend left school, and the umbrella went with her.</p>
+        <p>We didn&rsquo;t speak again until final year. He was finishing a four-year chemistry degree; I was in the
+          fifth
+          year of chemical engineering. We were both in our respective final years, but we might as well have been on
+          different campuses for all we saw of each other.</p>
+        <p>Then he called. It was a health crisis&mdash;his&mdash;and he needed someone to talk to. We spoke that day,
+          and the
+          next, and the next. When school resumed, we kept talking. We kept hanging out. We were always together,
+          walking the
+          same routes, weathering the same days.</p>
+        <p>He said &ldquo;I love you&rdquo; first. I didn&rsquo;t say it back immediately, but I didn&rsquo;t stop
+          thinking
+          about it. We&rsquo;ve been officially together since 2023, though we&rsquo;ve known each other since 2020.</p>
+        <p>Now we&rsquo;re getting married in Eket. The traditional rites on Thursday, the white wedding on Saturday at
+          eight
+          in the morning, and the reception at noon. Two families, two rivers, one sea.</p>
+      </div>
+
+      <figure class="story__figure" data-reveal style="--d:120ms">
+        <img id="storyPhotoImg" src="https://picsum.photos/seed/Mmedara-Ikedinachi-story/900/1200" alt="Mmedara and Ikedinachi" width="900" height="1200" loading="lazy" />
+        <figcaption id="storyPhotoCaption"></figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- ==================== TWO RIVERS ==================== -->
   <section class="rivers" id="rivers" aria-label="Two rivers, one sea">
@@ -614,112 +559,6 @@
     </div>
 
     <p class="rivers__coda">Two rivers. One sea.</p>
-  </section>
-
-  <!-- ==================== STORY ==================== -->
-  <section class="story wrap" id="story" aria-labelledby="story-title">
-    <p class="kicker">Our story</p>
-    <h2 class="h2" id="story-title">Under Mama Yene&rsquo;s umbrella</h2>
-
-    <div class="story__layout">
-      <div class="story__text" data-reveal>
-        <p>We met in our second year at university, under a friend&rsquo;s POS umbrella. Shout out to Mama Yene, who
-          owned the
-          umbrella and the POS. We weren&rsquo;t friends then&mdash;just two people sheltering from the same rain. Not
-          long
-          after, the friend left school, and the umbrella went with her.</p>
-        <p>We didn&rsquo;t speak again until final year. He was finishing a four-year chemistry degree; I was in the
-          fifth
-          year of chemical engineering. We were both in our respective final years, but we might as well have been on
-          different campuses for all we saw of each other.</p>
-        <p>Then he called. It was a health crisis&mdash;his&mdash;and he needed someone to talk to. We spoke that day,
-          and the
-          next, and the next. When school resumed, we kept talking. We kept hanging out. We were always together,
-          walking the
-          same routes, weathering the same days.</p>
-        <p>He said &ldquo;I love you&rdquo; first. I didn&rsquo;t say it back immediately, but I didn&rsquo;t stop
-          thinking
-          about it. We&rsquo;ve been officially together since 2023, though we&rsquo;ve known each other since 2020.</p>
-        <p>Now we&rsquo;re getting married in Eket. The traditional rites on Thursday, the white wedding on Saturday at
-          eight
-          in the morning, and the reception at noon. Two families, two rivers, one sea.</p>
-      </div>
-
-      <figure class="story__figure" data-reveal style="--d:120ms">
-        <img id="storyPhotoImg" src="" alt="Mmedara and Ikedinachi" width="900" height="1200" loading="lazy" />
-        <figcaption id="storyPhotoCaption"></figcaption>
-      </figure>
-    </div>
-  </section>
-
-
-  <!-- ==================== PROGRAMME ==================== -->
-  <section class="programme-section wrap" id="programme" aria-labelledby="programme-title">
-    <p class="kicker">The celebration</p>
-    <h2 class="h2" id="programme-title">Two days, two traditions</h2>
-
-    <ol class="programme">
-      <li class="programme__item">
-        <span class="programme__day">Thursday, 14 December 2028</span>
-        <span class="programme__title">The Traditional Wedding</span>
-        <span class="programme__place">
-          <a href="https://www.google.com/maps?q=Family+Compound+Onna" target="_blank" rel="noopener"
-            class="map-link">Family Compound, Onna</a><br>
-          Details to follow
-        </span>
-      </li>
-      <li class="programme__item">
-        <span class="programme__day">Saturday, 16 December 2028</span>
-        <span class="programme__title">The White Wedding</span>
-        <span class="programme__place">
-          <a href="https://www.google.com/maps?q=Church+Name+Address+Eket" target="_blank" rel="noopener"
-            class="map-link">[Church Name]</a><br>
-          Details to follow
-        </span>
-      </li>
-      <li class="programme__item">
-        <span class="programme__day">Saturday, 16 December 2028</span>
-        <span class="programme__title">The Reception</span>
-        <span class="programme__place">
-          <a href="https://www.google.com/maps?q=Reception+Hall+Name+Address+Eket" target="_blank" rel="noopener"
-            class="map-link">[Reception Hall Name]</a><br>
-          12:00 pm
-        </span>
-      </li>
-    </ol>
-
-    <!-- Local Help (Moved from Travel) -->
-    <div class="local-help">
-      <p class="kicker">Local help</p>
-      <p>
-        If you are lost or delayed, please do not call the bride or groom. Reach out to our
-        coordinators instead:<br><br>
-        <strong>[Coordinator Name 1]:</strong>
-        <a href="tel:[Phone Number 1]" class="map-link">[Phone Number 1]</a><br>
-        <strong>[Coordinator Name 2]:</strong>
-        <a href="tel:[Phone Number 2]" class="map-link">[Phone Number 2]</a>
-      </p>
-    </div>
-
-    <!-- Buttons Row (Inside Programme Section) -->
-    <div style="margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-
-      <!-- View Programme (Hidden until Dec 16, 2028) -->
-      <div data-reveal-date="2028-12-16" style="display: flex;">
-        <a href="https://drive.google.com/file/d/1g8EO8iBaB7kxK11vExy6n7sEpRFz4_BC/view?usp=drive_link" target="_blank"
-          rel="noopener" class="btn">
-          View Full Day-of Programme
-        </a>
-      </div>
-
-      <!-- Wedding Photos (Hidden until Dec 17, 2028) -->
-      <div data-reveal-date="2028-12-17" style="display: flex;">
-        <a href="[YOUR_GOOGLE_PHOTOS_LINK_HERE]" target="_blank" rel="noopener" class="btn">
-          View Wedding Photos
-        </a>
-      </div>
-
-    </div>
   </section>
 
   <!-- ==================== COLOURS OF THE DAY ==================== -->
@@ -1004,7 +843,7 @@
 
     <nav class="footer__nav" aria-label="Footer">
       <a href="#story">Story</a>
-      <a href="#programme">Programme</a>
+      <a href="#rivers">Two Rivers</a>
       <a href="#aso">Colours</a>
       <a href="#letters">Letters</a>
       <a href="#rsvp">RSVP</a>
@@ -1208,6 +1047,18 @@
           const json = await res.json();
           if (json && Array.isArray(json.gallery)) data = json;
         } catch (err) { console.log('Photos fetch failed:', err); }
+
+        // Hero
+        const heroImg = document.getElementById('heroPhotoImg');
+        if (heroImg) {
+          const h = data.hero[0];
+          if (h && safeUrl(h.url)) {
+            heroImg.src = h.url;
+            heroImg.alt = h.caption || 'Mmedara and Ikedinachi';
+          } else {
+             // Keep the fallback image already in the HTML
+          }
+        }
 
         // Story
         const storyImg = document.getElementById('storyPhotoImg');
