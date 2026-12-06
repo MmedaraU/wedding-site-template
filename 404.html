@@ -1,59 +1,29 @@
 <!doctype html>
 <html lang="en">
-
 <head>
+  <base href="/">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found — Mmedara &amp; Ikedinachi</title>
-  <meta name="description"
-    content="This page has drifted downstream. Return to the wedding of Mmedara and Ikedinachi, 16 December 2028, Eket." />
+  <meta name="description" content="This page has drifted downstream. Return to the wedding of Mmedara and Ikedinachi." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#2A0E14" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A0E14'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23B8935A' stroke-width='3'/%3E%3Ctext x='50' y='58' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23E24E42' text-anchor='middle'%3EM%26I%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A0E14'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23B8935A' stroke-width='3'/%3E%3Ctext x='50' y='58' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23E24E42' text-anchor='middle'%3EM%26I%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+
+  <!-- Link to shared CSS -->
+  <link rel="stylesheet" href="site.css">
 
   <style>
     /* ============================================================
-   1. TOKENS
-   ============================================================ */
+       404-SPECIFIC STYLES
+       ============================================================ */
     :root {
-      --wine: #2A0E14;
-      --wine-deep: #1A1210;
-      --wine-soft: #3A1620;
-      --ivory: #F5EFE6;
-      --ivory-soft: rgba(245, 239, 230, .72);
-      --ivory-faint: rgba(245, 239, 230, .5);
-      --coral: #E24E42;
-      --gold: #B8935A;
-      --gold-soft: rgba(184, 147, 90, .3);
-      --gold-faint: rgba(184, 147, 90, .18);
-
-      --display: 'Fraunces', 'Bodoni Moda', Georgia, serif;
-      --text: 'Newsreader', Georgia, serif;
-      --sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-      --ease: cubic-bezier(.2, 0, .1, 1);
-      --ease-out: cubic-bezier(.16, 1, .3, 1);
-      --dur: 220ms;
-      --slow: 900ms;
-
+      /* 404 reads best at a tighter measure than the shared 1200px */
       --wrap: min(720px, 100% - 2 * clamp(24px, 6vw, 72px));
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%
     }
 
     body {
@@ -73,19 +43,17 @@
       overflow-x: hidden;
     }
 
-    /* Soft warm lift at the top, so the wine isn't flat */
+    /* Soft warm lift at the top */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%,
-          rgba(58, 22, 32, .85) 0%,
-          transparent 70%);
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(58, 22, 32, .85) 0%, transparent 70%);
     }
 
-    /* Fine grain, same as the main page */
+    /* Fine grain */
     body::after {
       content: '';
       position: fixed;
@@ -97,23 +65,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    ::selection {
-      background: var(--coral);
-      color: var(--ivory)
-    }
-
-    a {
-      color: inherit
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--coral);
-      outline-offset: 4px;
-    }
-
-    /* ============================================================
-   2. TOP BAND
-   ============================================================ */
+    /* --- TOP BAND --- */
     .top {
       width: min(1200px, 100% - 2 * clamp(24px, 5vw, 72px));
       margin-inline: auto;
@@ -132,9 +84,7 @@
       z-index: 1;
     }
 
-    /* ============================================================
-   3. STAGE
-   ============================================================ */
+    /* --- STAGE --- */
     .stage {
       width: var(--wrap);
       margin-inline: auto;
@@ -146,16 +96,6 @@
       position: relative;
       z-index: 1;
       align-content: center;
-    }
-
-    .kicker {
-      font-family: var(--sans);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 0;
     }
 
     .headline {
@@ -189,8 +129,7 @@
       text-wrap: pretty;
     }
 
-    /* The two-river divider — water on the left, ekpe on the right,
-   meeting at a coral bead. The whole design system, one line wide. */
+    /* The two-river divider */
     .confluence {
       width: min(100%, 420px);
       height: clamp(28px, 4vw, 40px);
@@ -229,54 +168,19 @@
       align-items: center;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--wine);
-      background: var(--gold);
-      border: 1px solid var(--gold);
-      border-radius: 0;
-      padding: 1.1em 2em;
-      text-decoration: none;
-      transition:
-        background var(--dur) var(--ease),
-        border-color var(--dur) var(--ease),
-        color var(--dur) var(--ease),
-        transform var(--dur) var(--ease);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn:hover {
-      background: var(--coral);
-      border-color: var(--coral);
-      color: var(--ivory);
-    }
-
-    .btn:active {
-      transform: scale(.97)
-    }
-
+    /* Ghost button override for 404 specific behavior */
     .btn--ghost {
       background: transparent;
       color: var(--gold);
       border-color: var(--gold-soft);
     }
-
     .btn--ghost:hover {
       background: transparent;
       border-color: var(--coral);
       color: var(--coral);
     }
 
-    /* ============================================================
-   4. BOTTOM BAND
-   ============================================================ */
+    /* --- BOTTOM BAND --- */
     .bottom {
       width: min(1200px, 100% - 2 * clamp(24px, 5vw, 72px));
       margin-inline: auto;
@@ -305,9 +209,7 @@
       opacity: 1;
     }
 
-    /* ============================================================
-   5. FOOTER
-   ============================================================ */
+    /* --- FOOTER --- */
     .footer {
       background: var(--wine-deep);
       padding-block: clamp(40px, 6vw, 64px);
@@ -317,99 +219,38 @@
     }
 
     .footer__monogram {
-      width: 56px;
-      height: 56px;
+      width: 56px; height: 56px;
       border: 1px solid var(--gold);
       border-radius: 50%;
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       margin: 0 auto clamp(20px, 3vw, 28px);
-      font-family: var(--display);
-      font-style: italic;
+      font-family: var(--display); font-style: italic;
       font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1;
-      font-size: 22px;
-      color: var(--coral);
-      letter-spacing: -.02em;
+      font-size: 22px; color: var(--coral); letter-spacing: -.02em;
     }
 
     .footer__colophon {
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--ivory-faint);
-      margin: 0;
-      opacity: .6;
+      font-family: var(--sans); font-size: 10px;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--ivory-faint); margin: 0; opacity: .6;
     }
 
-    /* ============================================================
-   6. RESPONSIVE
-   ============================================================ */
+    /* --- RESPONSIVE --- */
     @media (max-width:600px) {
-      .actions {
-        flex-direction: column;
-        width: 100%
-      }
-
-      .btn {
-        width: 100%
-      }
-
-      .bottom {
-        flex-direction: column;
-        gap: .5em;
-        align-items: center;
-        text-align: center;
-      }
+      .actions { flex-direction: column; width: 100%; }
+      .btn { width: 100%; }
+      .bottom { flex-direction: column; gap: .5em; align-items: center; text-align: center; }
     }
 
-    /* ============================================================
-   7. PREFERENCES
-   ============================================================ */
-    @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: .001ms !important;
-        animation-duration: .001ms !important;
-      }
-    }
-
+    /* --- PREFERENCES --- */
     @media (prefers-reduced-transparency: reduce) {
-      body::after {
-        display: none
-      }
-
-      body::before {
-        display: none
-      }
+      body::after, body::before { display: none; }
     }
 
     @media (prefers-contrast: more) {
-      body::after {
-        display: none
-      }
-
-      body::before {
-        display: none
-      }
-
-      .kicker,
-      .top,
-      .bottom,
-      .footer__colophon {
-        opacity: 1;
-        color: var(--ivory)
-      }
-
-      .sub {
-        color: var(--ivory)
-      }
-
-      .notice {
-        color: var(--ivory)
-      }
+      body::after, body::before { display: none; }
+      .kicker, .top, .bottom, .footer__colophon { opacity: 1; color: var(--ivory); }
+      .sub, .notice { color: var(--ivory); }
     }
   </style>
 </head>
@@ -440,12 +281,9 @@
       </g>
       <!-- His ekpe -->
       <g fill="none" stroke="var(--gold)" stroke-width="1" opacity=".6">
-        <path
-          d="M208 12 L 216 6 L 224 12 L 232 6 L 240 12 L 248 6 L 256 12 L 264 6 L 272 12 L 280 6 L 288 12 L 296 6 L 304 12 L 312 6 L 320 12 L 328 6 L 336 12 L 344 6 L 352 12 L 360 6 L 368 12 L 376 6 L 384 12 L 392 6 L 400 12" />
-        <path
-          d="M208 20 L 216 14 L 224 20 L 232 14 L 240 20 L 248 14 L 256 20 L 264 14 L 272 20 L 280 14 L 288 20 L 296 14 L 304 20 L 312 14 L 320 20 L 328 14 L 336 20 L 344 14 L 352 20 L 360 14 L 368 20 L 376 14 L 384 20 L 392 14 L 400 20" />
-        <path
-          d="M208 28 L 216 22 L 224 28 L 232 22 L 240 28 L 248 22 L 256 28 L 264 22 L 272 28 L 280 22 L 288 28 L 296 22 L 304 28 L 312 22 L 320 28 L 328 22 L 336 28 L 344 22 L 352 28 L 360 22 L 368 28 L 376 22 L 384 28 L 392 22 L 400 28" />
+        <path d="M208 12 L 216 6 L 224 12 L 232 6 L 240 12 L 248 6 L 256 12 L 264 6 L 272 12 L 280 6 L 288 12 L 296 6 L 304 12 L 312 6 L 320 12 L 328 6 L 336 12 L 344 6 L 352 12 L 360 6 L 368 12 L 376 6 L 384 12 L 392 6 L 400 12" />
+        <path d="M208 20 L 216 14 L 224 20 L 232 14 L 240 20 L 248 14 L 256 20 L 264 14 L 272 20 L 280 14 L 288 20 L 296 14 L 304 20 L 312 14 L 320 20 L 328 14 L 336 20 L 344 14 L 352 20 L 360 14 L 368 20 L 376 14 L 384 20 L 392 14 L 400 20" />
+        <path d="M208 28 L 216 22 L 224 28 L 232 22 L 240 28 L 248 22 L 256 28 L 264 22 L 272 28 L 280 22 L 288 28 L 296 22 L 304 28 L 312 22 L 320 28 L 328 22 L 336 28 L 344 22 L 352 28 L 360 22 L 368 28 L 376 22 L 384 28 L 392 22 L 400 28" />
       </g>
       <!-- The meeting bead -->
       <circle cx="200" cy="20" r="4" fill="var(--coral)" />
@@ -459,8 +297,8 @@
     </p>
 
     <div class="actions">
-      <a class="btn" href="index.html">Return to the wedding</a>
-      <a class="btn btn--ghost" href="index.html#rsvp">Reply to the invitation</a>
+      <a class="btn" href="/index.html">Return to the wedding</a>
+      <a class="btn btn--ghost" href="/index.html#rsvp">Reply to the invitation</a>
     </div>
   </main>
 
@@ -475,7 +313,5 @@
     <p class="footer__colophon">Made in Akwa Ibom, with love</p>
   </footer>
 
-  <script data-goatcounter="https://mmedarau.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
-
 </html>
