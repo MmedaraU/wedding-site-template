@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visiting Eket — Mmedara &amp; Ikedinachi</title>
+  <meta name="description" content="Travel guide for guests attending the wedding of Mmedara and Ikedinachi in Eket, Akwa Ibom." />
+  <meta name="theme-color" content="#F5EFE6" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A0E14'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23B8935A' stroke-width='3'/%3E%3Ctext x='50' y='58' font-family='Georgia, serif' font-style='italic' font-size='36' fill='%23E24E42' text-anchor='middle'%3EM%26I%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    /* ============================================================
+       TRAVEL-SPECIFIC STYLES
+       ============================================================ */
+
+    /* --- HERO --- */
+    .travel-hero {
+      padding: clamp(64px, 10vw, 120px) 0 clamp(40px, 6vw, 64px);
+      text-align: center;
+      background: var(--wine-soft);
+      color: var(--ivory);
+    }
+    .travel-hero .kicker { color: var(--gold); }
+    .travel-hero .h2 { color: var(--ivory); margin-bottom: 0.5em; }
+    .travel-hero .coords {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 1.5em;
+    }
+    .travel-hero .lede {
+      color: var(--ivory-soft);
+      margin: 0 auto;
+    }
+
+    /* --- NAV --- */
+    .travel-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5em;
+      margin-top: 2em;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .travel-nav a {
+      color: var(--ivory-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .travel-nav a:hover { color: var(--gold); }
+
+    /* --- SECTIONS --- */
+    .travel-section {
+      padding-block: clamp(48px, 8vw, 100px);
+      border-bottom: 1px solid rgba(42, 14, 20, 0.1);
+    }
+    .travel-section:last-child { border-bottom: none; }
+    
+    .travel-section__head {
+      display: flex;
+      align-items: baseline;
+      gap: 1em;
+      margin-bottom: 2em;
+    }
+    .travel-section__num {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 1.5em;
+      color: var(--coral);
+    }
+    
+    /* --- GRID & CARDS --- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2em;
+    }
+    @media(min-width: 768px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+    
+    .info-card h3 {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 24px;
+      margin: 0 0 0.5em;
+      color: var(--wine);
+    }
+    .info-card p {
+      font-family: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(42, 14, 20, 0.75);
+      margin: 0;
+    }
+    .info-card ul {
+      font-family: var(--text);
+      font-size: 16px;
+      line-height: 2;
+      color: rgba(42, 14, 20, 0.75);
+      padding-left: 1.2em;
+      margin: 0;
+    }
+    .info-card strong { color: var(--wine); }
+
+    /* --- HOTEL CARDS --- */
+    .hotel-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--ivory);
+      border: 1px solid rgba(42, 14, 20, 0.15);
+      margin-bottom: 2em;
+    }
+    @media(min-width: 768px) { .hotel-card { flex-direction: row; } }
+    
+    .hotel-card__img {
+      flex: 0 0 300px;
+      height: 250px;
+      background: var(--wine-deep);
+    }
+    .hotel-card__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    
+    .hotel-card__body {
+      padding: 2em;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hotel-card__type {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.5em;
+    }
+    .hotel-card__name {
+      font-family: var(--display);
+      font-size: 28px;
+      margin: 0 0 1em;
+      color: var(--wine);
+    }
+    .hotel-card__rates {
+      font-family: var(--text);
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(42, 14, 20, 0.75);
+      margin-bottom: 1.5em;
+    }
+    .hotel-card__rates span {
+      float: right;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--wine);
+      font-weight: 600;
+    }
+    
+    /* --- CONTACT BOX --- */
+    .contact-box {
+      background: rgba(42, 14, 20, 0.03);
+      padding: 2em;
+      text-align: center;
+      border: 1px solid rgba(42, 14, 20, 0.15);
+      margin-top: 4em;
+    }
+    .contact-box h3 {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 24px;
+      margin: 0 0 0.5em;
+      color: var(--wine);
+    }
+    .contact-box p {
+      font-family: var(--text);
+      font-size: 16px;
+      color: rgba(42, 14, 20, 0.75);
+      margin-bottom: 1.5em;
+    }
+
+    /* --- BACK LINK --- */
+    .back-link {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 50;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      padding: .8em 1.2em;
+      background: rgba(26, 18, 16, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-soft);
+      transition: color var(--dur), border-color var(--dur), background var(--dur);
+    }
+    .back-link:hover {
+      color: var(--wine);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+
+<body class="page-light">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <a href="index.html" class="back-link">&larr; Back to the wedding</a>
+
+  <header class="travel-hero">
+    <div class="wrap">
+      <p class="kicker">Travelling to</p>
+      <h1 class="h2">Eket</h1>
+      <p class="coords">4.6423° N, 7.9244° E &middot; Akwa Ibom</p>
+      <p class="lede" style="max-width: 50ch;">
+        The quiet oil city by the Atlantic. Here is how to get here, where to rest, and how to make the most of your stay.
+      </p>
+      
+      <nav class="travel-nav">
+        <a href="#getting-here">01 Getting here</a>
+        <a href="#where-to-stay">02 Where to stay</a>
+        <a href="#getting-around">03 Getting around</a>
+        <a href="#good-to-know">04 Good to know</a>
+        <a href="#while-here">05 While you're here</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+    <!-- 01 Getting Here -->
+    <section class="travel-section" id="getting-here">
+      <div class="travel-section__head">
+        <span class="travel-section__num">01</span>
+        <h2 class="h2">Arriving in Eket</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>By air</h3>
+          <p>Fly into <strong>Victor Attah International Airport (QUO)</strong> in Uyo. From the airport, it is about a 45-minute drive south to Eket. You can pre-book a driver or use Bolt/inDrive.</p>
+        </div>
+        <div class="info-card">
+          <h3>By road</h3>
+          <p>Eket is roughly a 2-hour drive from Port Harcourt or Calabar. The roads are good, but travel during the day where possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Where to Stay -->
+    <section class="travel-section" id="where-to-stay">
+      <div class="travel-section__head">
+        <span class="travel-section__num">02</span>
+        <h2 class="h2">Places to stay</h2>
+      </div>
+      <p class="lede" style="margin-bottom: 2em;">Rates are guides. Please confirm availability and prices directly with the property before booking.</p>
+      
+      <div class="hotel-card">
+        <div class="hotel-card__img">
+          <img src="https://picsum.photos/seed/hotel1/600/400" alt="Remalex Hotels" />
+        </div>
+        <div class="hotel-card__body">
+          <p class="hotel-card__type">Hotel and suites</p>
+          <h3 class="hotel-card__name">Remalex Hotels & Suites</h3>
+          <div class="hotel-card__rates">
+            Deluxe Room <span>₦65,000</span><br>
+            King's Room <span>₦85,000</span><br>
+            Platinum Suite <span>₦100,000</span>
+          </div>
+          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Swimming pool, restaurant, lounge, free Wi-Fi.</p>
+          <div style="display: flex; gap: 1em;">
+            <a href="tel:+2348000000000" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Call</a>
+            <a href="https://maps.google.com/?q=Remalex+Hotels+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-card__img">
+          <img src="https://picsum.photos/seed/hotel2/600/400" alt="Monty Suites" />
+        </div>
+        <div class="hotel-card__body">
+          <p class="hotel-card__type">Four-star hotel</p>
+          <h3 class="hotel-card__name">Monty Suites & Golf</h3>
+          <div class="hotel-card__rates">
+            Deluxe Room <span>₦200,000</span><br>
+            Deluxe Suite <span>₦220,000</span><br>
+            Executive Suite <span>₦300,000</span>
+          </div>
+          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Rooftop pool, restaurant, bar, spa, gym, golf, free parking.</p>
+          <div style="display: flex; gap: 1em;">
+            <a href="https://hotels.ng" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Book Online</a>
+            <a href="https://maps.google.com/?q=Monty+Suites+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-card__img">
+          <img src="https://picsum.photos/seed/hotel3/600/400" alt="Goldrush Suites" />
+        </div>
+        <div class="hotel-card__body">
+          <p class="hotel-card__type">Hotel and suites</p>
+          <h3 class="hotel-card__name">Goldrush Suites & Hotel</h3>
+          <div class="hotel-card__rates">
+            Standard Room <span>₦30,000</span><br>
+            Exquisite Room <span>₦45,000</span><br>
+            Gold Suite <span>₦60,000</span>
+          </div>
+          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Breakfast, service charge and taxes included.</p>
+          <div style="display: flex; gap: 1em;">
+            <a href="tel:+2348000000000" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Call</a>
+            <a href="https://maps.google.com/?q=Goldrush+Suites+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Getting Around -->
+    <section class="travel-section" id="getting-around">
+      <div class="travel-section__head">
+        <span class="travel-section__num">03</span>
+        <h2 class="h2">Getting around</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Rides in Eket</h3>
+          <p>Bolt and inDrive both operate in Eket. Download the app you prefer before you travel so it is ready when you land.</p>
+        </div>
+        <div class="info-card">
+          <h3>A quick safety note</h3>
+          <p>Confirm the driver, car and plate number before getting in, and share your trip with someone you trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Good to Know -->
+    <section class="travel-section" id="good-to-know">
+      <div class="travel-section__head">
+        <span class="travel-section__num">04</span>
+        <h2 class="h2">Practical tips</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Weather</h3>
+          <p>Expect warm, humid days and the occasional shower. Pack light, breathable clothes and a small umbrella.</p>
+        </div>
+        <div class="info-card">
+          <h3>Money</h3>
+          <p>The currency is the Naira (₦). Cards and POS are widely accepted, but keep some cash. Crisp, small notes are perfect for spraying.</p>
+        </div>
+        <div class="info-card">
+          <h3>Water</h3>
+          <p>Drink bottled or filtered water.</p>
+        </div>
+        <div class="info-card">
+          <h3>Coming from abroad</h3>
+          <p>Most visitors need a Nigerian visa (ECOWAS citizens excepted) and a yellow fever certificate. Check with your nearest Nigerian embassy well ahead of time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 While You're Here -->
+    <section class="travel-section" id="while-here">
+      <div class="travel-section__head">
+        <span class="travel-section__num">05</span>
+        <h2 class="h2">While you're here</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Food to try</h3>
+          <ul>
+            <li>Afang soup</li>
+            <li>Edikang Ikong</li>
+            <li>Atama soup</li>
+            <li>Ekpang Nkukwo</li>
+            <li>Fresh fish and periwinkle dishes</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Places to visit</h3>
+          <ul>
+            <li><strong>Ibeno Beach:</strong> A long, wide Atlantic beach. Best as a day trip.</li>
+            <li><strong>Ibom Plaza:</strong> The heart of the city.</li>
+            <li><strong>Ibom Icon Hotel & Golf Resort:</strong> For a round of golf or a quiet afternoon.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact-box">
+      <h3>Your contact on the ground</h3>
+      <p>Call or WhatsApp if you need anything while you're in Eket.</p>
+      <a href="tel:[Phone Number 1]" class="btn">+234 [Local Contact]</a>
+    </div>
+
+  </main>
+</body>
+</html>
