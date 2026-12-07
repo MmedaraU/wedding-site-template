@@ -982,10 +982,19 @@
         });
       }
 
-      async function initPasswordGate() {
-        const gate = document.getElementById('password-gate'); const form = document.getElementById('passwordForm');
-        const input = document.getElementById('passwordInput'); const error = document.getElementById('passwordError');
-        const CORRECT_HASH = 'ea93db20351c5d43536e4a149518faa205fde92cefd62005a4524aaf64b3bdda';
+async function initPasswordGate() {
+  const gate = document.getElementById('password-gate'); const form = document.getElementById('passwordForm');
+  const input = document.getElementById('passwordInput'); const error = document.getElementById('passwordError');
+  const CORRECT_HASH = 'ea93db20351c5d43536e4a149518faa205fde92cefd62005a4524aaf64b3bdda';
+
+  // NEW: Automatically unlock the site on Feb 1, 2028
+  const UNLOCK_DATE = new Date('2028-02-01T00:00:00').getTime();
+  if (Date.now() >= UNLOCK_DATE) {
+    gate.classList.add('is-hidden'); 
+    document.body.classList.remove('locked');
+    initReveals(); 
+    return;
+  }
 
         // Guard against insecure context (crypto.subtle is undefined on http)
         if (!window.isSecureContext || !crypto.subtle) {
