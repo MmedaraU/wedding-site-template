@@ -11,7 +11,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Updated to include SOFT and WONK axes -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="site.css">
@@ -120,12 +119,13 @@
       background: var(--ivory);
       border: 1px solid rgba(42, 14, 20, 0.15);
       margin-bottom: 2em;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
     @media(min-width: 768px) { .hotel-card { flex-direction: row; } }
     
     .hotel-card__img {
-      flex: 0 0 300px;
-      height: 250px;
+      flex: 0 0 350px;
+      height: 280px;
       background: var(--wine-deep);
     }
     .hotel-card__img img {
@@ -151,7 +151,7 @@
     .hotel-card__name {
       font-family: var(--display);
       font-size: 28px;
-      margin: 0 0 1em;
+      margin: 0 0 0.5em;
       color: var(--wine);
     }
     .hotel-card__rates {
@@ -160,6 +160,8 @@
       line-height: 1.8;
       color: rgba(42, 14, 20, 0.75);
       margin-bottom: 1.5em;
+      border-bottom: 1px dashed rgba(42, 14, 20, 0.1);
+      padding-bottom: 1em;
     }
     .hotel-card__rates span {
       float: right;
@@ -171,24 +173,35 @@
     
     /* --- CONTACT BOX --- */
     .contact-box {
-      background: rgba(42, 14, 20, 0.03);
-      padding: 2em;
+      background: var(--wine-soft);
+      padding: 3em 2em;
       text-align: center;
-      border: 1px solid rgba(42, 14, 20, 0.15);
+      border: 1px solid var(--gold-soft);
       margin-top: 4em;
+      color: var(--ivory);
     }
     .contact-box h3 {
       font-family: var(--display);
       font-style: italic;
-      font-size: 24px;
+      font-size: clamp(24px, 3vw, 32px);
       margin: 0 0 0.5em;
-      color: var(--wine);
+      color: var(--gold);
     }
     .contact-box p {
       font-family: var(--text);
       font-size: 16px;
-      color: rgba(42, 14, 20, 0.75);
+      color: var(--ivory-soft);
       margin-bottom: 1.5em;
+    }
+    .contact-box .btn {
+      background: var(--gold);
+      color: var(--wine);
+      border-color: var(--gold);
+    }
+    .contact-box .btn:hover {
+      background: var(--coral);
+      color: var(--ivory);
+      border-color: var(--coral);
     }
 
     /* --- BACK LINK --- */
@@ -229,8 +242,8 @@
       <p class="kicker">Travelling to</p>
       <h1 class="h2">Eket</h1>
       <p class="coords">4.6423° N, 7.9244° E &middot; Akwa Ibom</p>
-      <p class="lede" style="max-width: 50ch;">
-        The quiet oil city by the Atlantic. Here is how to get here, where to rest, and how to make the most of your stay.
+      <p class="lede" style="max-width: 55ch;">
+        The quiet oil city by the Atlantic. Here is how to get here, where to rest, and how to make the most of your stay in Akwa Ibom.
       </p>
       
       <nav class="travel-nav">
@@ -254,11 +267,11 @@
       <div class="info-grid">
         <div class="info-card">
           <h3>By air</h3>
-          <p>Fly into <strong>Victor Attah International Airport (QUO)</strong> in Uyo. From the airport, it is about a 45-minute drive south to Eket. You can pre-book a driver or use Bolt/inDrive.</p>
+          <p>Fly into <strong>Victor Attah International Airport (QUO)</strong> in Uyo. From the airport, it is about a 45-minute to 1-hour drive south to Eket. We highly recommend pre-booking a private driver through your hotel for the airport transfer, as ride-hailing apps are not reliable for this route.</p>
         </div>
         <div class="info-card">
           <h3>By road</h3>
-          <p>Eket is roughly a 2-hour drive from Port Harcourt or Calabar. The roads are good, but travel during the day where possible.</p>
+          <p>Eket is roughly a 2-hour drive from Port Harcourt or Calabar. The roads are generally good, but we advise travelling during the day where possible.</p>
         </div>
       </div>
     </section>
@@ -269,86 +282,87 @@
         <span class="travel-section__num">02</span>
         <h2 class="h2">Places to stay</h2>
       </div>
-      <p class="lede" style="margin-bottom: 2em;">Rates are guides. Please confirm availability and prices directly with the property before booking.</p>
+      <p class="lede" style="margin-bottom: 2em;">Rates are a guide. Please confirm availability and prices directly with the property before booking.</p>
       
+      <!-- Joddag Hotel & Suites -->
       <div class="hotel-card">
         <div class="hotel-card__img">
-          <img src="https://picsum.photos/seed/hotel1/600/400" alt="Remalex Hotels" />
+          <img src="https://picsum.photos/seed/hotel-joddag/600/400" alt="Joddag Hotel and Suites" />
         </div>
         <div class="hotel-card__body">
-          <p class="hotel-card__type">Hotel and suites</p>
-          <h3 class="hotel-card__name">Remalex Hotels & Suites</h3>
+          <p class="hotel-card__type">Popular & Reliable</p>
+          <h3 class="hotel-card__name">Joddag Hotel and Suites</h3>
           <div class="hotel-card__rates">
-            Deluxe Room <span>₦65,000</span><br>
-            King's Room <span>₦85,000</span><br>
-            Platinum Suite <span>₦100,000</span>
+            Standard Room <span>from $131</span>
           </div>
-          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Swimming pool, restaurant, lounge, free Wi-Fi.</p>
+          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Located at 16 Marina Road, this is a top-rated hotel in Eket. It features an outdoor pool, a restaurant, a bar, and a 24-hour front desk. A very solid, reliable choice.</p>
           <div style="display: flex; gap: 1em;">
-            <a href="tel:+2348000000000" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Call</a>
-            <a href="https://maps.google.com/?q=Remalex+Hotels+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
+            <a href="https://www.trip.com/hotels/eket-hotel-detail-127249002/" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">View Online</a>
+            <a href="https://maps.google.com/?q=Joddag+Hotel+and+Suites+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
           </div>
         </div>
       </div>
 
+      <!-- Eden Hotels Ltd -->
       <div class="hotel-card">
         <div class="hotel-card__img">
-          <img src="https://picsum.photos/seed/hotel2/600/400" alt="Monty Suites" />
+          <img src="https://picsum.photos/seed/hotel-eden/600/400" alt="Eden Hotels Ltd" />
         </div>
         <div class="hotel-card__body">
-          <p class="hotel-card__type">Four-star hotel</p>
-          <h3 class="hotel-card__name">Monty Suites & Golf</h3>
+          <p class="hotel-card__type">Great for Groups</p>
+          <h3 class="hotel-card__name">Eden Hotels Ltd</h3>
           <div class="hotel-card__rates">
-            Deluxe Room <span>₦200,000</span><br>
-            Deluxe Suite <span>₦220,000</span><br>
-            Executive Suite <span>₦300,000</span>
+            Standard Room <span>from ~$32</span>
           </div>
-          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Rooftop pool, restaurant, bar, spa, gym, golf, free parking.</p>
+          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Located at 5-7 Marina Road, this hotel is highly rated by groups and business travelers. It offers a pool, free breakfast, free Wi-Fi, and free parking. Excellent value.</p>
           <div style="display: flex; gap: 1em;">
-            <a href="https://hotels.ng" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Book Online</a>
-            <a href="https://maps.google.com/?q=Monty+Suites+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
+            <a href="https://edenhotelseket.com" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Website</a>
+            <a href="https://maps.google.com/?q=Eden+Hotels+Ltd+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
           </div>
         </div>
       </div>
 
+      <!-- Roseboom Blossom Suites -->
       <div class="hotel-card">
         <div class="hotel-card__img">
-          <img src="https://picsum.photos/seed/hotel3/600/400" alt="Goldrush Suites" />
+          <img src="https://picsum.photos/seed/hotel-roseboom/600/400" alt="Roseboom Blossom Suites" />
         </div>
         <div class="hotel-card__body">
-          <p class="hotel-card__type">Hotel and suites</p>
-          <h3 class="hotel-card__name">Goldrush Suites & Hotel</h3>
+          <p class="hotel-card__type">Affordable & Cozy</p>
+          <h3 class="hotel-card__name">Roseboom Blossom Suites</h3>
           <div class="hotel-card__rates">
-            Standard Room <span>₦30,000</span><br>
-            Exquisite Room <span>₦45,000</span><br>
-            Gold Suite <span>₦60,000</span>
+            Studio <span>₦9,675</span><br>
+            Rose Classic <span>₦12,900</span><br>
+            Classic Mayor <span>₦21,500</span>
           </div>
-          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Breakfast, service charge and taxes included.</p>
+          <p style="font-size: 13px; color: rgba(42, 14, 20, 0.6); margin-bottom: 1.5em;">Located at 177B Eket-Oron Road. A budget-friendly option with cozy rooms and a very accessible price point. Good for guests looking to keep costs down.</p>
           <div style="display: flex; gap: 1em;">
-            <a href="tel:+2348000000000" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Call</a>
-            <a href="https://maps.google.com/?q=Goldrush+Suites+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
+            <a href="https://hotels.ng/hotel/41566-roseboom-hotels-and-resorts-limited-akwa-ibom/book" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Book Online</a>
+            <a href="https://maps.google.com/?q=Roseboom+Blossom+Suites+Eket" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 9px; padding: 0.6em 1em;">Route</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 Getting Around -->
-    <section class="travel-section" id="getting-around">
-      <div class="travel-section__head">
-        <span class="travel-section__num">03</span>
-        <h2 class="h2">Getting around</h2>
-      </div>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Rides in Eket</h3>
-          <p>Bolt and inDrive both operate in Eket. Download the app you prefer before you travel so it is ready when you land.</p>
-        </div>
-        <div class="info-card">
-          <h3>A quick safety note</h3>
-          <p>Confirm the driver, car and plate number before getting in, and share your trip with someone you trust.</p>
-        </div>
-      </div>
-    </section>
+<!-- 03 Getting Around -->
+<section class="travel-section" id="getting-around">
+  <div class="travel-section__head">
+    <span class="travel-section__num">03</span>
+    <h2 class="h2">Getting around</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Kekes and Bikes</h3>
+      <p>Eket does not have Uber, Bolt, or inDrive. The primary way to get around is via <strong>Keke Napep</strong> (tricycles) and <strong>Okada</strong> (motorcycle taxis).</p>
+      <p style="margin-top: 1em;">They are plentiful during the day and very affordable. You simply flag one down by the roadside and tell them your destination.</p>
+    </div>
+    <div class="info-card">
+      <h3>The 6 PM Curfew</h3>
+      <p>Please note a strict local rule: <strong>commercial motorcycles (Okada) stop operating after 6:00 PM.</strong></p>
+      <p style="margin-top: 1em;">If you are out late, you must rely on a Keke. If you are attending the reception and staying out late, we highly recommend arranging a private taxi or Keke driver through your hotel for the ride back.</p>
+    </div>
+  </div>
+</section>
 
     <!-- 04 Good to Know -->
     <section class="travel-section" id="good-to-know">
@@ -359,15 +373,15 @@
       <div class="info-grid">
         <div class="info-card">
           <h3>Weather</h3>
-          <p>Expect warm, humid days and the occasional shower. Pack light, breathable clothes and a small umbrella.</p>
+          <p>Eket is warm and humid year-round. Expect occasional tropical showers. Pack light, breathable clothes and a small umbrella.</p>
         </div>
         <div class="info-card">
           <h3>Money</h3>
-          <p>The currency is the Naira (₦). Cards and POS are widely accepted, but keep some cash. Crisp, small notes are perfect for spraying.</p>
+          <p>The currency is the Naira (₦). Cards and POS are widely accepted, and bank transfers are common. However, keep some cash. Crisp, small notes are perfect for "spraying" at the reception.</p>
         </div>
         <div class="info-card">
           <h3>Water</h3>
-          <p>Drink bottled or filtered water.</p>
+          <p>Stick to bottled or filtered water during your stay.</p>
         </div>
         <div class="info-card">
           <h3>Coming from abroad</h3>
@@ -385,29 +399,33 @@
       <div class="info-grid">
         <div class="info-card">
           <h3>Food to try</h3>
+          <p>Akwa Ibom is a food haven. You must try:</p>
           <ul>
-            <li>Afang soup</li>
-            <li>Edikang Ikong</li>
-            <li>Atama soup</li>
-            <li>Ekpang Nkukwo</li>
-            <li>Fresh fish and periwinkle dishes</li>
+            <li><strong>Afang Soup</strong> (the gold standard)</li>
+            <li><strong>Edikang Ikong</strong></li>
+            <li><strong>Atama Soup</strong></li>
+            <li><strong>Ekpang Nkukwo</strong> (grated cocoyam wrapped in leaves)</li>
+            <li>Fresh seafood (periwinkle, catfish, and prawns)</li>
           </ul>
+          <p style="margin-top: 1em;">For a quick bite, try <strong>Desire International Cafe</strong> (28 Grace Bill Road) or the <strong>Eket Main Market</strong> for the freshest local ingredients.</p>
         </div>
         <div class="info-card">
           <h3>Places to visit</h3>
           <ul>
-            <li><strong>Ibeno Beach:</strong> A long, wide Atlantic beach. Best as a day trip.</li>
-            <li><strong>Ibom Plaza:</strong> The heart of the city.</li>
-            <li><strong>Ibom Icon Hotel & Golf Resort:</strong> For a round of golf or a quiet afternoon.</li>
+            <li><strong>Ibeno Beach:</strong> About 20-30 minutes from Eket. A long, wide Atlantic beach perfect for a day trip.</li>
+            <li><strong>Eket Main Market:</strong> Dense with fresh fish, periwinkles, palm oil, and fabrics. Go early in the morning.</li>
+            <li><strong>Qua Iboe River Waterfront:</strong> Fishing boats and mangroves give a feel for the delta economy. Late afternoon is calmest.</li>
+            <li><strong>Eket Stadium:</strong> A major local landmark if you're looking to catch a match or event.</li>
           </ul>
         </div>
       </div>
     </section>
 
+    <!-- Contact Box -->
     <div class="contact-box">
       <h3>Your contact on the ground</h3>
       <p>Call or WhatsApp if you need anything while you're in Eket.</p>
-      <a href="tel:[Phone Number 1]" class="btn">+234 [Local Contact]</a>
+      <a href="tel:[Phone Number 1]" class="btn">+234 [Local Contact Number]</a>
     </div>
 
   </main>
