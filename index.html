@@ -715,21 +715,18 @@
 function initGalleryScroll() {
   const gallery = document.querySelector('.gallery'); 
   if (!gallery) return;
-  if (reduceMotion) return; // Do nothing if user prefers reduced motion
+  if (reduceMotion) return; 
 
   let animationId = null;
   let isPaused = false;
   let resumeTimeout = null;
-  const SPEED = 0.5; // Pixels per frame. Increase for faster, decrease for slower.
+  const SPEED = 0.5; 
 
   function autoScroll() {
     if (isPaused) return;
 
-    // Move the gallery right by a tiny fraction
     gallery.scrollLeft += SPEED;
 
-    // If we hit the end, instantly snap back to the start
-    // (We use a tiny buffer to make the loop seamless)
     if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
       gallery.scrollLeft = 0;
     }
@@ -738,9 +735,9 @@ function initGalleryScroll() {
   }
 
   function startAuto() {
-    if (!animationId) {
-      animationId = requestAnimationFrame(autoScroll);
-    }
+    // Ensure we don't start multiple loops
+    if (animationId) cancelAnimationFrame(animationId);
+    animationId = requestAnimationFrame(autoScroll);
   }
 
   function stopAuto() {
@@ -752,21 +749,20 @@ function initGalleryScroll() {
 
   function userInteracted() {
     isPaused = true;
+    stopAuto();
+    
     if (resumeTimeout) clearTimeout(resumeTimeout);
     
-    // Resume after 3 seconds of inactivity
     resumeTimeout = setTimeout(() => {
       isPaused = false;
-      startAuto();
+      startAuto(); // This now correctly restarts the loop
     }, 3000);
   }
 
-  // Pause on swipe/scroll
   gallery.addEventListener('touchstart', userInteracted, { passive: true });
   gallery.addEventListener('pointerdown', userInteracted, { passive: true });
   gallery.addEventListener('wheel', userInteracted, { passive: true });
 
-  // Pause when off-screen to save battery
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) startAuto();
@@ -776,12 +772,11 @@ function initGalleryScroll() {
     startAuto();
   }
 
-  // Pause when tab is hidden
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopAuto();
-    else startAuto();
+    else if (!isPaused) startAuto();
   });
-} 
+}
 
       function initLightbox() {
         const dialog = document.getElementById('lightbox'); const img = document.getElementById('lightboxImg'); const closeBtn = document.getElementById('lightboxClose');
