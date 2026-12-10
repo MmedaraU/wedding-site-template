@@ -717,9 +717,14 @@ function initGalleryScroll() {
   if (!gallery) return;
   if (reduceMotion) return; 
 
-  // 1. Duplicate the contents for a seamless loop
-  const originalHTML = gallery.innerHTML;
-  gallery.innerHTML = originalHTML + originalHTML; 
+  // Only loop if there are enough photos to fill the screen
+  const itemCount = gallery.children.length;
+  const shouldLoop = itemCount >= 4; 
+
+  if (shouldLoop) {
+    const originalHTML = gallery.innerHTML;
+    gallery.innerHTML = originalHTML + originalHTML; 
+  }
 
   let animationId = null;
   let isPaused = false;
@@ -729,11 +734,16 @@ function initGalleryScroll() {
   function autoScroll() {
     if (isPaused) return;
 
+    // If it's not looping, just stop at the end
+    if (!shouldLoop && gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
+      stopAuto();
+      return;
+    }
+
     gallery.scrollLeft += SPEED;
 
-    // 2. If we have scrolled past the first set of photos, instantly reset to 0
-    // (This creates the illusion of an infinite loop)
-    if (gallery.scrollLeft >= gallery.scrollWidth / 2) {
+    // If looping, reset when we hit the halfway point
+    if (shouldLoop && gallery.scrollLeft >= gallery.scrollWidth / 2) {
       gallery.scrollLeft = 0;
     }
 
@@ -758,11 +768,9 @@ function initGalleryScroll() {
     
     if (resumeTimeout) clearTimeout(resumeTimeout);
     
-    // Resume after 3 seconds
     resumeTimeout = setTimeout(() => {
       isPaused = false;
-      // We check the scroll position before resuming, just in case they swiped past the loop point
-      if (gallery.scrollLeft >= gallery.scrollWidth / 2) {
+      if (shouldLoop && gallery.scrollLeft >= gallery.scrollWidth / 2) {
         gallery.scrollLeft = 0;
       }
       startAuto(); 
