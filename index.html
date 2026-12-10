@@ -119,7 +119,12 @@
 
     /* --- GALLERY --- */
     .gallery-section { padding-block: clamp(64px, 10vw, 140px); }
-    .gallery-wrapper { position: relative; width: 100%; }
+.gallery-wrapper {
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
     .gallery { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: clamp(16px, 2vw, 24px); padding-bottom: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
     .gallery::-webkit-scrollbar { display: none; }
     .gallery__item { flex: 0 0 85%; scroll-snap-align: center; margin: 0; position: relative; }
@@ -710,67 +715,72 @@
 function initGalleryScroll() {
   const gallery = document.querySelector('.gallery'); 
   if (!gallery) return;
+  if (reduceMotion) return; // Do nothing if user prefers reduced motion
 
-  const INTERVAL = 4500; 
-  const RESUME_DELAY = 8000;
-  let autoTimer = null; 
-  let resumeTimer = null; 
-  let paused = false;
+  let animationId = null;
+  let isPaused = false;
+  let resumeTimeout = null;
+  const SPEED = 0.5; // Pixels per frame. Increase for faster, decrease for slower.
 
-  function slideWidth() { 
-    const first = gallery.querySelector('.gallery__item'); 
-    if (!first) return 0; 
-    const style = window.getComputedStyle(gallery); 
-    const gap = parseFloat(style.columnGap || style.gap || 16) || 16; 
-    return first.offsetWidth + gap; 
-  }
-  
-  function atEnd() { return gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10; }
-  
-  function advance() { 
-    if (paused) return; 
-    if (atEnd()) gallery.scrollTo({ left: 0, behavior: 'smooth' }); 
-    else gallery.scrollBy({ left: slideWidth(), behavior: 'smooth' }); 
-  }
-  
-  function startAuto() { 
-    if (reduceMotion) return; 
-    stopAuto(); 
-    autoTimer = setInterval(advance, INTERVAL); 
-  }
-  
-  function stopAuto() { 
-    if (autoTimer) clearInterval(autoTimer); 
-    autoTimer = null; 
-    if (resumeTimer) clearTimeout(resumeTimer); 
-    resumeTimer = null; 
-  }
-  
-  function userInteracted() { 
-    paused = true; 
-    stopAuto(); 
-    if (resumeTimer) clearTimeout(resumeTimer); 
-    resumeTimer = setTimeout(() => { paused = false; startAuto(); }, RESUME_DELAY); 
+  function autoScroll() {
+    if (isPaused) return;
+
+    // Move the gallery right by a tiny fraction
+    gallery.scrollLeft += SPEED;
+
+    // If we hit the end, instantly snap back to the start
+    // (We use a tiny buffer to make the loop seamless)
+    if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
+      gallery.scrollLeft = 0;
+    }
+
+    animationId = requestAnimationFrame(autoScroll);
   }
 
-  // Pause on manual swipe/scroll
+  function startAuto() {
+    if (!animationId) {
+      animationId = requestAnimationFrame(autoScroll);
+    }
+  }
+
+  function stopAuto() {
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+  }
+
+  function userInteracted() {
+    isPaused = true;
+    if (resumeTimeout) clearTimeout(resumeTimeout);
+    
+    // Resume after 3 seconds of inactivity
+    resumeTimeout = setTimeout(() => {
+      isPaused = false;
+      startAuto();
+    }, 3000);
+  }
+
+  // Pause on swipe/scroll
   gallery.addEventListener('touchstart', userInteracted, { passive: true });
   gallery.addEventListener('pointerdown', userInteracted, { passive: true });
   gallery.addEventListener('wheel', userInteracted, { passive: true });
 
-  document.addEventListener('visibilitychange', () => { 
-    if (document.hidden) stopAuto(); 
-    else if (!paused) startAuto(); 
-  });
-  
-  if ('IntersectionObserver' in window) { 
-    new IntersectionObserver(([entry]) => { 
-      if (entry.isIntersecting && !paused) startAuto(); 
-      else stopAuto(); 
-    }, { threshold: 0.2 }).observe(gallery); 
-  } else { 
-    startAuto(); 
+  // Pause when off-screen to save battery
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) startAuto();
+      else stopAuto();
+    }, { threshold: 0.1 }).observe(gallery);
+  } else {
+    startAuto();
   }
+
+  // Pause when tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
 } 
 
       function initLightbox() {
