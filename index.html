@@ -127,10 +127,6 @@
     @media (min-width: 1100px) { .gallery__item { flex-basis: 45%; } }
     .gallery__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(1.06) contrast(1.02); display: block; cursor: zoom-in; }
     .gallery__caption { position: absolute; left: clamp(16px, 2vw, 24px); bottom: clamp(16px, 2vw, 24px); font-family: var(--sans); font-size: 9.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); background: rgba(26, 18, 16, .78); padding: 7px 12px; backdrop-filter: blur(8px); }
-    .gallery-next, .gallery-prev { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--wine); border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6); transition: opacity 0.3s ease, transform 0.3s ease; }
-    .gallery-next { right: 8px; }
-    .gallery-prev { left: 8px; }
-    .gallery-next:hover, .gallery-prev:hover { color: var(--ivory); border-color: var(--ivory); }
 
     /* --- LIGHTBOX --- */
     .lightbox { border: 0; padding: 0; background: transparent; max-width: min(94vw, 1100px); max-height: 92vh; }
@@ -403,13 +399,8 @@
     <p class="kicker">Photographs</p>
     <h2 class="h2" id="gallery-title">The evidence</h2>
     <div class="gallery-wrapper">
-      <button class="gallery-prev" id="galleryPrev" aria-label="Previous photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg></button>
-      <button class="gallery-next" id="galleryNext" aria-label="Next photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg></button>
       <div class="gallery" id="galleryContainer"></div>
     </div>
-    <p style="text-align: center; margin: clamp(28px, 4vw, 44px) 0 0;">
-      <a href="[YOUR_GOOGLE_PHOTOS_LINK_HERE]" target="_blank" rel="noopener" class="btn btn--ghost" style="font-size: 10px; padding: .9em 1.8em;">View the full album</a>
-    </p>
     <dialog class="lightbox" id="lightbox" aria-label="Photograph viewer">
       <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
       <img class="lightbox__img" id="lightboxImg" alt="" />
@@ -716,31 +707,71 @@
         }
       }
 
-      function initGalleryScroll() {
-        const gallery = document.querySelector('.gallery'); const nextBtn = document.getElementById('galleryNext'); const prevBtn = document.getElementById('galleryPrev');
-        if (!gallery || !nextBtn || !prevBtn) return;
-        const INTERVAL = 4500; const RESUME_DELAY = 8000;
-        let autoTimer = null; let resumeTimer = null; let paused = false;
-        function slideWidth() { const first = gallery.querySelector('.gallery__item'); if (!first) return 0; const style = window.getComputedStyle(gallery); const gap = parseFloat(style.columnGap || style.gap || 16) || 16; return first.offsetWidth + gap; }
-        function atEnd() { return gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10; }
-        function atStart() { return gallery.scrollLeft <= 5; }
-        function advance() { if (paused) return; if (atEnd()) gallery.scrollTo({ left: 0, behavior: 'smooth' }); else gallery.scrollBy({ left: slideWidth(), behavior: 'smooth' }); }
-        function retreat() { if (atStart()) gallery.scrollTo({ left: gallery.scrollWidth, behavior: 'smooth' }); else gallery.scrollBy({ left: -slideWidth(), behavior: 'smooth' }); }
-        function startAuto() { if (reduceMotion) return; stopAuto(); autoTimer = setInterval(advance, INTERVAL); }
-        function stopAuto() { if (autoTimer) clearInterval(autoTimer); autoTimer = null; if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = null; }
-        function userInteracted() { paused = true; stopAuto(); if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, RESUME_DELAY); }
-        nextBtn.addEventListener('click', () => { userInteracted(); advance(); });
-        prevBtn.addEventListener('click', () => { userInteracted(); retreat(); });
-        gallery.addEventListener('touchstart', userInteracted, { passive: true });
-        gallery.addEventListener('pointerdown', userInteracted, { passive: true });
-        gallery.addEventListener('wheel', userInteracted, { passive: true });
-        function updateArrows() { prevBtn.style.opacity = atStart() ? '0' : '1'; prevBtn.style.pointerEvents = atStart() ? 'none' : 'auto'; nextBtn.style.opacity = atEnd() ? '0' : '1'; nextBtn.style.pointerEvents = atEnd() ? 'none' : 'auto'; }
-        gallery.addEventListener('scroll', updateArrows, { passive: true });
-        window.addEventListener('resize', updateArrows);
-        document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); else if (!paused) startAuto(); });
-        if ('IntersectionObserver' in window) { new IntersectionObserver(([entry]) => { if (entry.isIntersecting && !paused) startAuto(); else stopAuto(); }, { threshold: 0.2 }).observe(gallery); } else { startAuto(); }
-        updateArrows();
-      }
+function initGalleryScroll() {
+  const gallery = document.querySelector('.gallery'); 
+  if (!gallery) return;
+
+  const INTERVAL = 4500; 
+  const RESUME_DELAY = 8000;
+  let autoTimer = null; 
+  let resumeTimer = null; 
+  let paused = false;
+
+  function slideWidth() { 
+    const first = gallery.querySelector('.gallery__item'); 
+    if (!first) return 0; 
+    const style = window.getComputedStyle(gallery); 
+    const gap = parseFloat(style.columnGap || style.gap || 16) || 16; 
+    return first.offsetWidth + gap; 
+  }
+  
+  function atEnd() { return gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10; }
+  
+  function advance() { 
+    if (paused) return; 
+    if (atEnd()) gallery.scrollTo({ left: 0, behavior: 'smooth' }); 
+    else gallery.scrollBy({ left: slideWidth(), behavior: 'smooth' }); 
+  }
+  
+  function startAuto() { 
+    if (reduceMotion) return; 
+    stopAuto(); 
+    autoTimer = setInterval(advance, INTERVAL); 
+  }
+  
+  function stopAuto() { 
+    if (autoTimer) clearInterval(autoTimer); 
+    autoTimer = null; 
+    if (resumeTimer) clearTimeout(resumeTimer); 
+    resumeTimer = null; 
+  }
+  
+  function userInteracted() { 
+    paused = true; 
+    stopAuto(); 
+    if (resumeTimer) clearTimeout(resumeTimer); 
+    resumeTimer = setTimeout(() => { paused = false; startAuto(); }, RESUME_DELAY); 
+  }
+
+  // Pause on manual swipe/scroll
+  gallery.addEventListener('touchstart', userInteracted, { passive: true });
+  gallery.addEventListener('pointerdown', userInteracted, { passive: true });
+  gallery.addEventListener('wheel', userInteracted, { passive: true });
+
+  document.addEventListener('visibilitychange', () => { 
+    if (document.hidden) stopAuto(); 
+    else if (!paused) startAuto(); 
+  });
+  
+  if ('IntersectionObserver' in window) { 
+    new IntersectionObserver(([entry]) => { 
+      if (entry.isIntersecting && !paused) startAuto(); 
+      else stopAuto(); 
+    }, { threshold: 0.2 }).observe(gallery); 
+  } else { 
+    startAuto(); 
+  }
+} 
 
       function initLightbox() {
         const dialog = document.getElementById('lightbox'); const img = document.getElementById('lightboxImg'); const closeBtn = document.getElementById('lightboxClose');
