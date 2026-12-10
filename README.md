@@ -1,131 +1,90 @@
-# Wedding Website
+# Wedding Website — Maintenance Guide
 
-A custom, static wedding website. No frameworks, no build step. Just HTML, CSS, and vanilla JavaScript linked to Google Apps Script.
+This is a static HTML/CSS/JS site linked to Google Apps Script. This guide covers the essential things you need to know to keep it running.
 
-## 🚨 PRE-LAUNCH CHECKLIST (Before sharing the link)
+## 🚨 1. The Pre-Launch Checklist
+Before sharing the link with guests, ensure the following placeholders are replaced:
+1.  **Bank Details:** In `index.html` and `registry.html`, replace `[YOUR BANK NAME]`, `[YOUR ACCOUNT NAME]`, `[YOUR ACCOUNT NUMBER]`.
+2.  **Photos:** In `index.html`, replace `[YOUR_GOOGLE_PHOTOS_LINK_HERE]` (found in the hero, gallery, and programme sections).
+3.  **Coordinators:** In `index.html`, replace `[Coordinator Name 1]`, `[Phone Number 1]`, etc.
+4.  **Paystack Links:** In `index.html` and `registry.html`, replace `WEDDING.cashPaylink` with your actual Paystack URL.
+5.  **Venue:** In `index.html`, update the `WEDDING.venue` string inside the `<script>` tag.
 
-Before sending the site to guests, you must find and replace all the bracketed placeholders listed below.
+## 📝 2. How to Update Content (Google Sheets)
+The site reads from your Google Sheet automatically. Do not edit the HTML unless you need to change static text (like the Story or Two Rivers).
 
-### 1. Placeholders to Replace (HTML Files)
+### Adding/Editing Gifts
+Open the `Registry` tab. 
+*   **Status:** Must be exactly `Open`, `Pledged`, or `Paid`. (Case-sensitive).
+*   **Target:** The price (numbers only).
+*   **Crowdfund:** `Yes` (multiple people can give) or `No` (one person must pay full).
+*   **Image:** Paste a direct image URL (from Imgur or Sirv). 
+*   **PayLink:** Paste the Paystack payment page URL for that specific item.
 
-*   **Wishing Well / Bank Transfer:** In `index.html` and `registry.html`, replace `[YOUR BANK NAME]`, `[YOUR ACCOUNT NAME]`, `[YOUR ACCOUNT NUMBER]`.
-*   **Wedding Photos:** In `index.html`, replace `[YOUR_GOOGLE_PHOTOS_LINK_HERE]` (found in the Hero section, Programme section, and Gallery section).
-*   **Local Help (Programme Section):** In `index.html`, replace `[Coordinator Name 1]`, `[Phone Number 1]`, `[Coordinator Name 2]`, `[Phone Number 2]`.
-*   **Travel Guide Contact:** In `travel.html`, replace `[Local Contact]` and the `tel:` link.
-*   **Paystack Links:** In `index.html` and `registry.html`, replace `WEDDING.cashPaylink` with your actual Paystack payment page URL. The individual item links are pulled from the Google Sheet.
+### Adding Photos
+Open the `Photos` tab.
+*   **Section:** Must be exactly `hero`, `story`, or `gallery`.
+*   **Order:** 1, 2, 3, etc.
+*   **Status:** Type `hide` to remove a photo without deleting the row.
 
-### 2. Google Maps Links (`index.html`)
-In the **Programme** section, update the `<a href="...">` tags with the actual Google Maps links for your venues.
+### Un-pledging an item
+If a guest pledges an item but never pays, go to the `Registry` tab:
+1. Change `Status` from `Pledged` back to `Open`.
+2. Delete their name from the `PledgedBy` column.
 
-### 3. The Google Apps Script
-Open your Apps Script editor and update the `EMAIL_CONFIG` at the very top:
-*   **`logoUrl`**: Host your logo on a public image host and paste the URL here.
-*   **`coupleEmail`**: Enter both of your emails separated by a comma.
+## ⚙️ 3. Required Apps Script Triggers
+You must set up the following triggers in your Apps Script editor (**Clock icon on the left sidebar → + Add Trigger**). If you do not set these up, the automated reminders and cleanups will not run.
 
-### 4. The Password Gate (`index.html`)
-Find `const CORRECT_HASH = '...';` in the `<script>` block at the bottom. Replace the hash with your new SHA-256 hashed password.
+### Trigger 1: Daily Pledge Reminder (For You)
+*   **Function:** `checkPendingPledges`
+*   **Event Source:** Time-driven
+*   **Type:** Day timer
+*   **Time:** 8am to 9am
+*   **What it does:** Sends you an email every morning listing any gifts that are still marked `Pledged` but haven't been paid for yet, so you know who to gently follow up with.
 
-### 5. Test the RSVP & Payment Flows
-Before sharing the site:
-1. Submit a test RSVP. Check the `RSVP` tab in the Google Sheet to ensure the row wrote correctly. Ensure you receive the admin email.
-2. Go to `registry.html`, click "Contribute" on a test item, and complete a live test transaction. Check the `Payments` tab and ensure the `Raised` amount in the `Registry` tab updates.
+### Trigger 2: 24-Hour RSVP Follow-up (For Guests)
+*   **Function:** `send24HourFollowUps`
+*   **Event Source:** Time-driven
+*   **Type:** Hour timer
+*   **Every:** 1 hour
+*   **What it does:** Sends guests who RSVP'd "Yes" a friendly follow-up email 24 hours later, reminding them to add the date to their calendar and book accommodation. *(Requires the `FollowUps` tab to exist).*
 
----
+### Trigger 3: Auto-Release Stale Pledges
+*   **Function:** `autoReleaseStalePledges`
+*   **Event Source:** Time-driven
+*   **Type:** Day timer
+*   **Time:** Midnight to 1am
+*   **What it does:** If someone pledges a gift but doesn't pay within 7 days, this script automatically changes the status back to `Open` so other guests can claim it.
 
-## 1. The Files
+## 🛠️ 4. The Apps Script (Backend)
+The script lives inside the Google Sheet (`Extensions > Apps Script`).
 
-The site is split into pages to keep the main ceremony page light and fast.
+**⚠️ The Golden Rule:** If you change the code, you **must** click **Deploy > Manage deployments > Edit > New Version > Deploy**. If you skip this, the website will keep running the old code.
 
-*   `index.html` — The main, dark-themed ceremony page.
-*   `registry.html` — The full, light-themed gift registry with sorting.
-*   `travel.html` — A light-themed travel guide.
-*   `wishes.html` — A light-themed archive of all guest letters.
-*   `404.html` — The custom "page not found" page.
-*   `site.css` — The shared design system (colors, fonts, buttons, forms, cards).
-*   `README.md` — This file.
+### What triggers an email to you?
+1.  **New RSVP** (Admin notification + guest confirmation).
+2.  **New Letter** (Admin notification).
+3.  **New Pledge** (Admin notification). *The guest automatically gets a payment link.*
+4.  **Payment Confirmed** (Paystack Webhook).
+5.  **Daily Reminder** (The trigger above).
 
----
+### The Registry Tools Menu
+Inside the Google Sheet, there is a custom menu at the top: **⚙️ Registry Tools**.
+*   Click **Send Reminders for Unpaid Pledges** to instantly send the gentle nudge email to anyone who pledged over 5 days ago and hasn't paid yet. *(This is a manual button, separate from the daily trigger).*
 
-## 2. The Forms & Google Sheets
+## 🚨 5. Troubleshooting
 
-### A. Google Sheet Setup
-The site reads and writes to a single Google Sheet (the "Site Sheet"). **Do not confuse this with any personal or planning sheets you may have.** The site only cares about these tabs:
+**The gallery is empty.**
+Check the `Photos` tab. Ensure the URLs are direct image links (ending in .jpg or .png) and the `Section` says exactly `gallery`.
 
-**RSVP Tab** (Headers in Row 1):
-```text
-Timestamp	Name	Email	Attending	Guests	Requests	CheckedIn
-```
+**A payment succeeded but the Registry didn't update.**
+1. Check the `Payments` tab to see if the webhook arrived.
+2. Check the Paystack Dashboard -> Settings -> API Keys & Webhooks. Ensure the Webhook URL is exactly `[YOUR_SCRIPT_URL]?type=webhook`.
 
-Letters Tab (Headers in Row 1):
+**I'm not getting email notifications.**
+Check the Apps Script "Executions" log. Google limits free accounts to **100 emails/day**. If you hit the limit during a busy RSVP week, emails will stop until the next day. The data will still save to the sheet safely.
 
-```text
-Timestamp	Name	Message
-```
-
-Registry Tab (Headers in Row 1):
-
-```text
-ID	Name	Target	Raised	Crowdfund	Status	PledgedBy	PaidBy	Image	Notes	PayLink
-```
-
-Photos Tab (Headers in Row 1):
-
-```text
-URL	Caption	Section	Order	Status
-```
-
-Payments Tab (Headers in Row 1):
-
-```text
-Timestamp	Reference	ItemID	Amount	Name	Status
-```
-
-B. The "New Version" Rule
-
-If you make any change to the Apps Script code, you must redeploy it as a New version (Deploy > Manage deployments > Edit > Version: New version > Deploy). If you don't, Google will keep running the old code.
-
-C. The Registry Engine
-
-The site dynamically fetches items from the Registry tab.
-
-· Target: The price (numbers only).
-· Crowdfund: Yes allows multiple contributions. No requires one person to fund the full amount.
-· Status: The site automatically updates this to Pledged or Paid.
-· PayLink: The payment processor URL for that specific item.
-
-D. The Photos Engine
-
-The site dynamically populates the Hero, Story, and Gallery sections from the Photos tab.
-
-· Set Section to exactly hero, story, or gallery.
-· Use Order (1, 2, 3...) to control the sequence.
-· Type hide in the Status column to remove a photo without deleting the row.
-
-E. RSVP Notifications
-
-When a guest submits the RSVP form, the script:
-
-1. Writes to the RSVP tab.
-2. Emails the couple a notification.
-3. Emails the guest a confirmation (with an .ics calendar attachment).
-
----
-
-3. Hiding Sections until a Specific Date
-
-You can hide any element until a specific date by adding data-reveal-date="YYYY-MM-DD" to its container.
-
-· The "View Programme" buttons are hidden until the wedding date.
-· The "Wedding Photos" buttons and the "Thank You" section are hidden until the day after the wedding.
-
----
-
-4. Post-Wedding
-
-The site is designed to automatically hide the Programme, Dress Code, and RSVP sections the day after the wedding. It will also reveal a "Thank You" message. You don't need to do anything, but you may want to:
-
-1. Change the hero photo (via the Photos sheet) to a photo from the wedding day.
-2. Turn off the password gate so guests can return to look at the site freely.
-
-
-```
+## 📅 6. Key Dates (Automated)
+*   **Dec 16, 2028:** The "View Programme" button appears.
+*   **Dec 17, 2028:** The "Wedding Photos" button appears, the "Thank You" section reveals, and the RSVP/Dress Code sections disappear.
+*   **Feb 1, 2028:** The password gate automatically unlocks (or change `UNLOCK_DATE` in `index.html`).
