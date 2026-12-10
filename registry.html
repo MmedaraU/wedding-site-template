@@ -16,13 +16,76 @@
   <link rel="stylesheet" href="site.css">
 
   <style>
-    .sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 clamp(28px, 4vw, 44px); padding-bottom: clamp(20px, 3vw, 28px); border-bottom: 1px solid rgba(42, 14, 20, 0.15); }
-    .sort-bar__label { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--wine); opacity: 0.6; margin: 0; }
-    .sort-bar__btn { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(42, 14, 20, 0.6); background: transparent; border: 1px solid transparent; padding: .6em 1em; cursor: pointer; transition: all var(--dur); }
-    .sort-bar__btn:hover { color: var(--wine); border-color: rgba(42, 14, 20, 0.3); }
-    .sort-bar__btn.is-active { color: var(--wine); border-color: var(--wine); }
-    .back-link { position: fixed; top: 20px; left: 20px; z-index: 50; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--wine); text-decoration: none; padding: .8em 1.2em; background: rgba(42, 14, 20, 0.05); backdrop-filter: blur(8px); border: 1px solid rgba(42, 14, 20, 0.2); transition: color var(--dur), border-color var(--dur), background var(--dur); }
-    .back-link:hover { color: var(--ivory); background: var(--wine); border-color: var(--wine); }
+    /* ============================================================
+       REGISTRY-SPECIFIC STYLES
+       ============================================================ */
+
+    /* --- SORT BAR --- */
+    .sort-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin: 0 0 clamp(28px, 4vw, 44px);
+      padding-bottom: clamp(20px, 3vw, 28px);
+      border-bottom: 1px solid rgba(42, 14, 20, 0.15);
+    }
+    .sort-bar__label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--wine);
+      opacity: 0.6;
+      margin: 0;
+    }
+    .sort-bar__btn {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(42, 14, 20, 0.6);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: .6em 1em;
+      cursor: pointer;
+      transition: all var(--dur);
+    }
+    .sort-bar__btn:hover {
+      color: var(--wine);
+      border-color: rgba(42, 14, 20, 0.3);
+    }
+    .sort-bar__btn.is-active {
+      color: var(--wine);
+      border-color: var(--wine);
+    }
+
+    /* --- BACK LINK --- */
+    .back-link {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 50;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--wine);
+      text-decoration: none;
+      padding: .8em 1.2em;
+      background: rgba(42, 14, 20, 0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(42, 14, 20, 0.2);
+      transition: color var(--dur), border-color var(--dur), background var(--dur);
+    }
+    .back-link:hover {
+      color: var(--ivory);
+      background: var(--wine);
+      border-color: var(--wine);
+    }
   </style>
 </head>
 
@@ -34,10 +97,13 @@
 
   <section class="registry-section wrap" aria-labelledby="registry-title">
     <p class="kicker">The registry</p>
-    <!-- Changed to h1 -->
     <h1 class="h2" id="registry-title">Gifts for our home</h1>
-    <p class="lede" style="max-width: 62ch;">Your presence is the gift we treasure most. But if you would like to bless us with something for our home, every item below is logged with gratitude. Sort by price to find something that fits.</p>
     
+    <p class="lede" style="max-width: 62ch;">
+      Your presence is the greatest gift. But if you would like to bless us with something for our home, here are a few things we have chosen together. Every gift is deeply appreciated.
+    </p>
+    
+    <!-- SORT BAR -->
     <div class="sort-bar" role="group" aria-label="Sort gifts">
       <p class="sort-bar__label">Sort by</p>
       <button class="sort-bar__btn is-active" data-sort="default" type="button">Curated</button>
@@ -45,14 +111,22 @@
       <button class="sort-bar__btn" data-sort="price-desc" type="button">Price &darr;</button>
     </div>
 
-    <div class="registry-grid" id="registryGrid" aria-live="polite"></div>
+    <div class="registry-grid" id="registryGrid" aria-live="polite">
+      <!-- cards injected by JS -->
+    </div>
 
+    <!-- CASH FUND / WISHING WELL -->
     <div class="cash-fund" data-reveal>
       <div class="cash-fund__inner">
         <p class="kicker">Or simply give</p>
         <h3 class="cash-fund__title">Any amount, any reason</h3>
-        <p class="cash-fund__text">Not drawn to a specific item? A gift toward our life together is just as treasured. There is no minimum and no expectation.</p>
-        <button class="btn cash-fund__btn" type="button" id="cashFundBtn">Give to the cash fund</button>
+        <p class="cash-fund__text">
+          Prefer to give something simpler? A gift towards our new life together is just as cherished. No minimum, no expectation.
+        </p>
+        <button class="btn cash-fund__btn" type="button" id="cashFundBtn">
+          Give to the cash fund
+        </button>
+
         <details class="cash-fund__transfer">
           <summary>Prefer a direct bank transfer?</summary>
           <div class="cash-fund__transfer-body">
@@ -66,47 +140,86 @@
     </div>
   </section>
 
+  <!-- ==================== PAYMENT / PLEDGE MODAL ==================== -->
   <dialog class="pay-modal" id="payModal" aria-labelledby="payModalTitle">
     <button class="pay-modal__close" type="button" id="payModalClose" aria-label="Close">&times;</button>
-    <div class="pay-modal__body" id="payModalBody"></div>
+    <div class="pay-modal__body" id="payModalBody">
+      <!-- populated by JS -->
+    </div>
   </dialog>
 
   <script>
     (() => {
       'use strict';
+
+      /* ==========================================================
+         0. CONFIG
+         ========================================================== */
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxF99SNmYVjGpomFK_yHtG7hPM9CG0Vaw24K01wkf7YdyGdhhhHXOlCgWhlejSk6Sju/exec';
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const WEDDING = { cashPaylink: '[PAYSTACK_CASH_PAGE_URL]' };
 
+      const WEDDING = {
+        cashPaylink: '[PAYSTACK_CASH_PAGE_URL]'
+      };
+
+      /* ==========================================================
+         1. UTILITIES
+         ========================================================== */
       const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const fmt = (n) => Number(n || 0).toLocaleString('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 });
 
       function isHttpUrl(u) { try { const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; } catch { return false; } }
 
+      /* ==========================================================
+         2. REVEALS
+         ========================================================== */
       function initReveals() {
         const targets = document.querySelectorAll('[data-reveal]');
-        if (reduceMotion || !('IntersectionObserver' in window)) { targets.forEach((el) => el.classList.add('in')); return; }
-        const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('in'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
         targets.forEach((el) => io.observe(el));
       }
 
+      /* ==========================================================
+         3. COPY BUTTON
+         ========================================================== */
       function initCopyButton() {
-        const copyBtn = document.getElementById('copyBtn'); const accountNum = document.getElementById('account-number');
+        const copyBtn = document.getElementById('copyBtn');
+        const accountNum = document.getElementById('account-number');
         if (!copyBtn || !accountNum) return;
         copyBtn.addEventListener('click', () => {
           navigator.clipboard.writeText(accountNum.textContent.trim()).then(() => {
-            const orig = copyBtn.textContent; copyBtn.textContent = 'Copied!';
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = orig; }, 2000);
           }).catch(() => alert('Please highlight and copy the account number manually.'));
         });
       }
 
+      /* ==========================================================
+         4. REGISTRY ENGINE (Full Page)
+         ========================================================== */
       async function initRegistry() {
-        const grid = document.getElementById('registryGrid'); const modal = document.getElementById('payModal'); const modalBody = document.getElementById('payModalBody'); const modalClose = document.getElementById('payModalClose'); const cashBtn = document.getElementById('cashFundBtn');
+        const grid = document.getElementById('registryGrid');
+        const modal = document.getElementById('payModal');
+        const modalBody = document.getElementById('payModalBody');
+        const modalClose = document.getElementById('payModalClose');
+        const cashBtn = document.getElementById('cashFundBtn');
         if (!grid) return;
 
-        let items = []; let sortMode = 'default';
-        let io = null; // Shared observer
+        let items = [];
+        let sortMode = 'default';
+        let io = null;
 
         if (!reduceMotion && 'IntersectionObserver' in window) {
           io = new IntersectionObserver((entries) => {
@@ -114,69 +227,150 @@
           }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
         }
 
-        function statusOf(item) { if (item.status === 'Paid') return 'paid'; if (item.status === 'Pledged') return 'pledged'; return 'open'; }
-        function remaining(item) { return Math.max(0, Number(item.target || 0) - Number(item.raised || 0)); }
+        function statusOf(item) {
+          if (item.status === 'Paid') return 'paid';
+          if (item.status === 'Pledged') return 'pledged';
+          return 'open';
+        }
+        
+        function remaining(item) {
+          return Math.max(0, Number(item.target || 0) - Number(item.raised || 0));
+        }
 
         function card(item, i) {
-          const status = statusOf(item); const el = document.createElement('article');
-          el.className = 'registry__card registry__card--' + status; el.style.setProperty('--d', (i * 80) + 'ms'); el.setAttribute('data-reveal', '');
-          const hasImage = item.image && item.image.trim(); const pct = item.target > 0 ? Math.min(100, Math.round((item.raised / item.target) * 100)) : 0;
+          const status = statusOf(item);
+          const el = document.createElement('article');
+          el.className = 'registry__card registry__card--' + status;
+          el.style.setProperty('--d', (i * 80) + 'ms');
+          el.setAttribute('data-reveal', '');
+
+          const hasImage = item.image && item.image.trim();
+          const pct = item.target > 0 ? Math.min(100, Math.round((item.raised / item.target) * 100)) : 0;
+
           let overlay = '';
           if (status === 'paid') overlay = `<div class="registry__overlay"><span>Gifted with love</span></div>`;
           else if (status === 'pledged') overlay = `<div class="registry__overlay registry__overlay--pledged"><span>Pledged</span></div>`;
+
           let progress = '';
-          if (item.target > 0 && status !== 'paid' && item.raised > 0) { progress = `<div class="registry__progress"><span style="width:${pct}%"></span></div><p class="registry__meta">${fmt(item.raised)} of ${fmt(item.target)}</p>`; }
+          if (item.target > 0 && status !== 'paid' && item.raised > 0) {
+            progress = `
+              <div class="registry__progress"><span style="width:${pct}%"></span></div>
+              <p class="registry__meta">${fmt(item.raised)} of ${fmt(item.target)}</p>`;
+          }
+
           let priceTag = '';
-          if (item.target > 0 && status !== 'paid') { priceTag = `<p class="registry__price">${fmt(item.target)}</p>`; }
+          if (item.target > 0 && status !== 'paid') {
+            priceTag = `<p class="registry__price">${fmt(item.target)}</p>`;
+          }
+
           let cta = '';
           if (status === 'open') {
-            cta = item.crowdfund ? `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}">Contribute</button>` : `<button class="registry__cta" data-action="fund" data-id="${esc(item.id)}">Fund this gift</button>`;
-            cta += ` <button class="registry__cta" data-action="pledge" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral); margin-left: 6px;">I&rsquo;ll get this</button>`;
-          } else if (status === 'pledged') { cta = `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral);">Contribute anyway</button>`; }
+            cta = item.crowdfund 
+              ? `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}">Contribute towards this</button>`
+              : `<button class="registry__cta" data-action="fund" data-id="${esc(item.id)}">Give this gift</button>`;
+            cta += ` <button class="registry__cta" data-action="pledge" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral); margin-left: 6px;">Pledge this gift</button>`;
+          } else if (status === 'pledged') {
+            cta = `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral);">Contribute towards this</button>`;
+          }
+
           el.innerHTML = `
-            <div class="registry__image">${hasImage ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" width="600" height="450" loading="lazy" />` : ''}${overlay}</div>
-            <div class="registry__body"><h3 class="registry__name">${esc(item.name)}</h3>${priceTag}${item.notes ? `<p class="registry__store">${esc(item.notes)}</p>` : ''}${progress}<div style="margin-top:1em;">${cta}</div></div>`;
+            <div class="registry__image">
+              ${hasImage ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" width="600" height="450" loading="lazy" />` : ''}
+              ${overlay}
+            </div>
+            <div class="registry__body">
+              <h3 class="registry__name">${esc(item.name)}</h3>
+              ${priceTag}
+              ${item.notes ? `<p class="registry__store">${esc(item.notes)}</p>` : ''}
+              ${progress}
+              <div style="margin-top:1em;">${cta}</div>
+            </div>
+          `;
+
           if (!hasImage) el.querySelector('.registry__image').style.display = 'none';
           return el;
         }
 
         function sorted() {
           const list = items.slice();
-          if (sortMode === 'price-asc') { list.sort((a, b) => (Number(a.target) || 0) - (Number(b.target) || 0)); }
-          else if (sortMode === 'price-desc') { list.sort((a, b) => (Number(b.target) || 0) - (Number(a.target) || 0)); }
+          if (sortMode === 'price-asc') {
+            list.sort((a, b) => (Number(a.target) || 0) - (Number(b.target) || 0));
+          } else if (sortMode === 'price-desc') {
+            list.sort((a, b) => (Number(b.target) || 0) - (Number(a.target) || 0));
+          }
           return list;
         }
 
         function render() {
           grid.innerHTML = '';
-          if (!items.length) { grid.innerHTML = '<p style="color:var(--wine);font-style:italic;grid-column:1/-1;text-align:center;">The registry is being prepared. Please check back soon.</p>'; return; }
+          if (!items.length) {
+            grid.innerHTML = '<p style="color:var(--wine);font-style:italic;grid-column:1/-1;text-align:center;">The registry is being prepared. Please check back soon.</p>';
+            return;
+          }
           sorted().forEach((item, i) => grid.appendChild(card(item, i)));
+
           if (io) { grid.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el)); }
           else { grid.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in')); }
         }
 
-        function openModal(html) { if (!modal || !modalBody) return; modalBody.innerHTML = html; if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', ''); }
-        function closeModal() { if (!modal) return; if (typeof modal.close === 'function') modal.close(); else modal.removeAttribute('open'); }
+        // --- MODAL LOGIC ---
+        function openModal(html) {
+          if (!modal || !modalBody) return;
+          modalBody.innerHTML = html;
+          if (typeof modal.showModal === 'function') modal.showModal();
+          else modal.setAttribute('open', '');
+        }
+        function closeModal() {
+          if (!modal) return;
+          if (typeof modal.close === 'function') modal.close();
+          else modal.removeAttribute('open');
+        }
 
         function buildPayForm(item, mode) {
-          const isCash = mode === 'cash'; const isPledge = mode === 'pledge'; const showAmount = !isCash && item && item.crowdfund; const amountValue = !showAmount && item ? remaining(item) : '';
-          const titleMap = { contribute: 'Contribute to this gift', fund: 'Fund this gift', pledge: 'I\u2019ll get this', cash: 'Give to the cash fund' };
-          const textMap = { contribute: `Add any amount toward <strong>${esc(item.name)}</strong>. Every contribution is logged.`, fund: `You will be taken to a secure payment page for <strong>${esc(item.name)}</strong>.`, pledge: `Reserve <strong>${esc(item.name)}</strong>. We won\u2019t charge you now \u2014 you\u2019ll receive a payment link by email.`, cash: 'Any amount, for anything. No minimum.' };
+          const isCash = mode === 'cash';
+          const isPledge = mode === 'pledge';
+          const showAmount = !isCash && item && item.crowdfund;
+          const amountValue = !showAmount && item ? remaining(item) : '';
+
+          const titleMap = { contribute: 'Contribute towards this', fund: 'Give this gift', pledge: 'Pledge this gift', cash: 'Give to the cash fund' };
+          const textMap = {
+            contribute: `Add any amount towards <strong>${esc(item.name)}</strong>. Thank you.`,
+            fund: `We will take you to a secure page to complete your gift for <strong>${esc(item.name)}</strong>.`,
+            pledge: `Pledge <strong>${esc(item.name)}</strong>. We won\u2019t charge you now \u2014 we will send you a payment link by email.`,
+            cash: 'Give any amount, for anything. No minimum, no expectation.'
+          };
+
           return `
-            <h3 class="pay-modal__title" id="payModalTitle">${titleMap[mode]}</h3><p class="pay-modal__text">${textMap[mode]}</p>
+            <h3 class="pay-modal__title" id="payModalTitle">${titleMap[mode]}</h3>
+            <p class="pay-modal__text">${textMap[mode]}</p>
             <form id="payForm" novalidate>
-              <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required placeholder="So we know who to thank" /></label>
-              <label class="field"><span>Email (for receipt)</span><input type="email" name="email" autocomplete="email" required /></label>
-              ${showAmount || isCash ? `<label class="field"><span>Amount (NGN)</span><input type="number" name="amount" inputmode="numeric" min="100" step="100" value="${isCash ? '' : amountValue}" required placeholder="${isCash ? 'Any amount' : ''}" /></label>` : `<input type="hidden" name="amount" value="${amountValue}" />`}
-              ${isPledge ? `<label class="field"><span>Note (optional)</span><textarea name="note" rows="2" maxlength="140" placeholder="e.g. sending by Friday"></textarea></label>` : ''}
-              <button class="btn" type="submit">${isPledge ? 'Reserve this gift' : 'Continue to payment'}</button>
+              <label class="field"><span>Your name</span>
+                <input type="text" name="name" autocomplete="name" required placeholder="So we know who to thank" /></label>
+              <label class="field"><span>Email (for receipt)</span>
+                <input type="email" name="email" autocomplete="email" required /></label>
+              ${showAmount || isCash ? `
+                <label class="field"><span>Amount (NGN)</span>
+                  <input type="number" name="amount" inputmode="numeric" min="100" step="100"
+                         value="${isCash ? '' : amountValue}" required
+                         placeholder="${isCash ? 'Any amount' : ''}" /></label>` : `
+                <input type="hidden" name="amount" value="${amountValue}" />`}
+              ${isPledge ? `
+                <label class="field"><span>Note (optional)</span>
+                  <textarea name="note" rows="2" maxlength="140"
+                            placeholder="e.g. sending by Friday"></textarea></label>` : ''}
+              <button class="btn" type="submit">
+                ${isPledge ? 'Pledge this gift' : 'Continue to payment'}
+              </button>
             </form>
-            <p class="pay-modal__alt">Prefer a bank transfer? <button type="button" data-mode="manual">Enter a transfer reference</button></p>`;
+            <p class="pay-modal__alt">Prefer a bank transfer?
+              <button type="button" data-mode="manual">Enter a transfer reference</button></p>
+          `;
         }
 
         function buildManualForm(item, mode) {
           return `
-            <h3 class="pay-modal__title" id="payModalTitle">Log a transfer</h3><p class="pay-modal__text">Transfer to the account below, then enter the reference and your name so we can match it.</p>
+            <h3 class="pay-modal__title" id="payModalTitle">Log a transfer</h3>
+            <p class="pay-modal__text">Transfer to the account below, then enter the reference and your name so we can match it.</p>
             <div style="text-align:left;background:rgba(42,14,20,.05);padding:16px;border-left:3px solid var(--coral);margin-bottom:1.2em;font-family:var(--display);font-size:15px;line-height:1.7;">
               <p style="margin:0;"><strong style="font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);">Bank:</strong> [YOUR BANK NAME]</p>
               <p style="margin:0;"><strong style="font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);">Account Name:</strong> [YOUR ACCOUNT NAME]</p>
@@ -184,50 +378,95 @@
             </div>
             <form id="manualForm" novalidate>
               <label class="field"><span>Your name</span><input type="text" name="name" required /></label>
-              <label class="field"><span>Transfer reference</span><input type="text" name="reference" required placeholder="The narration / reference you used" /></label>
-              <label class="field"><span>Amount (NGN)</span><input type="number" name="amount" inputmode="numeric" min="100" step="100" required /></label>
+              <label class="field"><span>Transfer reference</span>
+                <input type="text" name="reference" required placeholder="The narration / reference you used" /></label>
+              <label class="field"><span>Amount (NGN)</span>
+                <input type="number" name="amount" inputmode="numeric" min="100" step="100" required /></label>
               <button class="btn" type="submit">Log this transfer</button>
-            </form>`;
+            </form>
+          `;
         }
 
         function wireModal(item, mode, isManual) {
-          const form = modalBody.querySelector('form'); if (!form) return;
+          const form = modalBody.querySelector('form');
+          if (!form) return;
+
           form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const fd = new FormData(form);
-            const name = (fd.get('name') || '').toString().trim(); const email = (fd.get('email') || '').toString().trim();
-            const amount = Number(fd.get('amount') || 0); const reference = (fd.get('reference') || '').toString().trim();
+            const name = (fd.get('name') || '').toString().trim();
+            const email = (fd.get('email') || '').toString().trim();
+            const amount = Number(fd.get('amount') || 0);
+            const reference = (fd.get('reference') || '').toString().trim();
             const note = (fd.get('note') || '').toString().trim();
             if (!name) { form.elements.name.focus(); return; }
-            const btn = form.querySelector('button[type="submit"]'); const orig = btn.textContent;
-            btn.disabled = true; btn.textContent = 'Sending\u2026';
+
+            const btn = form.querySelector('button[type="submit"]');
+            const orig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sending\u2026';
 
             try {
               if (mode === 'pledge' && item) {
-                await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formType: 'Pledge', ItemID: item.id, Name: name, Email: email, Amount: amount, Note: note }) });
-                closeModal(); item.status = 'Pledged'; item.pledgedBy = name; render(); return;
+                await fetch(SCRIPT_URL, {
+                  method: 'POST', mode: 'no-cors',
+                  body: new URLSearchParams({
+                    formType: 'Pledge', ItemID: item.id, Name: name,
+                    Email: email, Amount: amount, Note: note
+                  })
+                });
+                closeModal();
+                item.status = 'Pledged';
+                item.pledgedBy = name;
+                render();
+                return;
               }
               if (isManual) {
-                await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formType: 'ManualTransfer', ItemID: item ? item.id : 'CASH', Name: name, Email: email, Amount: String(amount), Reference: reference }) });
-                closeModal(); openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">We&rsquo;ve logged your transfer as <em>pending</em>. It will appear as confirmed once we match it to the bank alert.</p><p class="pay-modal__alt">If you don&rsquo;t receive confirmation in 48h, email us.</p>`); return;
+                await fetch(SCRIPT_URL, {
+                  method: 'POST', mode: 'no-cors',
+                  body: new URLSearchParams({
+                    formType: 'ManualTransfer', ItemID: item ? item.id : 'CASH',
+                    Name: name, Email: email, Amount: String(amount), Reference: reference
+                  })
+                });
+                closeModal();
+                openModal(`
+                  <h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3>
+                  <p class="pay-modal__text">We&rsquo;ve logged your transfer as <em>pending</em>. It will appear as confirmed once we match it to the bank alert.</p>
+                  <p class="pay-modal__alt">If you don&rsquo;t receive confirmation in 48h, email us.</p>
+                `);
+                return;
               }
               if (item && isHttpUrl(item.paylink)) {
                 const u = new URL(item.paylink);
-                u.searchParams.set('metadata[name]', name); if (email) u.searchParams.set('metadata[email]', email);
+                u.searchParams.set('metadata[name]', name);
+                if (email) u.searchParams.set('metadata[email]', email);
                 if (amount && item.crowdfund) u.searchParams.set('amount', String(amount * 100));
                 u.searchParams.set('reference', `${item.id}-${Date.now()}`);
-                window.location.href = u.toString(); return;
+                window.location.href = u.toString();
+                return;
               }
               if (mode === 'cash' && isHttpUrl(WEDDING.cashPaylink)) {
                 const u = new URL(WEDDING.cashPaylink);
-                u.searchParams.set('metadata[name]', name); if (email) u.searchParams.set('metadata[email]', email);
+                u.searchParams.set('metadata[name]', name);
+                if (email) u.searchParams.set('metadata[email]', email);
                 if (amount) u.searchParams.set('amount', String(amount * 100));
                 u.searchParams.set('reference', `CASH-${Date.now()}`);
-                window.location.href = u.toString(); return;
+                window.location.href = u.toString();
+                return;
               }
-              closeModal(); openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">Payment links are being set up. Please contact us directly.</p>`);
-            } catch (err) { console.error(err); alert('Something went wrong. Please try again.'); }
-            finally { btn.disabled = false; btn.textContent = orig; }
+              closeModal();
+              openModal(`
+                <h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3>
+                <p class="pay-modal__text">Payment links are being set up. Please contact us directly.</p>
+              `);
+            } catch (err) {
+              console.error(err);
+              alert('Something went wrong. Please try again.');
+            } finally {
+              btn.disabled = false;
+              btn.textContent = orig;
+            }
           });
         }
 
@@ -235,29 +474,52 @@
           const isManual = mode === 'manual';
           openModal(isManual ? buildManualForm(item, mode) : buildPayForm(item, mode));
           wireModal(item, mode, isManual);
-          if (!isManual) { const altBtn = modalBody.querySelector('[data-mode="manual"]'); if (altBtn) altBtn.addEventListener('click', () => openFor(item, 'manual')); }
+          if (!isManual) {
+            const altBtn = modalBody.querySelector('[data-mode="manual"]');
+            if (altBtn) altBtn.addEventListener('click', () => openFor(item, 'manual'));
+          }
         }
 
         grid.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-action]'); if (!btn) return;
-          const item = items.find(it => it.id === btn.dataset.id); if (!item) return;
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const item = items.find(it => it.id === btn.dataset.id);
+          if (!item) return;
           openFor(item, btn.dataset.action);
         });
-        if (cashBtn) cashBtn.addEventListener('click', () => { openFor({ id: 'CASH', name: 'Cash fund', crowdfund: true, target: 0, raised: 0 }, 'cash'); });
+
+        if (cashBtn) {
+          cashBtn.addEventListener('click', () => {
+            openFor({ id: 'CASH', name: 'Cash fund', crowdfund: true, target: 0, raised: 0 }, 'cash');
+          });
+        }
         if (modalClose) modalClose.addEventListener('click', closeModal);
         if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
+        // Sort buttons
         document.querySelectorAll('[data-sort]').forEach((btn) => {
           btn.addEventListener('click', () => {
             document.querySelectorAll('[data-sort]').forEach((b) => b.classList.remove('is-active'));
-            btn.classList.add('is-active'); sortMode = btn.dataset.sort; render();
+            btn.classList.add('is-active');
+            sortMode = btn.dataset.sort;
+            render();
           });
         });
 
-        try { const res = await fetch(SCRIPT_URL + '?type=Registry'); const data = await res.json(); if (Array.isArray(data)) items = data; } catch (err) { console.log('Registry fetch failed:', err); }
+        // Fetch
+        try {
+          const res = await fetch(SCRIPT_URL + '?type=Registry');
+          const data = await res.json();
+          if (Array.isArray(data)) items = data;
+        } catch (err) {
+          console.log('Registry fetch failed:', err);
+        }
         render();
       }
 
+      /* ==========================================================
+         5. BOOT
+         ========================================================== */
       initReveals();
       initCopyButton();
       initRegistry();
