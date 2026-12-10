@@ -11,13 +11,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Added SOFT and WONK axes to Fraunces -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="site.css">
 
   <style>
-    /* INDEX-SPECIFIC STYLES */
+    /* ============================================================
+       INDEX-SPECIFIC STYLES
+       ============================================================ */
+
+    /* --- BEAD RAIL --- */
     .bead-rail { position: fixed; left: clamp(16px, 2.4vw, 32px); top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 26px; align-items: center; }
     .bead-rail::before { content: ''; position: absolute; left: 50%; top: -14px; bottom: -14px; width: 1px; background: var(--gold-faint); transform: translateX(-.5px); z-index: -1; }
     .bead { display: block; width: 10px; height: 10px; border-radius: 50%; background: rgba(226, 78, 66, .35); border: 1px solid transparent; transition: background var(--dur), box-shadow var(--dur), transform var(--dur); position: relative; text-decoration: none; }
@@ -27,6 +30,7 @@
     .bead:hover::after, .bead:focus-visible::after { opacity: .85; }
     @media (max-width: 1024px) { .bead-rail { display: none; } }
 
+    /* --- MOBILE MENU --- */
     .menu-toggle { display: none; position: fixed; top: 20px; right: 20px; z-index: 1000; background: transparent; border: none; width: 44px; height: 44px; cursor: pointer; padding: 10px; flex-direction: column; justify-content: space-between; }
     .menu-toggle span { display: block; width: 100%; height: 1px; background: var(--ivory); transition: transform 300ms var(--ease), opacity 300ms var(--ease); }
     .menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -39,6 +43,7 @@
     body.menu-open { overflow: hidden; }
     @media (max-width: 1024px) { .menu-toggle { display: flex; } }
 
+    /* --- HERO --- */
     .hero { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; padding-block: clamp(28px, 5vh, 56px); text-align: center; position: relative; }
     .hero__top { width: var(--wrap); margin-inline: auto; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); opacity: .75; }
     .hero__center { display: grid; align-content: center; gap: clamp(20px, 3.4vh, 40px); padding-block: clamp(28px, 6vh, 72px); width: var(--wrap); margin-inline: auto; }
@@ -55,6 +60,7 @@
     .hero__scroll { color: inherit; text-decoration: none; transition: opacity var(--dur); }
     .hero__scroll:hover { opacity: 1; }
 
+    /* --- HERO PHOTO --- */
     .hero-photo { width: var(--wrap); max-width: 1200px; margin: clamp(48px, 8vw, 120px) auto 0; padding: 0; }
     .hero-photo__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--wine-soft); }
     @media (min-width: 720px) { .hero-photo__frame { aspect-ratio: 3 / 2; } }
@@ -68,6 +74,7 @@
     .js .hero-photo.is-in .hero-photo__eyebrow { transition-delay: 150ms; }
     .js .hero-photo.is-in .hero-photo__date { transition-delay: 350ms; }
 
+    /* --- TWO RIVERS --- */
     .rivers { display: grid; grid-template-columns: 1fr auto 1fr; min-height: clamp(480px, 68vh, 680px); margin-block: clamp(48px, 8vw, 120px); position: relative; }
     .river { position: relative; padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: var(--wine-soft); }
     .river--hers { text-align: right; }
@@ -84,6 +91,7 @@
     .rivers__coda { grid-column: 1 / -1; text-align: center; font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(20px, 2.4vw, 30px); color: var(--gold); margin: clamp(28px, 4vw, 44px) 0 0; }
     @media (max-width: 860px) { .rivers { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; min-height: 0; } .seam { width: 100%; height: 3px; background: repeating-linear-gradient(90deg, var(--coral) 0 8px, var(--gold) 8px 16px); } .river--hers, .river--his { text-align: center; } .river--hers .river__text, .river--his .river__text { margin: 0 auto; } }
 
+    /* --- STORY --- */
     .story { padding-block: clamp(64px, 10vw, 140px); }
     .story__layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
     .story__text { color: var(--ivory); font-family: var(--text); font-size: clamp(16px, .4vw + 15px, 19px); line-height: 1.65; font-style: normal; min-width: 0; }
@@ -94,6 +102,7 @@
     .story__figure figcaption { font-family: var(--sans); font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-top: 14px; opacity: .75; }
     @media (max-width: 860px) { .story__layout { grid-template-columns: 1fr; } }
 
+    /* --- COLOURS (ASO EBI) --- */
     .aso-section { padding-block: clamp(64px, 10vw, 140px); }
     .aso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 48px); }
     .aso { display: grid; gap: clamp(16px, 2vw, 22px); }
@@ -108,6 +117,7 @@
     @media (max-width: 860px) { .aso-grid { grid-template-columns: 1fr; gap: clamp(32px, 6vw, 48px); } .aso { grid-template-columns: 1fr 1.2fr; align-items: center; gap: 20px; } .aso__swatch { aspect-ratio: 1; max-width: 160px; } }
     @media (max-width: 540px) { .aso { grid-template-columns: 1fr; } .aso__swatch { aspect-ratio: 2/1; max-width: none; } }
 
+    /* --- GALLERY --- */
     .gallery-section { padding-block: clamp(64px, 10vw, 140px); }
     .gallery-wrapper { position: relative; width: 100%; }
     .gallery { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: clamp(16px, 2vw, 24px); padding-bottom: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
@@ -121,22 +131,23 @@
     .gallery-next { right: 8px; }
     .gallery-prev { left: 8px; }
     .gallery-next:hover, .gallery-prev:hover { color: var(--ivory); border-color: var(--ivory); }
-/* --- LETTERS --- */
-.letters-section { padding-block: clamp(64px, 10vw, 140px); }
-.letters__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--gold-faint); }
-@media (min-width: 860px) { .letters__list { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); } }
-.letter { padding: clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--gold-faint); }
-.letter p { font-family: var(--text); font-style: normal; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--ivory); margin: 0 0 .7em; text-wrap: pretty; }
-.letter cite { font-family: var(--sans); font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); opacity: .85; }
-.letter-form { max-width: 70ch; margin-top: clamp(32px, 5vw, 56px); }
+
+    /* --- LIGHTBOX --- */
     .lightbox { border: 0; padding: 0; background: transparent; max-width: min(94vw, 1100px); max-height: 92vh; }
     .lightbox::backdrop { background: rgba(26, 18, 16, .94); backdrop-filter: blur(8px); }
     .lightbox__img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 88vh; object-fit: contain; border: 1px solid var(--gold-soft); }
     .lightbox__close { position: fixed; top: 20px; right: 20px; width: 38px; height: 38px; display: grid; place-items: center; background: transparent; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold); font-size: 20px; line-height: 1; cursor: pointer; }
 
+    /* --- LETTERS --- */
     .letters-section { padding-block: clamp(64px, 10vw, 140px); }
+    .letters__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--gold-faint); }
+    @media (min-width: 860px) { .letters__list { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); } }
+    .letter { padding: clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--gold-faint); }
+    .letter p { font-family: var(--text); font-style: normal; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--ivory); margin: 0 0 .7em; text-wrap: pretty; }
+    .letter cite { font-family: var(--sans); font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); opacity: .85; }
     .letter-form { max-width: 70ch; margin-top: clamp(32px, 5vw, 56px); }
 
+    /* --- RSVP --- */
     .rsvp-section { padding-block: clamp(72px, 12vw, 160px); }
     .rsvp-card { background: var(--ivory); color: var(--wine); padding: clamp(36px, 6vw, 72px); max-width: 640px; margin-inline: auto; position: relative; }
     .rsvp-card::before { content: ''; position: absolute; inset: -12px; border: 1px solid var(--gold-soft); pointer-events: none; }
@@ -159,6 +170,7 @@
     .rsvp-done__fallback { margin: clamp(20px, 3vw, 28px) 0 0; font-family: var(--sans); font-size: 11px; line-height: 1.7; letter-spacing: .05em; color: rgba(42, 14, 20, .65); }
     .rsvp-done__fallback a { color: var(--coral); text-decoration: none; border-bottom: 1px solid var(--coral-soft); }
 
+    /* --- THANK YOU --- */
     .thanks { padding-block: clamp(64px, 10vw, 140px); }
     .thanks__inner { max-width: 720px; margin: 0 auto; text-align: center; }
     .thanks__lede { font-family: var(--display); font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; color: var(--ivory-soft); margin: 0 0 clamp(40px, 6vw, 64px); text-wrap: pretty; }
@@ -169,6 +181,7 @@
     .thanks__next-list li:last-child { border-bottom: 0; }
     .thanks__next-list span { display: inline-block; min-width: 8em; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory); margin-right: 1em; }
 
+    /* --- FOOTER --- */
     .footer { background: var(--wine-deep); padding-block: clamp(64px, 10vw, 120px) clamp(40px, 6vw, 64px); text-align: center; }
     .footer__monogram { width: 76px; height: 76px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; margin: 0 auto clamp(28px, 4vw, 44px); font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1; font-size: 26px; color: var(--coral); letter-spacing: -.02em; }
     .footer__line { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(18px, 1.8vw, 22px); color: var(--ivory-soft); margin: 0 0 clamp(24px, 3vw, 32px); }
@@ -181,6 +194,7 @@
     .footer__help a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-soft); transition: color var(--dur), border-color var(--dur); }
     .footer__help a:hover { color: var(--coral); border-bottom-color: var(--coral); }
 
+    /* --- PASSWORD GATE --- */
     .password-gate { position: fixed; inset: 0; background: var(--wine); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.5s ease, visibility 0.5s ease; }
     .password-gate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .password-gate__box { background: var(--ivory); color: var(--wine); padding: clamp(36px, 6vw, 72px); max-width: 440px; width: 100%; position: relative; border: 1px solid var(--gold-soft); text-align: center; }
@@ -274,14 +288,12 @@
       <p class="hero__venue">The Palm Court &middot; Eket &middot; Akwa Ibom</p>
       <p class="hero__date">16 &middot; DEC &middot; 28</p>
 
-      <!-- aria-live="off" fixes screen reader spam -->
       <div class="hero__countdown" id="countdown" aria-live="off">
         <span><span class="num" data-countdown="days">&mdash;</span> <span class="unit">days</span></span>
         <span aria-hidden="true">&middot;</span>
         <span><span class="num" data-countdown="hours">&mdash;</span> <span class="unit">hours</span></span>
         <span aria-hidden="true">&middot;</span>
         <span><span class="num" data-countdown="minutes">&mdash;</span> <span class="unit">minutes</span></span>
-        <!-- Wrap seconds + separator in a single container to hide together -->
         <span id="countdownSecondsWrapper" aria-hidden="true">
           <span>&middot;</span>
           <span class="unit"><span class="num" data-countdown="seconds">&mdash;</span> seconds</span>
@@ -325,11 +337,11 @@
     <h2 class="h2" id="story-title">Under Mama Yene&rsquo;s umbrella</h2>
     <div class="story__layout">
       <div class="story__text" data-reveal>
-        <p>We met in the university, under a friend&rsquo;s POS umbrella. Shout out to Mama Yene, who owned the umbrella and the POS. We weren&rsquo;t friends then&mdash;even though we were in the same friend group. Not long after, the friend left school, and the umbrella went with her.</p>
+        <p>We met in our second year at university, under a friend&rsquo;s POS umbrella. Shout out to Mama Yene, who owned the umbrella and the POS. We weren&rsquo;t friends then&mdash;just two people sheltering from the same rain. Not long after, the friend left school, and the umbrella went with her.</p>
         <p>We didn&rsquo;t speak again until final year. He was finishing a four-year chemistry degree; I was in the fifth year of chemical engineering. We were both in our respective final years, but we might as well have been on different campuses for all we saw of each other.</p>
         <p>Then he called. It was a health crisis&mdash;his&mdash;and he needed someone to talk to. We spoke that day, and the next, and the next. When school resumed, we kept talking. We kept hanging out. We were always together, walking the same routes, weathering the same days.</p>
         <p>He said &ldquo;I love you&rdquo; first. I didn&rsquo;t say it back immediately, but I didn&rsquo;t stop thinking about it. We&rsquo;ve been officially together since 2023, though we&rsquo;ve known each other since 2020.</p>
-        <p>Now we&rsquo;re getting married in Eket. We can't wait to see you there!</p>
+        <p>Now we&rsquo;re getting married in Eket. The traditional rites on Thursday, the white wedding on Saturday at eight in the morning, and the reception at noon. Two families, two rivers, one sea.</p>
       </div>
       <figure class="story__figure" data-reveal style="--d:120ms">
         <img id="storyPhotoImg" src="https://picsum.photos/seed/Mmedara-Ikedinachi-story/900/1200" alt="Mmedara and Ikedinachi" width="900" height="1200" loading="lazy" />
@@ -367,7 +379,6 @@
     <p class="rivers__coda">Two rivers. One sea.</p>
   </section>
 
-  <!-- ADDED data-hide-date -->
   <section class="aso-section wrap" id="aso" data-hide-date="2028-12-17" aria-labelledby="aso-title">
     <p class="kicker">Dress code</p>
     <h2 class="h2" id="aso-title">Colours of the day</h2>
@@ -426,7 +437,6 @@
     </div>
   </section>
 
-  <!-- ADDED data-hide-date -->
   <section class="rsvp-section wrap" id="rsvp" data-hide-date="2028-12-17" aria-labelledby="rsvp-title">
     <div class="rsvp-card">
       <form id="rsvpForm" novalidate>
@@ -457,7 +467,7 @@
   <section class="registry-section wrap" id="registry" aria-labelledby="registry-title">
     <p class="kicker">The registry</p>
     <h2 class="h2" id="registry-title">Gifts for our home</h2>
-    <p class="lede" style="max-width: 62ch; margin-bottom: clamp(28px, 4vw, 44px);">Your presence is the gift we treasure most. But if you would like to bless us with something for our home, choose an item below or add to our cash fund. Every gift is logged with gratitude.</p>
+    <p class="lede" style="max-width: 62ch; margin-bottom: clamp(28px, 4vw, 44px);">Your presence is the greatest gift. But if you would like to bless us with something for our home, here are a few things we have chosen together. Every gift is deeply appreciated.</p>
     <div class="registry-grid" id="registryGrid" aria-live="polite"></div>
     <p class="registry__more" data-reveal>
       <a href="registry.html" class="btn btn--ghost" style="font-size: 10px; padding: .9em 1.8em;">See all gifts &nbsp;&rarr;</a>
@@ -466,7 +476,7 @@
       <div class="cash-fund__inner">
         <p class="kicker">Or simply give</p>
         <h3 class="cash-fund__title">Any amount, any reason</h3>
-        <p class="cash-fund__text">Not drawn to a specific item? A gift toward our life together is just as treasured. There is no minimum and no expectation.</p>
+        <p class="cash-fund__text">Prefer to give something simpler? A gift towards our new life together is just as cherished. No minimum, no expectation.</p>
         <button class="btn cash-fund__btn" type="button" id="cashFundBtn">Give to the cash fund</button>
         <details class="cash-fund__transfer">
           <summary>Prefer a direct bank transfer?</summary>
@@ -534,7 +544,6 @@
       WEDDING.endUTC = Date.UTC(WEDDING.year, WEDDING.monthIndex, WEDDING.day, WEDDING.endHourUTC, WEDDING.endMinuteUTC, 0);
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Check if a string is a valid http/https URL (prevents `new URL()` crash)
       function isHttpUrl(u) {
         try { const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; }
         catch { return false; }
@@ -576,10 +585,8 @@
           cells.days.textContent = pad(Math.floor(s / 86400));
           cells.hours.textContent = pad(Math.floor((s % 86400) / 3600));
           cells.minutes.textContent = pad(Math.floor((s % 3600) / 60));
-          
           if (cells.seconds) {
             cells.seconds.textContent = pad(s % 60);
-            // Toggle the whole wrapper (separator + seconds) instead of just the text
             const wrapper = document.getElementById('countdownSecondsWrapper');
             if (wrapper) wrapper.style.display = isWeekOut() ? 'inline' : 'none';
           }
@@ -602,9 +609,7 @@
           return;
         }
         const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-          });
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
         targets.forEach((el) => io.observe(el));
       }
@@ -658,7 +663,6 @@
         try {
           const res = await fetch(SCRIPT_URL + '?type=Photos');
           const json = await res.json();
-          // Defensive array validation
           if (json && Array.isArray(json.hero)) data.hero = json.hero;
           if (json && Array.isArray(json.story)) data.story = json.story;
           if (json && Array.isArray(json.gallery)) data.gallery = json.gallery;
@@ -677,23 +681,36 @@
           if (s && safeUrl(s.url)) {
             storyImg.src = s.url; storyImg.alt = s.caption || 'Mmedara and Ikedinachi';
             if (storyCap) storyCap.textContent = s.caption || '';
-          } else { const fig = storyImg.closest('.story__figure'); if (fig) fig.style.display = 'none'; }
+          }
         }
 
         const gallery = document.getElementById('galleryContainer');
         if (gallery) {
           gallery.innerHTML = '';
-          if (!data.gallery.length) { const section = document.getElementById('gallery'); if (section) section.style.display = 'none'; return; }
-          data.gallery.forEach((p, i) => {
+          
+          let galleryItems = data.gallery;
+          
+          // Fallback: If the sheet is empty or not deployed yet, show 3 placeholders
+          if (!galleryItems.length) {
+            galleryItems = [
+              { url: 'https://picsum.photos/seed/Mmedara-Ikedinachi-g1/900/1125', caption: 'The beginning' },
+              { url: 'https://picsum.photos/seed/Mmedara-Ikedinachi-g2/900/1125', caption: 'The journey' },
+              { url: 'https://picsum.photos/seed/Mmedara-Ikedinachi-g3/900/1125', caption: 'Looking forward' }
+            ];
+          }
+
+          galleryItems.forEach((p, i) => {
             if (!safeUrl(p.url)) return;
             const fig = document.createElement('figure'); fig.className = 'gallery__item'; fig.setAttribute('data-reveal', ''); fig.style.setProperty('--d', (i * 100) + 'ms');
             fig.innerHTML = `<img src="${esc(p.url)}" alt="${esc(p.caption || '')}" width="900" height="1125" loading="lazy" />${p.caption ? `<figcaption class="gallery__caption">${esc(p.caption)}</figcaption>` : ''}`;
             gallery.appendChild(fig);
           });
+
           if ('IntersectionObserver' in window && !reduceMotion) {
             const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
             gallery.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
           } else { gallery.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in')); }
+          
           if (typeof initLightbox === 'function') initLightbox();
           if (typeof initGalleryScroll === 'function') initGalleryScroll();
         }
@@ -737,7 +754,6 @@
 
       function initTimedReveals() {
         document.querySelectorAll('[data-reveal-date]').forEach((el) => {
-          // Save original display
           if (!el.dataset.orig) el.dataset.orig = el.style.display || '';
           const revealAt = new Date(el.getAttribute('data-reveal-date') + 'T00:00:00').getTime();
           el.style.display = Date.now() < revealAt ? 'none' : el.dataset.orig;
@@ -773,9 +789,9 @@
           if (item.target > 0 && status !== 'paid') { priceTag = `<p class="registry__price">${fmt(item.target)}</p>`; }
           let cta = '';
           if (status === 'open') {
-            cta = item.crowdfund ? `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}">Contribute</button>` : `<button class="registry__cta" data-action="fund" data-id="${esc(item.id)}">Fund this gift</button>`;
-            cta += ` <button class="registry__cta" data-action="pledge" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral); margin-left: 6px;">I&rsquo;ll get this</button>`;
-          } else if (status === 'pledged') { cta = `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral);">Contribute anyway</button>`; }
+            cta = item.crowdfund ? `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}">Contribute towards this</button>` : `<button class="registry__cta" data-action="fund" data-id="${esc(item.id)}">Give this gift</button>`;
+            cta += ` <button class="registry__cta" data-action="pledge" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral); margin-left: 6px;">Pledge this gift</button>`;
+          } else if (status === 'pledged') { cta = `<button class="registry__cta" data-action="contribute" data-id="${esc(item.id)}" style="border-color: var(--coral); color: var(--coral);">Contribute towards this</button>`; }
           el.innerHTML = `
             <div class="registry__image">${hasImage ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" width="600" height="450" loading="lazy" />` : ''}${overlay}</div>
             <div class="registry__body"><h3 class="registry__name">${esc(item.name)}</h3>${priceTag}${item.notes ? `<p class="registry__store">${esc(item.notes)}</p>` : ''}${progress}<div style="margin-top:1em;">${cta}</div></div>`;
@@ -801,8 +817,13 @@
         
         function buildPayForm(item, mode) {
           const isCash = mode === 'cash'; const isPledge = mode === 'pledge'; const showAmount = !isCash && item && item.crowdfund; const amountValue = !showAmount && item ? remaining(item) : '';
-          const titleMap = { contribute: 'Contribute to this gift', fund: 'Fund this gift', pledge: 'I\u2019ll get this', cash: 'Give to the cash fund' };
-          const textMap = { contribute: `Add any amount toward <strong>${esc(item.name)}</strong>.`, fund: `You will be taken to a secure payment page for <strong>${esc(item.name)}</strong>.`, pledge: `Reserve <strong>${esc(item.name)}</strong>. We won\u2019t charge you now.`, cash: 'Any amount, for anything.' };
+          const titleMap = { contribute: 'Contribute towards this', fund: 'Give this gift', pledge: 'Pledge this gift', cash: 'Give to the cash fund' };
+          const textMap = {
+            contribute: `Add any amount towards <strong>${esc(item.name)}</strong>. Thank you.`,
+            fund: `We will take you to a secure page to complete your gift for <strong>${esc(item.name)}</strong>.`,
+            pledge: `Pledge <strong>${esc(item.name)}</strong>. We won\u2019t charge you now \u2014 we will send you a payment link by email.`,
+            cash: 'Give any amount, for anything. No minimum, no expectation.'
+          };
           return `
             <h3 class="pay-modal__title" id="payModalTitle">${titleMap[mode]}</h3><p class="pay-modal__text">${textMap[mode]}</p>
             <form id="payForm" novalidate>
@@ -810,7 +831,7 @@
               <label class="field"><span>Email (for receipt)</span><input type="email" name="email" autocomplete="email" required /></label>
               ${showAmount || isCash ? `<label class="field"><span>Amount (NGN)</span><input type="number" name="amount" inputmode="numeric" min="100" step="100" value="${isCash ? '' : amountValue}" required placeholder="${isCash ? 'Any amount' : ''}" /></label>` : `<input type="hidden" name="amount" value="${amountValue}" />`}
               ${isPledge ? `<label class="field"><span>Note (optional)</span><textarea name="note" rows="2" maxlength="140" placeholder="e.g. sending by Friday"></textarea></label>` : ''}
-              <button class="btn" type="submit">${isPledge ? 'Reserve this gift' : 'Continue to payment'}</button>
+              <button class="btn" type="submit">${isPledge ? 'Pledge this gift' : 'Continue to payment'}</button>
             </form>
             <p class="pay-modal__alt">Prefer a bank transfer? <button type="button" data-mode="manual">Enter a transfer reference</button></p>`;
         }
@@ -982,21 +1003,20 @@
         });
       }
 
-async function initPasswordGate() {
-  const gate = document.getElementById('password-gate'); const form = document.getElementById('passwordForm');
-  const input = document.getElementById('passwordInput'); const error = document.getElementById('passwordError');
-  const CORRECT_HASH = 'ea93db20351c5d43536e4a149518faa205fde92cefd62005a4524aaf64b3bdda';
+      async function initPasswordGate() {
+        const gate = document.getElementById('password-gate'); const form = document.getElementById('passwordForm');
+        const input = document.getElementById('passwordInput'); const error = document.getElementById('passwordError');
+        const CORRECT_HASH = 'ea93db20351c5d43536e4a149518faa205fde92cefd62005a4524aaf64b3bdda';
 
-  // NEW: Automatically unlock the site on Feb 1, 2028
-  const UNLOCK_DATE = new Date('2028-02-01T00:00:00').getTime();
-  if (Date.now() >= UNLOCK_DATE) {
-    gate.classList.add('is-hidden'); 
-    document.body.classList.remove('locked');
-    initReveals(); 
-    return;
-  }
+        // Auto-unlock on Feb 1, 2028
+        const UNLOCK_DATE = new Date('2028-02-01T00:00:00').getTime();
+        if (Date.now() >= UNLOCK_DATE) {
+          gate.classList.add('is-hidden'); 
+          document.body.classList.remove('locked');
+          initReveals(); 
+          return;
+        }
 
-        // Guard against insecure context (crypto.subtle is undefined on http)
         if (!window.isSecureContext || !crypto.subtle) {
           gate.querySelector('.password-gate__box').innerHTML = `
             <p class="kicker">Notice</p>
@@ -1009,7 +1029,7 @@ async function initPasswordGate() {
 
         if (sessionStorage.getItem('unlocked') === 'true') {
           gate.classList.add('is-hidden'); document.body.classList.remove('locked');
-          initReveals(); // Trigger reveals on load
+          initReveals(); 
           return;
         }
 
@@ -1023,7 +1043,7 @@ async function initPasswordGate() {
           const hashedInput = await sha256(input.value);
           if (hashedInput === CORRECT_HASH) {
             sessionStorage.setItem('unlocked', 'true'); gate.classList.add('is-hidden'); document.body.classList.remove('locked');
-            initReveals(); // Trigger reveals on unlock
+            initReveals(); 
           } else { error.style.display = 'block'; input.value = ''; input.focus(); }
         });
       }
@@ -1033,7 +1053,6 @@ async function initPasswordGate() {
         if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.remove(), 800); }
       });
 
-      // BOOT
       initCalendarLinks();
       initCountdown();
       initBeadRail();
