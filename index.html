@@ -125,9 +125,9 @@
   mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
 }
-    .gallery { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: clamp(16px, 2vw, 24px); padding-bottom: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
-    .gallery::-webkit-scrollbar { display: none; }
-    .gallery__item { flex: 0 0 85%; scroll-snap-align: center; margin: 0; position: relative; }
+.gallery { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: clamp(16px, 2vw, 24px); padding-bottom: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery__item { flex: 0 0 85%; margin: 0; position: relative; }
     @media (min-width: 720px) { .gallery__item { flex-basis: 60%; } }
     @media (min-width: 1100px) { .gallery__item { flex-basis: 45%; } }
     .gallery__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(1.06) contrast(1.02); display: block; cursor: zoom-in; }
