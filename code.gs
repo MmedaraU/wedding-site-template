@@ -6,7 +6,7 @@ const EMAIL_CONFIG = {
   ivory: '#F5EFE6',
   coral: '#E24E42',
   gold: '#B8935A',
-  logoUrl: '', // Paste your hosted logo URL here
+  logoUrl: '', 
   coupleEmail: 'mediumana@gmail.com, okparaemmanuel2017@gmail.com' 
 };
 
@@ -90,6 +90,7 @@ function doPost(e) {
             const paidCol = headers.indexOf('PaidBy');
             const statCol = headers.indexOf('Status');
             const targetCol = headers.indexOf('Target');
+            const pledgedCol = headers.indexOf('PledgedBy');
 
             for (let i = 1; i < regData.length; i++) {
               if (String(regData[i][idCol]) === itemId) {
@@ -98,12 +99,34 @@ function doPost(e) {
                 const newRaised = curRaised + amount;
                 const existing = regData[i][paidCol] ? String(regData[i][paidCol]) : '';
                 const newPaid = existing ? existing + ', ' + name : name;
+                const pledgedBy = String(regData[i][pledgedCol] || '');
 
                 regSheet.getRange(i + 1, raisedCol + 1).setValue(newRaised);
                 regSheet.getRange(i + 1, paidCol + 1).setValue(newPaid);
                 
                 if (target > 0 && newRaised >= target) {
                   regSheet.getRange(i + 1, statCol + 1).setValue('Paid');
+                  
+                  // If someone else had pledged this item, notify them they don't need to pay
+                  if (pledgedBy) {
+                    const pledgeSheet = doc.getSheetByName('Pledges');
+                    if (pledgeSheet) {
+                      const pledgeData = pledgeSheet.getDataRange().getValues();
+                      for (let j = 1; j < pledgeData.length; j++) {
+                        if (String(pledgeData[j][1]) === itemId && String(pledgeData[j][2]) === pledgedBy) {
+                          const pledgeeEmail = String(pledgeData[j][3] || '');
+                          if (pledgeeEmail) {
+                            MailApp.sendEmail({
+                              to: pledgeeEmail,
+                              subject: 'Update on your pledge — Mmedara & Ikedinachi',
+                              body: `Dear ${pledgedBy},\n\nThank you so much for pledging ${itemId}. We wanted to let you know that this gift has now been covered by another generous guest.\n\nPlease do not send any payment for it. Instead, if you would still like to bless us, you can contribute to our cash fund or choose another item from the registry.\n\nWith gratitude,\nMmedara & Ikedinachi`
+                            });
+                          }
+                          break;
+                        }
+                      }
+                    }
+                  }
                 }
                 break;
               }
@@ -111,11 +134,13 @@ function doPost(e) {
           }
         }
 
+        // Notify Couple of Payment
         sendAdminNotification(
           `Payment Confirmed: ${name} — ₦${amount}`,
           [`Name: ${name}`, `Email: ${email || 'N/A'}`, `Item: ${itemId}`, `Amount: ₦${amount}`, `Reference: ${ref}`, '', 'Status: SUCCESS — Sheet updated.']
         );
 
+        // Send Thank You to Guest
         if (email) {
           try {
             MailApp.sendEmail({
@@ -225,13 +250,93 @@ function doPost(e) {
     }
 
     // ==========================================================
-    // 2. PLEDGE NOTIFICATION
+    // 2. PLEDGE NOTIFICATION (AUTOMATED)
     // ==========================================================
     if (formType === 'Pledge') {
+      const guestName = e.parameter.Name;
+      const guestEmail = e.parameter.Email;
+      const itemId = e.parameter.ItemID;
+      const guestNote = e.parameter.Note || '';
+      
+      const pledgeSheet = doc.getSheetByName('Pledges');
+      if (pledgeSheet) {
+        pledgeSheet.appendRow([new Date(), itemId, guestName, guestEmail || '', guestNote]);
+      }
+
       sendAdminNotification(
-        `New Pledge: ${e.parameter.Name} reserved ${e.parameter.ItemID}`,
-        [`Name: ${e.parameter.Name}`, `Email: ${e.parameter.Email || 'N/A'}`, `Item: ${e.parameter.ItemID}`, `Amount: ${e.parameter.Amount || 'N/A'}`, `Note: ${e.parameter.Note || 'N/A'}`]
+        `New Pledge: ${guestName} pledged ${itemId}`,
+        [`Name: ${guestName}`, `Email: ${guestEmail || 'N/A'}`, `Item: ${itemId}`, `Amount: ${e.parameter.Amount || 'N/A'}`, `Note: ${guestNote}`]
       );
+
+      if (guestEmail) {
+        try {
+          const regSheet = doc.getSheetByName('Registry');
+          if (regSheet) {
+            const regData = regSheet.getDataRange().getValues();
+            const headers = regData[0];
+            const idCol = headers.indexOf('ID');
+            const linkCol = headers.indexOf('PayLink');
+            const nameCol = headers.indexOf('Name');
+            const statCol = headers.indexOf('Status');
+            
+            let payLink = '';
+            let itemName = itemId;
+            let itemStatus = '';
+
+            for (let i = 1; i < regData.length; i++) {
+              if (String(regData[i][idCol]) === itemId) {
+                payLink = String(regData[i][linkCol] || '');
+                itemName = String(regData[i][nameCol] || itemId);
+                itemStatus = String(regData[i][statCol] || '');
+                break;
+              }
+            }
+
+            if (itemStatus === 'Paid') {
+              MailApp.sendEmail({
+                to: guestEmail,
+                subject: 'Update on your pledge — Mmedara & Ikedinachi',
+                body: `Dear ${guestName},\n\nThank you for pledging ${itemName}. We wanted to let you know that this gift was just covered by another guest.\n\nPlease do not send any payment for it. If you would still like to bless us, you can contribute to our cash fund or choose another item.\n\nWith gratitude,\nMmedara & Ikedinachi`
+              });
+            } else if (payLink && payLink.startsWith('http')) {
+              const emailHtml = `
+                <div style="background-color: ${EMAIL_CONFIG.wine}; padding: 40px 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+                  <div style="max-width: 600px; margin: 0 auto; background-color: ${EMAIL_CONFIG.ivory}; border: 1px solid ${EMAIL_CONFIG.gold}; padding: 40px 30px; text-align: center;">
+                    <h2 style="margin: 0 0 20px 0; font-family: Georgia, serif; font-style: italic; font-size: 32px; color: ${EMAIL_CONFIG.coral}; font-weight: normal;">Thank you.</h2>
+                    <p style="margin: 0 0 16px 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.6; color: ${EMAIL_CONFIG.wine};">Dear ${guestName},</p>
+                    <p style="margin: 0 0 16px 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.6; color: ${EMAIL_CONFIG.wine};">
+                      We have reserved <strong>${itemName}</strong> for you. Thank you for pledging this gift.
+                    </p>
+                    <p style="margin: 0 0 32px 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.6; color: ${EMAIL_CONFIG.wine};">
+                      When you are ready, please click the link below to complete your payment securely.
+                    </p>
+                    <p style="margin: 0 0 32px 0;">
+                      <a href="${payLink}" style="display: inline-block; padding: 12px 26px; background-color: ${EMAIL_CONFIG.wine}; color: ${EMAIL_CONFIG.ivory}; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; border: 1px solid ${EMAIL_CONFIG.gold};">
+                        Complete Payment
+                      </a>
+                    </p>
+                    <p style="margin: 0 0 24px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: ${EMAIL_CONFIG.gold};">
+                      Two Rivers. One Sea.
+                    </p>
+                    <p style="margin: 0; font-family: Georgia, serif; font-style: italic; font-size: 18px; color: ${EMAIL_CONFIG.wine};">
+                      Mmedara &amp; Ikedinachi
+                    </p>
+                  </div>
+                </div>
+              `;
+              MailApp.sendEmail({ to: guestEmail, subject: 'Complete your pledge — Mmedara & Ikedinachi', htmlBody: emailHtml });
+            } else {
+              MailApp.sendEmail({ 
+                to: guestEmail, 
+                subject: 'Thank you for pledging — Mmedara & Ikedinachi', 
+                body: `Dear ${guestName},\n\nThank you for pledging ${itemName}. We will send you the payment details shortly.\n\n— Mmedara & Ikedinachi` 
+              });
+            }
+          }
+        } catch (err) {
+          Logger.log('Failed to send pledge email: ' + err.toString());
+        }
+      }
     }
 
     // ==========================================================
@@ -291,7 +396,6 @@ function doGet(e) {
   const doc = SpreadsheetApp.getActiveSpreadsheet();
   const type = (e && e.parameter && e.parameter.type) || 'Letters';
 
-  // 1. REGISTRY FETCH
   if (type === 'Registry') {
     const sheet = doc.getSheetByName('Registry');
     if (!sheet) return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
@@ -318,7 +422,6 @@ function doGet(e) {
     return ContentService.createTextOutput(JSON.stringify(items)).setMimeType(ContentService.MimeType.JSON);
   }
 
-  // 2. PHOTOS FETCH
   if (type === 'Photos') {
     const sheet = doc.getSheetByName('Photos');
     if (!sheet) return ContentService.createTextOutput(JSON.stringify({ hero: [], story: [], gallery: [] })).setMimeType(ContentService.MimeType.JSON);
@@ -345,7 +448,6 @@ function doGet(e) {
     })).setMimeType(ContentService.MimeType.JSON);
   }
 
-  // 3. ALL LETTERS FETCH (for wishes.html)
   if (type === 'AllLetters') {
     const sheet = doc.getSheetByName('Letters');
     if (!sheet) return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
@@ -361,7 +463,6 @@ function doGet(e) {
     return ContentService.createTextOutput(JSON.stringify(letters)).setMimeType(ContentService.MimeType.JSON);
   }
 
-  // 4. RECENT LETTERS FETCH (Default for index.html)
   const sheet = doc.getSheetByName('Letters');
   if (!sheet) return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
 
@@ -376,3 +477,129 @@ function doGet(e) {
 
   return ContentService.createTextOutput(JSON.stringify(letters)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// ============================================================
+// DAILY PLEDGE REMINDER (Checks for unredeemed pledges)
+// ============================================================
+function checkPendingPledges() {
+  const doc = SpreadsheetApp.getActiveSpreadsheet();
+  const regSheet = doc.getSheetByName('Registry');
+  if (!regSheet) return;
+
+  const data = regSheet.getDataRange().getValues();
+  const headers = data[0];
+  const idCol = headers.indexOf('ID');
+  const nameCol = headers.indexOf('Name');
+  const statCol = headers.indexOf('Status');
+  const pledgedCol = headers.indexOf('PledgedBy');
+
+  const pending = [];
+
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][statCol]) === 'Pledged') {
+      pending.push({
+        item: data[i][nameCol],
+        pledgee: data[i][pledgedCol] || 'Unknown'
+      });
+    }
+  }
+
+  if (pending.length > 0) {
+    let body = 'The following gifts are currently pledged but have not been paid for yet:\n\n';
+    pending.forEach(p => {
+      body += `• ${p.item} — pledged by ${p.pledgee}\n`;
+    });
+    body += '\nPlease check your Paystack dashboard or bank alert to confirm if payment has arrived. If they have paid, manually update the Status column in your Google Sheet to "Paid".\n\nIf it has been more than a few days, consider sending a gentle follow-up to the guest.';
+
+    MailApp.sendEmail({
+      to: EMAIL_CONFIG.coupleEmail,
+      subject: `⏳ Pledge Reminder: ${pending.length} item(s) awaiting payment`,
+      body: body
+    });
+  }
+}
+
+// ============================================================
+// CUSTOM MENU & MANUAL REMINDERS
+// ============================================================
+
+function onOpen() {
+  const ui = SpreadsheetApp.getUi();
+  ui.createMenu('⚙️ Registry Tools')
+    .addItem('Send Reminders for Unpaid Pledges', 'sendPledgeReminders')
+    .addToUi();
+}
+
+function sendPledgeReminders() {
+  const doc = SpreadsheetApp.getActiveSpreadsheet();
+  const pledgeSheet = doc.getSheetByName('Pledges');
+  const regSheet = doc.getSheetByName('Registry');
+  
+  if (!pledgeSheet || !regSheet) {
+    SpreadsheetApp.getUi().alert('Error: Pledges or Registry sheet not found.');
+    return;
+  }
+
+  const pledgeData = pledgeSheet.getDataRange().getValues();
+  const regData = regSheet.getDataRange().getValues();
+  
+  // Get Registry headers
+  const regHeaders = regData[0];
+  const idCol = regHeaders.indexOf('ID');
+  const nameCol = regHeaders.indexOf('Name');
+  const statCol = regHeaders.indexOf('Status');
+
+  let emailsSent = 0;
+  const now = new Date();
+
+  // Loop through pledges (skipping header row)
+  for (let i = 1; i < pledgeData.length; i++) {
+    const pledgeDate = new Date(pledgeData[i][0]);
+    const itemId = pledgeData[i][1];
+    const pledgeName = pledgeData[i][2];
+    const pledgeEmail = pledgeData[i][3];
+    
+    // Check if the pledge is older than 5 days
+    const daysSince = (now - pledgeDate) / (1000 * 60 * 60 * 24);
+    
+    if (daysSince >= 5 && pledgeEmail) {
+      // Check if the item is still pending (not Paid)
+      let itemName = itemId;
+      let isStillPledged = false;
+      
+      for (let j = 1; j < regData.length; j++) {
+        if (String(regData[j][idCol]) === itemId) {
+          itemName = String(regData[j][nameCol] || itemId);
+          if (String(regData[j][statCol]) === 'Pledged') {
+            isStillPledged = true;
+          }
+          break;
+        }
+      }
+
+      if (isStillPledged) {
+        try {
+          MailApp.sendEmail({
+            to: pledgeEmail,
+            subject: 'A gentle follow-up from Mmedara & Ikedinachi',
+            htmlBody: `
+              <div style="font-family: Georgia, serif; font-size: 16px; line-height: 1.6; color: #2A0E14; max-width: 600px; margin: 0 auto;">
+                <p>Dear ${pledgeName},</p>
+                <p>We hope you're well. We wanted to check in about the <strong>${itemName}</strong> you so kindly pledged toward. We are just updating our records and wanted to make sure everything is okay.</p>
+                <p>If you need the payment link resent, just let us know and we'll send it right over. If your plans have changed, no worries at all — just let us know so we can release the gift back to the registry for others.</p>
+                <p style="margin-top: 30px;">With love and gratitude,</p>
+                <p style="font-style: italic; font-size: 18px;">Mmedara &amp; Ikedinachi</p>
+              </div>
+            `
+          });
+          emailsSent++;
+        } catch (err) {
+          Logger.log('Failed to send reminder to ' + pledgeEmail + ': ' + err);
+        }
+      }
+    }
+  }
+
+  SpreadsheetApp.getUi().alert(`Done! Sent ${emailsSent} reminder(s) to guests whose pledges are over 5 days old and still unpaid.`);
+}
+
