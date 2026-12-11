@@ -717,15 +717,6 @@ function initGalleryScroll() {
   if (!gallery) return;
   if (reduceMotion) return; 
 
-  // Only loop if there are enough photos to fill the screen
-  const itemCount = gallery.children.length;
-  const shouldLoop = itemCount >= 4; 
-
-  if (shouldLoop) {
-    const originalHTML = gallery.innerHTML;
-    gallery.innerHTML = originalHTML + originalHTML; 
-  }
-
   let animationId = null;
   let isPaused = false;
   let resumeTimeout = null;
@@ -734,16 +725,10 @@ function initGalleryScroll() {
   function autoScroll() {
     if (isPaused) return;
 
-    // If it's not looping, just stop at the end
-    if (!shouldLoop && gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
-      stopAuto();
-      return;
-    }
-
     gallery.scrollLeft += SPEED;
 
-    // If looping, reset when we hit the halfway point
-    if (shouldLoop && gallery.scrollLeft >= gallery.scrollWidth / 2) {
+    // If we hit the end, jump back to the start
+    if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
       gallery.scrollLeft = 0;
     }
 
@@ -765,14 +750,9 @@ function initGalleryScroll() {
   function userInteracted() {
     isPaused = true;
     stopAuto();
-    
     if (resumeTimeout) clearTimeout(resumeTimeout);
-    
     resumeTimeout = setTimeout(() => {
       isPaused = false;
-      if (shouldLoop && gallery.scrollLeft >= gallery.scrollWidth / 2) {
-        gallery.scrollLeft = 0;
-      }
       startAuto(); 
     }, 3000);
   }
