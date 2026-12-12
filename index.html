@@ -941,7 +941,7 @@ function initGalleryScroll() {
               ${isPledge ? `<label class="field"><span>Note (optional)</span><textarea name="note" rows="2" maxlength="140" placeholder="e.g. sending by Friday"></textarea></label>` : ''}
               <button class="btn" type="submit">${isPledge ? 'Pledge this gift' : 'Continue to payment'}</button>
             </form>
-            <p class="pay-modal__alt">Prefer a bank transfer? <button type="button" data-mode="manual">Enter a transfer reference</button></p>`;
+            <p class="pay-modal__alt">You will be redirected to a secure page to complete your payment.</p>`;
         }
         
         function buildManualForm(item, mode) {
@@ -981,7 +981,7 @@ function initGalleryScroll() {
               }
               if (isManual) {
                 await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ formType: 'ManualTransfer', ItemID: item ? item.id : 'CASH', Name: name, Email: email, Amount: String(amount), Reference: reference }) });
-                closeModal(); openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">We&rsquo;ve logged your transfer as <em>pending</em>. It will appear as confirmed once we match it to the bank alert.</p><p class="pay-modal__alt">If you don&rsquo;t receive confirmation in 48h, email us.</p>`); return;
+                closeModal(); openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">Your ${cadre} fabric has been reserved. Please contact us directly to complete payment.</p>`); return;
               }
               if (item && isHttpUrl(item.paylink)) {
                 const u = new URL(item.paylink);
