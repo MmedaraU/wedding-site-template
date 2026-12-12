@@ -209,6 +209,29 @@
     body.locked { overflow: hidden; }
     body.locked > *:not(.password-gate):not(script):not(#page-loader):not(noscript) { display: none !important; }
     #page-loader { position: fixed; inset: 0; background: var(--wine); z-index: 10000; display: grid; place-items: center; transition: opacity 0.8s ease; }
+/* --- ASO-EBI 3-CADRE ORDERING --- */
+.aso-order { padding-block: clamp(64px, 10vw, 140px); }
+.aso-order__grid { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 4vw, 40px); }
+@media (min-width: 860px) { .aso-order__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.aso-cadre { display: flex; flex-direction: column; background: var(--wine-soft); border: 1px solid var(--gold-faint); transition: border-color var(--dur); }
+.aso-cadre:hover { border-color: var(--gold); }
+
+.aso-cadre__image { aspect-ratio: 4 / 3; background-size: cover; background-position: center; position: relative; }
+.aso-cadre__image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26, 18, 16, 0.8), transparent); }
+/* Background images are now handled by JavaScript */
+
+.aso-cadre__body { padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; flex: 1; }
+.aso-cadre__label { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--coral); margin: 0 0 0.5em; }
+.aso-cadre__name { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(22px, 2vw, 26px); color: var(--ivory); margin: 0 0 0.5em; }
+.aso-cadre__desc { font-family: var(--text); font-size: 14px; line-height: 1.5; color: var(--ivory-soft); margin: 0 0 1em; }
+.aso-cadre__price { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--gold); margin: auto 0 1em; }
+.aso-cadre__price span { font-size: 11px; font-weight: 400; color: var(--ivory-faint); }
+
+/* Collection Details */
+.aso-collection { margin-top: clamp(48px, 6vw, 80px); padding: clamp(24px, 4vw, 40px); background: var(--wine-soft); border: 1px solid var(--gold-soft); text-align: center; }
+.aso-collection__title { font-family: var(--display); font-style: italic; font-variation-settings: 'opsz' 144, 'WONK' 1; font-size: clamp(22px, 2.5vw, 28px); color: var(--gold); margin: 0 0 1em; }
+.aso-collection__text { font-family: var(--text); font-size: 15px; line-height: 1.8; color: var(--ivory-soft); margin: 0; }
   </style>
 </head>
 
@@ -399,6 +422,43 @@
     </div>
     <p class="aso__note">We kindly ask our guests to dress in these colours for the celebration.</p>
   </section>
+
+<!-- ==================== ASO-EBI ORDERING (GUESTS ONLY) ==================== -->
+<section class="aso-order wrap" id="aso-order" aria-labelledby="aso-order-title" data-hide-date="2028-12-17">
+  <p class="kicker">Aso-Ebi</p>
+  <h2 class="h2" id="aso-order-title">Order the fabric</h2>
+  
+  <p class="lede" style="max-width: 55ch; margin-bottom: clamp(32px, 5vw, 48px);">
+    If you would prefer to wear the Aso-Ebi fabric rather than just the colours of the day, you can order it below. 
+  </p>
+
+  <div class="aso-order__grid" style="grid-template-columns: 1fr; max-width: 500px; margin-inline: auto;">
+    
+    <!-- Public Cadre: Guests -->
+    <article class="aso-cadre" data-reveal>
+      <div class="aso-cadre__image aso-cadre__image--guests" id="asoImgGuests"></div>
+      <div class="aso-cadre__body">
+        <p class="aso-cadre__label">For Guests</p>
+        <h3 class="aso-cadre__name">The Guest Fabric</h3>
+        <p class="aso-cadre__desc">Beautiful Ankara print in the colours of the day.</p>
+        <p class="aso-cadre__price">₦8,000 <span>/ yard (min. 3 yards)</span></p>
+        <button class="registry__cta" data-action="aso" data-cadre="Guests">Reserve this fabric</button>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Collection Details -->
+  <div class="aso-collection" data-reveal>
+    <h3 class="aso-collection__title">Collection Details</h3>
+    <p class="aso-collection__text">
+      <strong>Location:</strong> [Insert Address, e.g., The Palm Court, Eket]<br>
+      <strong>Dates:</strong> [Insert Dates, e.g., December 10th – 14th, 2028]<br>
+      <strong>Time:</strong> [Insert Time, e.g., 10:00 AM – 6:00 PM]<br>
+      <em>If you cannot collect in person, please contact us to arrange delivery.</em>
+    </p>
+  </div>
+</section>
 
   <section class="gallery-section wrap" id="gallery" aria-labelledby="gallery-title">
     <p class="kicker">Photographs</p>
@@ -710,6 +770,20 @@
           if (typeof initLightbox === 'function') initLightbox();
           if (typeof initGalleryScroll === 'function') initGalleryScroll();
         }
+        // Aso-Ebi Fabric Photos
+const asoInner = document.getElementById('asoImgInner');
+const asoExtended = document.getElementById('asoImgExtended');
+const asoGuests = document.getElementById('asoImgGuests');
+
+if (asoInner && data['aso-inner'] && data['aso-inner'][0]) {
+  asoInner.style.backgroundImage = `url('${data['aso-inner'][0].url}')`;
+}
+if (asoExtended && data['aso-extended'] && data['aso-extended'][0]) {
+  asoExtended.style.backgroundImage = `url('${data['aso-extended'][0].url}')`;
+}
+if (asoGuests && data['aso-guests'] && data['aso-guests'][0]) {
+  asoGuests.style.backgroundImage = `url('${data['aso-guests'][0].url}')`;
+}         
       }
 
 function initGalleryScroll() {
@@ -1082,6 +1156,92 @@ function initGalleryScroll() {
         });
       }
 
+async function initAsoOrdering() {
+  const modal = document.getElementById('payModal');
+  const modalBody = document.getElementById('payModalBody');
+  const modalClose = document.getElementById('payModalClose');
+  
+  if (!modal || !modalBody) return;
+
+  function openModal(html) {
+    modalBody.innerHTML = html;
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+  }
+  function closeModal() {
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+
+function buildAsoForm(cadre) {
+  return `
+    <h3 class="pay-modal__title" id="payModalTitle">Reserve Aso-Ebi</h3>
+    <p class="pay-modal__text">You are reserving the <strong>${cadre}</strong> fabric. Please provide your details so we can prepare your order.</p>
+    <form id="asoForm" novalidate>
+      <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required /></label>
+      <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" required placeholder="For collection details" /></label>
+      <label class="field"><span>Quantity (yards)</span>
+        <select name="quantity" required>
+          <option value="" disabled selected>How many yards?</option>
+          <option value="3">3 yards</option>
+          <option value="4">4 yards</option>
+          <option value="5">5 yards</option>
+          <option value="6">6+ yards</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Reserve my fabric</button>
+    </form>
+    <p class="pay-modal__alt">We will send payment and collection details to your email.</p>
+  `;
+}
+
+function wireForm(cadre) {
+  const form = modalBody.querySelector('form'); if (!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const quantity = form.elements.quantity.value;
+
+    if (!name || !email || !quantity) { alert('Please fill in all fields.'); return; }
+
+    const btn = form.querySelector('button[type="submit"]'); const orig = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Reserving...';
+
+try {
+  const res = await fetch(SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ formType: 'AsoEbi', Cadre: cadre, Name: name, Email: email, Quantity: quantity })
+  });
+  
+  const redirectUrl = await res.text();
+  
+  if (redirectUrl && redirectUrl.startsWith('http')) {
+    window.location.href = redirectUrl;
+  } else {
+    closeModal();
+    openModal(`<h3 class="pay-modal__title" id="payModalTitle">Thank you.</h3><p class="pay-modal__text">Your ${cadre} fabric has been reserved. We will send payment details to your email shortly.</p>`);
+  }
+} catch (err) {
+  console.error(err);
+  alert('Something went wrong. Please try again.');
+} finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+  // Click listener for the 3 buttons
+  document.querySelectorAll('[data-action="aso"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cadre = btn.dataset.cadre;
+      openModal(buildAsoForm(cadre));
+      wireForm(cadre);
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+}
+
       window.addEventListener('load', () => {
         const loader = document.getElementById('page-loader');
         if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.remove(), 800); }
@@ -1100,6 +1260,7 @@ function initGalleryScroll() {
       initLetters();
       initCopyButton();
       initPasswordGate();
+      initAsoOrdering();
     })();
   </script>
   <script data-goatcounter="https://mmedarau.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

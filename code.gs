@@ -10,21 +10,28 @@ const EMAIL_CONFIG = {
   coupleEmail: 'mediumana@gmail.com, okparaemmanuel2017@gmail.com' 
 };
 
+
+const ASO_PAYLINKS = {
+  'Inner Circle': '[PAYSTACK_LINK_INNER]',
+  'Extended Family': '[PAYSTACK_LINK_EXTENDED]',
+  'Guests': '[PAYSTACK_LINK_GUESTS]'
+};
 // ============================================================
 // HELPER — Format and send admin notifications
 // ============================================================
-function sendAdminNotification(subject, bodyLines) {
-  try {
-    MailApp.sendEmail({
-      to: EMAIL_CONFIG.coupleEmail,
-      subject: subject,
-      body: bodyLines.join('\n')
-    });
-    Logger.log('Admin notification sent: ' + subject);
-  } catch (err) {
-    Logger.log('Admin notification failed: ' + err.toString());
-  }
-}
+sendAdminNotification(
+  `New Aso-Ebi Order: ${guestName} — ${cadre}`,
+  [
+    `Name: ${guestName}`,
+    `Email: ${guestEmail}`,
+    `Cadre: ${cadre}`,
+    `Quantity: ${quantity} yards`,
+    `Price per yard: ₦${pricePerYard.toLocaleString()}`,
+    `Total to pay: ₦${totalAmount.toLocaleString()}`,
+    '',
+    'Payment link: ' + (ASO_PAYLINKS[cadre] || 'NOT SET')
+  ]
+);
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -73,6 +80,28 @@ function doPost(e) {
         const name = (json.data.metadata && json.data.metadata.name) || 'A guest';
         const email = json.data.customer && json.data.customer.email;
         const itemId = (json.data.metadata && json.data.metadata.itemId) || 'CASH';
+        // --- HANDLE ASO-EBI PAYMENTS ---
+if (itemId.startsWith('ASO-')) {
+  const cadreName = itemId.replace('ASO-', '');
+  const asoSheet = doc.getSheetByName('AsoEbi');
+  if (asoSheet) {
+    const asoData = asoSheet.getDataRange().getValues();
+    // Find the most recent 'Pending Payment' for this person and cadre
+    for (let i = asoData.length - 1; i > 0; i--) {
+      if (String(asoData[i][1]) === name && String(asoData[i][3]) === cadreName && String(asoData[i][5]) === 'Pending Payment') {
+        asoSheet.getRange(i + 1, 6).setValue('Paid');
+        break;
+      }
+    }
+  }
+  
+  sendAdminNotification(
+    `Aso-Ebi Payment Confirmed: ${name} — ₦${amount}`,
+    [`Name: ${name}`, `Cadre: ${cadreName}`, `Amount: ₦${amount}`, 'Status: PAID']
+  );
+  
+  return ContentService.createTextOutput('ok');
+}
 
         const paySheet = doc.getSheetByName('Payments');
         if (paySheet) {
@@ -349,6 +378,54 @@ function doPost(e) {
       );
     }
 
+// ==========================================================
+// 3.5 ASO-EBI ORDER & PAYMENT REDIRECT
+// ==========================================================
+if (formType === 'AsoEbi') {
+  const guestName = e.parameter.Name;
+  const guestEmail = e.parameter.Email;
+  const cadre = e.parameter.Cadre;
+  const quantity = Number(e.parameter.Quantity || 0);
+  
+  // Define the price per yard for each cadre
+  const prices = {
+    'Inner Circle': 35000,
+    'Extended Family': 18000,
+    'Guests': 8000
+  };
+  
+  const pricePerYard = prices[cadre] || 0;
+  const totalAmount = pricePerYard * quantity;
+
+  // Log the order as Pending
+  const asoSheet = doc.getSheetByName('AsoEbi');
+  if (asoSheet) {
+    asoSheet.appendRow([new Date(), guestName, guestEmail, cadre, quantity, 'Pending Payment']);
+  }
+
+  sendAdminNotification(
+    `New Aso-Ebi Order: ${guestName}`,
+    [`Name: ${guestName}`, `Email: ${guestEmail}`, `Cadre: ${cadre}`, `Quantity: ${quantity} yards`, `Total Expected: ₦${totalAmount.toLocaleString()}`]
+  );
+
+  // Redirect them to Paystack
+  const payLink = ASO_PAYLINKS[cadre];
+  
+  if (payLink && payLink.startsWith('http')) {
+    const u = new URL(payLink);
+    u.searchParams.set('amount', String(totalAmount * 100)); // Convert to kobo
+    u.searchParams.set('email', guestEmail);
+    u.searchParams.set('metadata[name]', guestName);
+    u.searchParams.set('metadata[itemId]', 'ASO-' + cadre);
+    u.searchParams.set('reference', `ASO-${Date.now()}`);
+    
+    return ContentService.createTextOutput(u.toString()).setMimeType(ContentService.MimeType.TEXT);
+  } else {
+    // Fallback if no link exists yet
+    return ContentService.createTextOutput('error').setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+
     // ==========================================================
     // 4. HANDLE CHECK-INS (Scanner)
     // ==========================================================
@@ -439,13 +516,16 @@ function doGet(e) {
       }))
       .filter(r => ['hero', 'story', 'gallery'].includes(r.section));
 
-    const pick = (sec) => items.filter(i => i.section === sec).sort((a, b) => a.order - b.order);
+ const pick = (sec) => items.filter(i => i.section === sec).sort((a, b) => a.order - b.order);
 
-    return ContentService.createTextOutput(JSON.stringify({
-      hero: pick('hero').slice(0, 1),
-      story: pick('story').slice(0, 1),
-      gallery: pick('gallery')
-    })).setMimeType(ContentService.MimeType.JSON);
+return ContentService.createTextOutput(JSON.stringify({
+  hero: pick('hero').slice(0, 1),
+  story: pick('story').slice(0, 1),
+  gallery: pick('gallery'),
+  'aso-inner': pick('aso-inner').slice(0, 1),
+  'aso-extended': pick('aso-extended').slice(0, 1),
+  'aso-guests': pick('aso-guests').slice(0, 1)
+})).setMimeType(ContentService.MimeType.JSON);
   }
 
   if (type === 'AllLetters') {
